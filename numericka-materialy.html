@@ -13,17 +13,20 @@
 <link rel="stylesheet" href="assets/katex/katex.min.css">
 <style>
   nav ul a.cur { color: var(--ink); }
-  .txt { font-family: var(--serif); font-size: 19.5px; line-height: 1.6; max-width: 66ch; }
+  .txt { font-family: var(--serif); font-size: 21px; line-height: 1.65; max-width: none; }
   .txt p { margin: 0 0 14px; max-width: none; }
   .txt b { font-weight: 600; }
   .katex { font-size: 1.07em; }
   .sub { font-family: var(--serif); font-weight: 500; font-size: 24px; line-height: 1.25; margin: 38px 0 14px; }
   .sub .no { font-family: var(--mono); font-size: 14px; color: var(--accent); margin-right: 12px; }
   .eq { margin: 6px 0 16px; overflow-x: auto; }
-  .gp { margin: 18px 0 0; max-width: 420px; }
+  .gp { margin: 18px 0 22px; max-width: 540px; }
   .gp > svg { width: 100%; height: auto; display: block; touch-action: none; user-select: none; }
-  .ro { font-size: 19px; margin: 0 0 8px; } .ro > div { min-height: 1.9em; }
-  .cb { margin: 18px 0 22px; max-width: 420px; }
+  .ro { font-size: 21px; margin: 0 0 8px; } .ro > div { min-height: 1.9em; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 44px; align-items: start; }
+  .two > div { min-width: 0; }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+  .cb { margin: 18px 0 22px; }
   .cb > svg { width: 100%; height: auto; display: block; touch-action: none; user-select: none; }
   .sl { display: grid; gap: 4px; margin-top: 10px; font-size: 18px; }
   .sl label { display: grid; grid-template-columns: 6.5em 1fr; gap: 10px; align-items: center; }
@@ -72,7 +75,7 @@
       <h2 class="sec">Co je potřeba umět</h2>
 
       <div class="txt">
-        <h3 class="sub"><span class="no">1</span>Komplexní čísla</h3>
+        <h3 class="sub">Komplexní čísla</h3>
 
         <p><b>Komplexní číslo</b> je číslo tvaru $z=a+bi$, kde $a,b\in\mathbb R$ jsou reálná čísla a $i$ je číslo, pro které platí $i^2=-1$. Číslo $a$ se nazývá reálná část, číslo $b$ imaginární část. Množinu všech komplexních čísel značíme $\mathbb C$. Reálná čísla jsou ta, která mají $b=0$.</p>
         <p>Počítá se s nimi jako s obyčejnými výrazy, jen místo $i^2$ píšeme $-1$:</p>
@@ -108,8 +111,10 @@
           </svg>
         </div>
 
-        <h3 class="sub"><span class="no">2</span>Násobení matice vektorem</h3>
+        <h3 class="sub">Násobení matice vektorem</h3>
 
+        <div class="two">
+        <div>
         <p>Vektor $x$ píšeme jako sloupec. Má-li matice $A$ sloupce $a_1,\dots,a_m$, je
         $Ax=x_1a_1+x_2a_2+\dots+x_ma_m.$
         Výsledek je tedy součet sloupců matice $A$, kde čísla $x_1,\dots,x_m$ jsou váhy: říkají, kolikrát se který sloupec vezme. Matice $A$ má $n$ řádků a $m$ sloupců, vektor $x$ má $m$ složek a výsledek $Ax$ má $n$ složek.</p>
@@ -135,6 +140,8 @@
           </div>
         </div>
 
+        </div>
+        <div>
         <p>Zajímavé je, co $A$ udělá s celou jednotkovou kružnicí, tedy se všemi vektory délky 1. Obrazem je elipsa. Pro $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$ má poloosy $3$ a $1$.</p>
 
         <div class="cb">
@@ -152,6 +159,7 @@
             <circle id="ehit" r="22" fill="transparent" style="cursor:grab"/>
             <text id="etx" fill="#0b6e8a">x</text><text id="etax" fill="#a4532a">Ax</text>
           </svg>
+        </div>
         </div>
       </div>
     </div>

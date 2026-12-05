@@ -48,6 +48,7 @@
   .two > div { min-width: 0; }
   @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
   .cb { margin: 0; }
+  .cb > svg { overflow: hidden; }
   .cb > svg { width: 100%; height: auto; display: block; touch-action: none; user-select: none; }
   .sl { display: grid; gap: 4px; margin-top: 10px; font-size: 18px; }
   .sl4 { grid-template-columns: 1fr 1fr; gap: 4px 22px; }
@@ -100,6 +101,7 @@
         <a href="#start">Co je potřeba umět</a>
         <a class="s2" href="#komplexni">Komplexní čísla</a>
         <a class="s2" href="#nasobeni">Násobení matice vektorem</a>
+        <a class="s2" href="#obal">Lineární obal, báze</a>
       </aside>
 
       <div class="txt">
@@ -203,6 +205,69 @@
             <label><span id="m22"></span><input id="a22" type="range" min="-3" max="3" step="0.5" value="2"></label>
           </div>
         </div></div>
+        </div>
+
+        <h3 class="sub" id="obal">Lineární obal, nezávislost, báze, dimenze</h3>
+        <div class="rw">
+          <div class="tx">
+            <div class="def"><span class="lab">Definice</span>
+              <p><b>Lineární obal</b> vektorů $v_1,\dots,v_k$, značený $\operatorname{span}\{v_1,\dots,v_k\}$, je množina všech jejich lineárních kombinací $c_1v_1+\dots+c_kv_k$, kde $c_1,\dots,c_k$ jsou čísla. Je to všechno, kam se dá dojít, když se vektory natahují a sčítají.</p>
+            </div>
+            <p>Podle předchozího oddílu tedy $Ax$ vždy leží v lineárním obalu sloupců matice $A$.</p>
+            <div class="def"><span class="lab">Definice</span>
+              <p>Vektory $v_1,\dots,v_k$ jsou <b>lineárně nezávislé</b>, jestliže z rovnosti $c_1v_1+\dots+c_kv_k=0$ plyne $c_1=\dots=c_k=0$. V opačném případě jsou <b>lineárně závislé</b>.</p>
+            </div>
+            <p>Závislost znamená, že se některý z vektorů dá napsat jako kombinace ostatních, takže nepřidává nový směr a lineární obal se jeho přidáním nezvětší.</p>
+            <div class="def"><span class="lab">Definice</span>
+              <p><b>Báze</b> prostoru je lineárně nezávislá množina vektorů, jejíž lineární obal je celý prostor. Každý vektor prostoru se pak dá pomocí báze napsat jediným způsobem; příslušným číslům $c_1,\dots,c_k$ se říká souřadnice vektoru v bázi. Počet vektorů báze je <b>dimenze</b> prostoru.</p>
+            </div>
+          </div>
+          <div class="fg">
+            <p>V rovině: táhni konce vektorů $v_1$, $v_2$ a bod $p$.</p>
+            <div class="cb">
+              <div class="ro"><div id="q1"></div><div id="q2"></div><div id="q3"></div></div>
+              <svg id="ls" viewBox="0 0 400 400" role="img" aria-label="Lineární obal, závislost a souřadnice v rovině">
+                <rect id="ltint" x="10" y="8" width="382" height="384" fill="#0b6e8a" fill-opacity=".05"/>
+                <g id="lgrid" stroke="#e4e2d9" stroke-width="1"></g>
+                <g id="llat" stroke="#0b6e8a" stroke-opacity=".28" stroke-width="1"></g>
+                <g stroke="#0d1b2a" stroke-width="1.4"><line x1="10" y1="200" x2="392" y2="200"/><line x1="200" y1="392" x2="200" y2="8"/></g>
+                <line id="lline" stroke="#0b6e8a" stroke-opacity=".45" stroke-width="7" stroke-linecap="round"/>
+                <line id="ld1" stroke="#0b6e8a" stroke-width="1.4" stroke-dasharray="4 4"/>
+                <line id="ld2" stroke="#a4532a" stroke-width="1.4" stroke-dasharray="4 4"/>
+                <line id="lv1" x1="200" y1="200" stroke="#0b6e8a" stroke-width="2.4" marker-end="url(#ah1)"/>
+                <line id="lv2" x1="200" y1="200" stroke="#a4532a" stroke-width="2.4" marker-end="url(#ah2)"/>
+                <circle id="lp" r="6" fill="#0d1b2a"/>
+                <text id="lt1" fill="#0b6e8a">v₁</text><text id="lt2" fill="#a4532a">v₂</text><text id="ltp">p</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="rw">
+          <div class="tx">
+            <p>Ve třech rozměrech je situace stejná. Tři vektory $v_1,v_2,v_3$ jsou nezávislé, právě když neleží v jedné rovině, tedy když rovnoběžnostěn, který určují, nemá nulový objem. Pak tvoří bázi $\mathbb R^3$. Leží-li $v_3$ v rovině $\operatorname{span}\{v_1,v_2\}$, je obalem jen tato rovina. Obrázek se dá otáčet tažením myší, posuvník mění třetí složku vektoru $v_3$.</p>
+            <div class="def"><span class="lab">Definice</span>
+              <p><b>Hodnost</b> $\operatorname{rank}(A)$ matice $A$ je počet jejích lineárně nezávislých sloupců, tedy dimenze lineárního obalu sloupců.</p>
+            </div>
+            <div class="def"><span class="lab">Definice</span>
+              <p>Čtvercová matice $A$ rozměru $n\times n$ je <b>regulární</b>, má-li hodnost $n$, tj. její sloupce tvoří bázi. Ekvivalentně:</p>
+              <p>existuje inverzní matice $A^{-1}$, pro kterou $AA^{-1}=A^{-1}A=I$, kde $I$ je jednotková matice;</p>
+              <p>rovnice $Ax=0$ má jediné řešení $x=0$;</p>
+              <p>determinant $\det A\neq 0$.</p>
+            </div>
+            <div class="def"><span class="lab">Definice</span>
+              <p>Podprostor $V$ je <b>$A$-invariantní</b>, jestliže z $x\in V$ plyne $Ax\in V$. Matice $A$ z něj tedy nikdy „nevyskočí“.</p>
+            </div>
+          </div>
+          <div class="fg">
+            <div class="cb">
+              <div class="ro"><div id="t1"></div><div id="t2"></div></div>
+              <svg id="ts" viewBox="0 0 400 400" role="img" aria-label="Tři vektory v prostoru a rovnoběžnostěn" style="cursor:grab"><g id="tg"></g></svg>
+              <div class="sl">
+                <label><span id="th"></span><input id="hs" type="range" min="-2" max="2" step="0.5" value="1"></label>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -334,6 +399,104 @@
     function mv(e) { var rc = svg.getBoundingClientRect(), k = 400 / rc.width; th = Math.atan2(-((e.clientY - rc.top) * k - O), (e.clientX - rc.left) * k - O); upd(); }
     svg.addEventListener('pointerdown', function (e) { drag = true; svg.setPointerCapture(e.pointerId); mv(e); e.preventDefault(); });
     svg.addEventListener('pointermove', function (e) { if (drag) mv(e); });
+    svg.addEventListener('pointerup', function () { drag = false; }); svg.addEventListener('pointercancel', function () { drag = false; });
+    upd();
+  })();
+})();
+
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function fm(x) { return String(Math.round(x * 100) / 100).replace('.', '{,}'); }
+  function ln(id, x1, y1, x2, y2) { var e = $(id); e.setAttribute('x1', x1); e.setAttribute('y1', y1); e.setAttribute('x2', x2); e.setAttribute('y2', y2); }
+  function col(a, b) { return '\\begin{pmatrix}' + fm(a) + '\\\\' + fm(b) + '\\end{pmatrix}'; }
+  /* --- rovina: obal, závislost, souřadnice --- */
+  (function () {
+    var U = 40, O = 200, svg = $('ls');
+    var v = [[2, 1], [-1, 1.5]], p = [2, 3], pts = [v[0], v[1], p], dragI = -1;
+    var g = '';
+    for (var k = -4; k <= 4; k++) { if (!k) continue; var q = O + k * U;
+      g += '<line x1="' + q + '" y1="8" x2="' + q + '" y2="392"/><line x1="10" y1="' + q + '" x2="392" y2="' + q + '"/>'; }
+    $('lgrid').innerHTML = g;
+    function X(a) { return O + a * U; } function Y(b) { return O - b * U; }
+    function upd() {
+      var a = v[0], b = v[1], det = a[0] * b[1] - a[1] * b[0];
+      ln('lv1', O, O, X(a[0]), Y(a[1])); ln('lv2', O, O, X(b[0]), Y(b[1]));
+      $('lp').setAttribute('cx', X(p[0])); $('lp').setAttribute('cy', Y(p[1]));
+      [['lt1', a], ['lt2', b], ['ltp', p]].forEach(function (z) { var e = $(z[0]); e.setAttribute('x', X(z[1][0]) + 10); e.setAttribute('y', Y(z[1][1]) - 10); });
+      var ind = det !== 0, lat = '';
+      if (ind) {
+        for (var i = -12; i <= 12; i++) {
+          var A1 = [i * a[0], i * a[1]], B1 = [i * b[0], i * b[1]], L = 14;
+          lat += '<line x1="' + X(A1[0] - L * b[0]) + '" y1="' + Y(A1[1] - L * b[1]) + '" x2="' + X(A1[0] + L * b[0]) + '" y2="' + Y(A1[1] + L * b[1]) + '"/>';
+          lat += '<line x1="' + X(B1[0] - L * a[0]) + '" y1="' + Y(B1[1] - L * a[1]) + '" x2="' + X(B1[0] + L * a[0]) + '" y2="' + Y(B1[1] + L * a[1]) + '"/>';
+        }
+      }
+      $('llat').innerHTML = lat;
+      $('ltint').style.display = ind ? '' : 'none';
+      var nz = a[0] || a[1] ? a : (b[0] || b[1] ? b : null), ll = $('lline');
+      if (!ind && nz) { ll.style.display = ''; ln('lline', X(-14 * nz[0]), Y(-14 * nz[1]), X(14 * nz[0]), Y(14 * nz[1])); } else ll.style.display = 'none';
+      var c1 = 0, c2 = 0;
+      if (ind) { c1 = (p[0] * b[1] - p[1] * b[0]) / det; c2 = (a[0] * p[1] - a[1] * p[0]) / det;
+        ln('ld1', O, O, X(c1 * a[0]), Y(c1 * a[1])); ln('ld2', X(c1 * a[0]), Y(c1 * a[1]), X(p[0]), Y(p[1])); $('ld1').style.display = $('ld2').style.display = ''; }
+      else $('ld1').style.display = $('ld2').style.display = 'none';
+      katex.render('v_1=' + col(a[0], a[1]) + ',\\ v_2=' + col(b[0], b[1]) + ',\\ p=' + col(p[0], p[1]), $('q1'), { throwOnError: false });
+      var t2, t3 = '';
+      if (ind) { t2 = '\\text{nezávislé, obal je celá rovina}'; t3 = 'p=' + fm(c1) + '\\,v_1+' + fm(c2) + '\\,v_2'.replace('+-', '-'); t3 = t3.replace('+' + fm(c2) + '\\,v_2', c2 < 0 ? '-' + fm(-c2) + '\\,v_2' : '+' + fm(c2) + '\\,v_2'); }
+      else if (nz) { t2 = '\\text{závislé, obal je přímka}'; var inl = Math.abs(p[0] * nz[1] - p[1] * nz[0]) < 1e-9; t3 = inl ? 'p\\text{ leží v obalu, koeficienty nejsou určeny jednoznačně}' : 'p\\text{ v obalu neleží}'; }
+      else { t2 = '\\text{závislé, obal je jen bod }0'; t3 = (p[0] || p[1]) ? 'p\\text{ v obalu neleží}' : ''; }
+      katex.render(t2, $('q2'), { throwOnError: false }); katex.render(t3 || '\\ ', $('q3'), { throwOnError: false });
+    }
+    function pos(e) { var rc = svg.getBoundingClientRect(), k = 400 / rc.width; return [(e.clientX - rc.left) * k, (e.clientY - rc.top) * k]; }
+    svg.addEventListener('pointerdown', function (e) {
+      var m = pos(e), best = 1e9; dragI = -1;
+      pts.forEach(function (q, i) { var d = Math.hypot(m[0] - X(q[0]), m[1] - Y(q[1])); if (d < best) { best = d; dragI = i; } });
+      if (best > 34) { dragI = -1; return; }
+      svg.setPointerCapture(e.pointerId); e.preventDefault();
+    });
+    svg.addEventListener('pointermove', function (e) {
+      if (dragI < 0) return; var m = pos(e), q = pts[dragI];
+      q[0] = Math.max(-4.5, Math.min(4.5, Math.round((m[0] - O) / U * 2) / 2));
+      q[1] = Math.max(-4.5, Math.min(4.5, Math.round((O - m[1]) / U * 2) / 2));
+      upd();
+    });
+    svg.addEventListener('pointerup', function () { dragI = -1; }); svg.addEventListener('pointercancel', function () { dragI = -1; });
+    upd();
+  })();
+  /* --- prostor --- */
+  (function () {
+    var S = 55, O = 200, yaw = 0.6, pitch = 0.45, h = 1, svg = $('ts');
+    var v1 = [2, 0, 0], v2 = [1, 2, 0];
+    function P(q) {
+      var c = Math.cos(yaw), s = Math.sin(yaw), x1 = q[0] * c - q[1] * s, y1 = q[0] * s + q[1] * c;
+      return [O + S * x1, O - S * (q[2] * Math.cos(pitch) + y1 * Math.sin(pitch))];
+    }
+    function add() { var r = [0, 0, 0]; for (var i = 0; i < arguments.length; i++) for (var k = 0; k < 3; k++) r[k] += arguments[i][k]; return r; }
+    function pt(q) { var r = P(q); return r[0].toFixed(1) + ',' + r[1].toFixed(1); }
+    function poly(qs, fill, op, st) { return '<polygon points="' + qs.map(pt).join(' ') + '" fill="' + fill + '" fill-opacity="' + op + '" stroke="' + st + '" stroke-width="1" stroke-linejoin="round"/>'; }
+    function line(a, b, st, w, mk) { var A = P(a), B = P(b); return '<line x1="' + A[0] + '" y1="' + A[1] + '" x2="' + B[0] + '" y2="' + B[1] + '" stroke="' + st + '" stroke-width="' + w + '"' + (mk ? ' marker-end="url(#' + mk + ')"' : '') + '/>'; }
+    function lab(q, t, c) { var r = P(q); return '<text x="' + (r[0] + 8) + '" y="' + (r[1] - 8) + '" fill="' + c + '">' + t + '</text>'; }
+    function upd() {
+      var v3 = [0.5, 1, h], o = [0, 0, 0], g = '', i;
+      g += poly([[-3, -3, 0], [3, -3, 0], [3, 3, 0], [-3, 3, 0]], '#0b6e8a', 0.06, '#0b6e8a33');
+      for (i = -3; i <= 3; i++) g += line([i, -3, 0], [i, 3, 0], '#0b6e8a33', 1) + line([-3, i, 0], [3, i, 0], '#0b6e8a33', 1);
+      g += line([-3.4, 0, 0], [3.4, 0, 0], '#0d1b2a88', 1.2) + line([0, -3.4, 0], [0, 3.4, 0], '#0d1b2a88', 1.2) + line([0, 0, -2.6], [0, 0, 2.8], '#0d1b2a88', 1.2);
+      g += lab([3.4, 0, 0], 'x', '#5b6672') + lab([0, 3.4, 0], 'y', '#5b6672') + lab([0, 0, 2.8], 'z', '#5b6672');
+      var s12 = add(v1, v2), s13 = add(v1, v3), s23 = add(v2, v3), s = add(v1, v2, v3), f = '#0b6e8a', e = '#6b7782';
+      [[o, v1, s12, v2], [o, v1, s13, v3], [o, v2, s23, v3], [v3, s13, s, s23], [v2, s12, s, s23], [v1, s12, s, s13]].forEach(function (q) { g += poly(q, f, 0.07, e); });
+      g += line(o, v1, '#0b6e8a', 2.6, 'ah1') + line(o, v2, '#a4532a', 2.6, 'ah2') + line(o, v3, '#0d1b2a', 2.6, 'ah3');
+      g += lab(v1, 'v₁', '#0b6e8a') + lab(v2, 'v₂', '#a4532a') + lab(v3, 'v₃', '#0d1b2a');
+      $('tg').innerHTML = g;
+      var cr = [v2[1] * v3[2] - v2[2] * v3[1], v2[2] * v3[0] - v2[0] * v3[2], v2[0] * v3[1] - v2[1] * v3[0]];
+      var det = v1[0] * cr[0] + v1[1] * cr[1] + v1[2] * cr[2];
+      function c3(q) { return '\\begin{pmatrix}' + fm(q[0]) + '\\\\' + fm(q[1]) + '\\\\' + fm(q[2]) + '\\end{pmatrix}'; }
+      katex.render('v_1=' + c3(v1) + ',\\ v_2=' + c3(v2) + ',\\ v_3=' + c3(v3), $('t1'), { throwOnError: false });
+      katex.render('\\text{objem rovnoběžnostěnu: }' + fm(Math.abs(det)) + '\\qquad ' + (det !== 0 ? '\\text{nezávislé, obal je celé }\\mathbb R^3' : '\\text{závislé, obal je rovina}'), $('t2'), { throwOnError: false });
+      $('th').textContent = 'v₃ = (0,5; 1; ' + String(h).replace('.', ',').replace('-', '−') + ')';
+    }
+    $('hs').addEventListener('input', function () { h = parseFloat(this.value); upd(); });
+    var drag = false, lx = 0, ly = 0;
+    svg.addEventListener('pointerdown', function (e) { drag = true; lx = e.clientX; ly = e.clientY; svg.setPointerCapture(e.pointerId); e.preventDefault(); });
+    svg.addEventListener('pointermove', function (e) { if (!drag) return; yaw += (e.clientX - lx) * 0.01; pitch = Math.max(-1.4, Math.min(1.4, pitch + (e.clientY - ly) * 0.01)); lx = e.clientX; ly = e.clientY; upd(); });
     svg.addEventListener('pointerup', function () { drag = false; }); svg.addEventListener('pointercancel', function () { drag = false; });
     upd();
   })();

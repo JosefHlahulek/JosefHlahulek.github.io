@@ -29,6 +29,8 @@
   .cb { margin: 18px 0 22px; }
   .cb > svg { width: 100%; height: auto; display: block; touch-action: none; user-select: none; }
   .sl { display: grid; gap: 4px; margin-top: 10px; font-size: 18px; }
+  .sl4 { grid-template-columns: 1fr 1fr; gap: 4px 22px; }
+  .sl4 label { grid-template-columns: 4.6em 1fr; }
   .sl label { display: grid; grid-template-columns: 6.5em 1fr; gap: 10px; align-items: center; }
   .sl input { accent-color: var(--accent); width: 100%; }
   .fig { margin: 22px 0 8px; display: flex; flex-wrap: wrap; gap: 14px 34px; align-items: center; }
@@ -142,16 +144,16 @@
 
         </div>
         <div>
-        <p>Zajímavé je, co $A$ udělá s celou jednotkovou kružnicí, tedy se všemi vektory délky 1. Obrazem je elipsa. Pro $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$ má poloosy $3$ a $1$.</p>
+        <p>Zajímavé je, co $A$ udělá s celou jednotkovou kružnicí, tedy se všemi vektory délky 1. Obrazem je elipsa (případně úsečka nebo bod, když je matice singulární). Prvky matice se dají měnit posuvníky; na začátku je $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$ s poloosami $3$ a $1$.</p>
 
         <div class="cb">
-          <div class="ro"><div id="e1"></div></div>
+          <div class="ro"><div id="e0"></div><div id="e1"></div></div>
           <svg id="es" viewBox="0 0 400 400" role="img" aria-label="Jednotková kružnice a její obraz při zobrazení x ↦ Ax">
             <g id="egrid" stroke="#d9d7ce" stroke-width="1"></g>
             <g stroke="#0d1b2a" stroke-width="1.4"><line x1="10" y1="200" x2="392" y2="200"/><line x1="200" y1="392" x2="200" y2="8"/></g>
-            <line x1="82" y1="318" x2="318" y2="82" stroke="#6b7782" stroke-opacity=".6" stroke-width="1.2" stroke-dasharray="4 4"/>
-            <line x1="165" y1="165" x2="235" y2="235" stroke="#6b7782" stroke-opacity=".6" stroke-width="1.2" stroke-dasharray="4 4"/>
-            <circle cx="200" cy="200" r="50" fill="none" stroke="#0b6e8a" stroke-width="2"/>
+            <line id="ax1" stroke="#6b7782" stroke-opacity=".6" stroke-width="1.2" stroke-dasharray="4 4"/>
+            <line id="ax2" stroke="#6b7782" stroke-opacity=".6" stroke-width="1.2" stroke-dasharray="4 4"/>
+            <circle id="ucirc" cx="200" cy="200" r="50" fill="none" stroke="#0b6e8a" stroke-width="2"/>
             <path id="ell" fill="#a4532a" fill-opacity=".06" stroke="#a4532a" stroke-width="2"/>
             <line id="ex" x1="200" y1="200" stroke="#0b6e8a" stroke-width="1.6"/>
             <line id="eax" x1="200" y1="200" stroke="#a4532a" stroke-width="1.6"/>
@@ -159,6 +161,12 @@
             <circle id="ehit" r="22" fill="transparent" style="cursor:grab"/>
             <text id="etx" fill="#0b6e8a">x</text><text id="etax" fill="#a4532a">Ax</text>
           </svg>
+          <div class="sl sl4">
+            <label><span id="m11"></span><input id="a11" type="range" min="-3" max="3" step="0.5" value="2"></label>
+            <label><span id="m12"></span><input id="a12" type="range" min="-3" max="3" step="0.5" value="1"></label>
+            <label><span id="m21"></span><input id="a21" type="range" min="-3" max="3" step="0.5" value="1"></label>
+            <label><span id="m22"></span><input id="a22" type="range" min="-3" max="3" step="0.5" value="2"></label>
+          </div>
         </div>
         </div>
       </div>
@@ -251,25 +259,42 @@
   })();
   /* --- kružnice na elipsu --- */
   (function () {
-    var s = 50, O = 200, g = '';
-    for (var k = -3; k <= 3; k++) { if (!k) continue; var v = O + k * s;
-      g += '<line x1="' + v + '" y1="8" x2="' + v + '" y2="392"/><line x1="10" y1="' + v + '" x2="392" y2="' + v + '"/>'; }
-    $('egrid').innerHTML = g;
-    var d = '';
-    for (var i = 0; i <= 120; i++) { var t = 2 * Math.PI * i / 120, c = Math.cos(t), n = Math.sin(t);
-      d += (i ? 'L' : 'M') + (O + (A[0][0] * c + A[0][1] * n) * s).toFixed(1) + ' ' + (O - (A[1][0] * c + A[1][1] * n) * s).toFixed(1); }
-    $('ell').setAttribute('d', d + 'Z');
-    var th = Math.PI / 6;
-    function upd() {
-      var c = Math.cos(th), n = Math.sin(th), y0 = A[0][0] * c + A[0][1] * n, y1 = A[1][0] * c + A[1][1] * n;
-      var X = O + c * s, Y = O - n * s, XA = O + y0 * s, YA = O - y1 * s;
-      ln('ex', O, O, X, Y); ln('eax', O, O, XA, YA);
-      [['px', X, Y], ['ehit', X, Y], ['pax', XA, YA]].forEach(function (q) { $(q[0]).setAttribute('cx', q[1]); $(q[0]).setAttribute('cy', q[2]); });
-      var a = $('etx'), b = $('etax');
-      a.setAttribute('x', X + 10); a.setAttribute('y', Y + (n > 0 ? -10 : 20)); b.setAttribute('x', XA + 10); b.setAttribute('y', YA + (y1 > 0 ? -10 : 20));
-      function r2(v) { return fm(Math.round(v * 100) / 100); }
-      katex.render('x=\\begin{pmatrix}' + r2(c) + '\\\\' + r2(n) + '\\end{pmatrix},\\quad Ax=\\begin{pmatrix}' + r2(y0) + '\\\\' + r2(y1) + '\\end{pmatrix}', $('e1'), { throwOnError: false });
+    var O = 200, th = Math.PI / 6, B = [[2, 1], [1, 2]], s = 50;
+    var ids = ['a11', 'a12', 'a21', 'a22'];
+    function grid() {
+      var g = '', kmax = Math.floor(190 / s);
+      for (var k = -kmax; k <= kmax; k++) { if (!k) continue; var v = O + k * s;
+        g += '<line x1="' + v + '" y1="8" x2="' + v + '" y2="392"/><line x1="10" y1="' + v + '" x2="392" y2="' + v + '"/>'; }
+      $('egrid').innerHTML = g;
     }
+    function r2(v) { return fm(Math.round(v * 100) / 100); }
+    function img(c, n) { return [B[0][0] * c + B[0][1] * n, B[1][0] * c + B[1][1] * n]; }
+    function upd() {
+      for (var q = 0; q < 4; q++) B[q >> 1][q & 1] = parseFloat($(ids[q]).value);
+      var t = B[0][0] * B[0][0] + B[0][1] * B[0][1] + B[1][0] * B[1][0] + B[1][1] * B[1][1];
+      var dt = B[0][0] * B[1][1] - B[0][1] * B[1][0], disc = Math.sqrt(Math.max(0, t * t - 4 * dt * dt));
+      var s1 = Math.sqrt((t + disc) / 2), s2 = Math.sqrt(Math.max(0, (t - disc) / 2));
+      s = Math.min(50, 180 / Math.max(s1, 0.01)); grid();
+      $('ucirc').setAttribute('r', s);
+      var phi = 0.5 * Math.atan2(2 * (B[0][0] * B[0][1] + B[1][0] * B[1][1]), B[0][0] * B[0][0] + B[1][0] * B[1][0] - B[0][1] * B[0][1] - B[1][1] * B[1][1]);
+      var w1 = img(Math.cos(phi), Math.sin(phi)), w2 = img(-Math.sin(phi), Math.cos(phi));
+      ln('ax1', O - w1[0] * s, O + w1[1] * s, O + w1[0] * s, O - w1[1] * s); ln('ax2', O - w2[0] * s, O + w2[1] * s, O + w2[0] * s, O - w2[1] * s);
+      var d = '';
+      for (var i = 0; i <= 120; i++) { var tt = 2 * Math.PI * i / 120, y = img(Math.cos(tt), Math.sin(tt));
+        d += (i ? 'L' : 'M') + (O + y[0] * s).toFixed(1) + ' ' + (O - y[1] * s).toFixed(1); }
+      $('ell').setAttribute('d', d + 'Z');
+      var c = Math.cos(th), n = Math.sin(th), y = img(c, n);
+      var X = O + c * s, Y = O - n * s, XA = O + y[0] * s, YA = O - y[1] * s;
+      ln('ex', O, O, X, Y); ln('eax', O, O, XA, YA);
+      [['px', X, Y], ['ehit', X, Y], ['pax', XA, YA]].forEach(function (z) { $(z[0]).setAttribute('cx', z[1]); $(z[0]).setAttribute('cy', z[2]); });
+      var a = $('etx'), b = $('etax');
+      a.setAttribute('x', X + 10); a.setAttribute('y', Y + (n > 0 ? -10 : 20)); b.setAttribute('x', XA + 10); b.setAttribute('y', YA + (y[1] > 0 ? -10 : 20));
+      var lab = [['m11', 'a₁₁'], ['m12', 'a₁₂'], ['m21', 'a₂₁'], ['m22', 'a₂₂']];
+      for (q = 0; q < 4; q++) $(lab[q][0]).textContent = lab[q][1] + ' = ' + String(B[q >> 1][q & 1]).replace('.', ',').replace('-', '−');
+      katex.render('A=\\begin{pmatrix}' + fm(B[0][0]) + '&' + fm(B[0][1]) + '\\\\' + fm(B[1][0]) + '&' + fm(B[1][1]) + '\\end{pmatrix},\\qquad \\text{poloosy elipsy: }' + r2(s1) + '\\text{ a }' + r2(s2), $('e0'), { throwOnError: false });
+      katex.render('x=\\begin{pmatrix}' + r2(c) + '\\\\' + r2(n) + '\\end{pmatrix},\\quad Ax=\\begin{pmatrix}' + r2(y[0]) + '\\\\' + r2(y[1]) + '\\end{pmatrix}', $('e1'), { throwOnError: false });
+    }
+    ids.forEach(function (k) { $(k).addEventListener('input', upd); });
     var svg = $('es'), drag = false;
     function mv(e) { var rc = svg.getBoundingClientRect(), k = 400 / rc.width; th = Math.atan2(-((e.clientY - rc.top) * k - O), (e.clientX - rc.left) * k - O); upd(); }
     svg.addEventListener('pointerdown', function (e) { drag = true; svg.setPointerCapture(e.pointerId); mv(e); e.preventDefault(); });

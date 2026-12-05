@@ -23,6 +23,11 @@
   .gp { margin: 18px 0 0; max-width: 420px; }
   .gp > svg { width: 100%; height: auto; display: block; touch-action: none; user-select: none; }
   .ro { font-size: 19px; margin: 0 0 8px; } .ro > div { min-height: 1.9em; }
+  .cb { margin: 18px 0 22px; max-width: 420px; }
+  .cb > svg { width: 100%; height: auto; display: block; touch-action: none; user-select: none; }
+  .sl { display: grid; gap: 4px; margin-top: 10px; font-size: 18px; }
+  .sl label { display: grid; grid-template-columns: 6.5em 1fr; gap: 10px; align-items: center; }
+  .sl input { accent-color: var(--accent); width: 100%; }
   .fig { margin: 22px 0 8px; display: flex; flex-wrap: wrap; gap: 14px 34px; align-items: center; }
   .fig > svg { width: 300px; max-width: 100%; height: auto; flex: none; }
   .fig .cap { font-family: var(--serif); font-size: 18px; line-height: 1.7; color: var(--ink); max-width: 34ch; }
@@ -102,6 +107,52 @@
             <text id="tc">z̄</text>
           </svg>
         </div>
+
+        <h3 class="sub"><span class="no">2</span>Násobení matice vektorem</h3>
+
+        <p>Vektor $x$ píšeme jako sloupec. Má-li matice $A$ sloupce $a_1,\dots,a_m$, je
+        $Ax=x_1a_1+x_2a_2+\dots+x_ma_m.$
+        Výsledek je tedy součet sloupců matice $A$, kde čísla $x_1,\dots,x_m$ jsou váhy: říkají, kolikrát se který sloupec vezme. Matice $A$ má $n$ řádků a $m$ sloupců, vektor $x$ má $m$ složek a výsledek $Ax$ má $n$ složek.</p>
+
+        <div class="cb">
+          <div class="ro"><div id="c1"></div></div>
+          <svg id="cs" viewBox="0 0 400 400" role="img" aria-label="Ax jako vážený součet sloupců matice A">
+            <g id="cgrid" stroke="#d9d7ce" stroke-width="1"></g>
+            <g stroke="#0d1b2a" stroke-width="1.4"><line x1="40" y1="360" x2="396" y2="360"/><line x1="60" y1="380" x2="60" y2="8"/></g>
+            <defs>
+              <marker id="ah1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b6e8a"/></marker>
+              <marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a4532a"/></marker>
+              <marker id="ah3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0d1b2a"/></marker>
+            </defs>
+            <line id="ca1" stroke="#0b6e8a" stroke-width="2.4" marker-end="url(#ah1)"/>
+            <line id="ca2" stroke="#a4532a" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#ah2)"/>
+            <line id="cax" stroke="#0d1b2a" stroke-width="2.4" marker-end="url(#ah3)"/>
+            <text id="ct1" fill="#0b6e8a"></text><text id="ct2" fill="#a4532a"></text><text id="ctx"></text>
+          </svg>
+          <div class="sl">
+            <label><span id="l1"></span><input id="s1" type="range" min="-1" max="5" step="0.5" value="3"></label>
+            <label><span id="l2"></span><input id="s2" type="range" min="-1" max="5" step="0.5" value="4"></label>
+          </div>
+        </div>
+
+        <p>Zajímavé je, co $A$ udělá s celou jednotkovou kružnicí, tedy se všemi vektory délky 1. Obrazem je elipsa. Pro $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$ má poloosy $3$ a $1$.</p>
+
+        <div class="cb">
+          <div class="ro"><div id="e1"></div></div>
+          <svg id="es" viewBox="0 0 400 400" role="img" aria-label="Jednotková kružnice a její obraz při zobrazení x ↦ Ax">
+            <g id="egrid" stroke="#d9d7ce" stroke-width="1"></g>
+            <g stroke="#0d1b2a" stroke-width="1.4"><line x1="10" y1="200" x2="392" y2="200"/><line x1="200" y1="392" x2="200" y2="8"/></g>
+            <line x1="82" y1="318" x2="318" y2="82" stroke="#6b7782" stroke-opacity=".6" stroke-width="1.2" stroke-dasharray="4 4"/>
+            <line x1="165" y1="165" x2="235" y2="235" stroke="#6b7782" stroke-opacity=".6" stroke-width="1.2" stroke-dasharray="4 4"/>
+            <circle cx="200" cy="200" r="50" fill="none" stroke="#0b6e8a" stroke-width="2"/>
+            <path id="ell" fill="#a4532a" fill-opacity=".06" stroke="#a4532a" stroke-width="2"/>
+            <line id="ex" x1="200" y1="200" stroke="#0b6e8a" stroke-width="1.6"/>
+            <line id="eax" x1="200" y1="200" stroke="#a4532a" stroke-width="1.6"/>
+            <circle id="px" r="5.5" fill="#0b6e8a"/><circle id="pax" r="5.5" fill="#a4532a"/>
+            <circle id="ehit" r="22" fill="transparent" style="cursor:grab"/>
+            <text id="etx" fill="#0b6e8a">x</text><text id="etax" fill="#a4532a">Ax</text>
+          </svg>
+        </div>
       </div>
     </div>
   </main>
@@ -163,6 +214,61 @@
   svg.addEventListener('pointerup', function () { drag = false; });
   svg.addEventListener('pointercancel', function () { drag = false; });
   upd();
+})();
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function fm(x) { return String(x).replace('.', '{,}'); }
+  function ln(id, x1, y1, x2, y2) { var e = $(id); e.setAttribute('x1', x1); e.setAttribute('y1', y1); e.setAttribute('x2', x2); e.setAttribute('y2', y2); }
+  var A = [[2, 1], [1, 2]];
+  /* --- skládání ze sloupců --- */
+  (function () {
+    var s = 20, ox = 60, oy = 360, g = '';
+    for (var k = 0; k <= 16; k += 2) { var X = ox + k * s, Y = oy - k * s;
+      g += '<line x1="' + X + '" y1="8" x2="' + X + '" y2="380"/><line x1="40" y1="' + Y + '" x2="396" y2="' + Y + '"/>'; }
+    $('cgrid').innerHTML = g;
+    function P(v) { return [ox + v[0] * s, oy - v[1] * s]; }
+    function upd() {
+      var x1 = parseFloat($('s1').value), x2 = parseFloat($('s2').value);
+      var a1 = [A[0][0], A[1][0]], a2 = [A[0][1], A[1][1]];
+      var u = [x1 * a1[0], x1 * a1[1]], r = [u[0] + x2 * a2[0], u[1] + x2 * a2[1]];
+      var p0 = P([0, 0]), pu = P(u), pr = P(r);
+      ln('ca1', p0[0], p0[1], pu[0], pu[1]); ln('ca2', pu[0], pu[1], pr[0], pr[1]); ln('cax', p0[0], p0[1], pr[0], pr[1]);
+      function sh(id, x1, y1, x2, y2, t) { var e = $(id); e.textContent = t; e.setAttribute('x', (x1 + x2) / 2 + 8); e.setAttribute('y', (y1 + y2) / 2 + 20); }
+      sh('ct1', p0[0], p0[1], pu[0], pu[1], x1 ? 'x₁a₁' : '');
+      var e2 = $('ct2'); e2.textContent = x2 ? 'x₂a₂' : ''; e2.setAttribute('x', (pu[0] + pr[0]) / 2 + 10); e2.setAttribute('y', (pu[1] + pr[1]) / 2 + 6); $('ctx').setAttribute('x', pr[0] - 10); $('ctx').setAttribute('y', pr[1] - 10); $('ctx').setAttribute('text-anchor', 'end'); $('ctx').textContent = 'Ax';
+      $('l1').textContent = 'x₁ = ' + String(x1).replace('.', ','); $('l2').textContent = 'x₂ = ' + String(x2).replace('.', ',');
+      katex.render('\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}\\begin{pmatrix}' + fm(x1) + '\\\\' + fm(x2) + '\\end{pmatrix}=' + fm(x1) + '\\begin{pmatrix}2\\\\1\\end{pmatrix}+' + fm(x2) + '\\begin{pmatrix}1\\\\2\\end{pmatrix}=\\begin{pmatrix}' + fm(r[0]) + '\\\\' + fm(r[1]) + '\\end{pmatrix}', $('c1'), { throwOnError: false });
+    }
+    $('s1').addEventListener('input', upd); $('s2').addEventListener('input', upd); upd();
+  })();
+  /* --- kružnice na elipsu --- */
+  (function () {
+    var s = 50, O = 200, g = '';
+    for (var k = -3; k <= 3; k++) { if (!k) continue; var v = O + k * s;
+      g += '<line x1="' + v + '" y1="8" x2="' + v + '" y2="392"/><line x1="10" y1="' + v + '" x2="392" y2="' + v + '"/>'; }
+    $('egrid').innerHTML = g;
+    var d = '';
+    for (var i = 0; i <= 120; i++) { var t = 2 * Math.PI * i / 120, c = Math.cos(t), n = Math.sin(t);
+      d += (i ? 'L' : 'M') + (O + (A[0][0] * c + A[0][1] * n) * s).toFixed(1) + ' ' + (O - (A[1][0] * c + A[1][1] * n) * s).toFixed(1); }
+    $('ell').setAttribute('d', d + 'Z');
+    var th = Math.PI / 6;
+    function upd() {
+      var c = Math.cos(th), n = Math.sin(th), y0 = A[0][0] * c + A[0][1] * n, y1 = A[1][0] * c + A[1][1] * n;
+      var X = O + c * s, Y = O - n * s, XA = O + y0 * s, YA = O - y1 * s;
+      ln('ex', O, O, X, Y); ln('eax', O, O, XA, YA);
+      [['px', X, Y], ['ehit', X, Y], ['pax', XA, YA]].forEach(function (q) { $(q[0]).setAttribute('cx', q[1]); $(q[0]).setAttribute('cy', q[2]); });
+      var a = $('etx'), b = $('etax');
+      a.setAttribute('x', X + 10); a.setAttribute('y', Y + (n > 0 ? -10 : 20)); b.setAttribute('x', XA + 10); b.setAttribute('y', YA + (y1 > 0 ? -10 : 20));
+      function r2(v) { return fm(Math.round(v * 100) / 100); }
+      katex.render('x=\\begin{pmatrix}' + r2(c) + '\\\\' + r2(n) + '\\end{pmatrix},\\quad Ax=\\begin{pmatrix}' + r2(y0) + '\\\\' + r2(y1) + '\\end{pmatrix}', $('e1'), { throwOnError: false });
+    }
+    var svg = $('es'), drag = false;
+    function mv(e) { var rc = svg.getBoundingClientRect(), k = 400 / rc.width; th = Math.atan2(-((e.clientY - rc.top) * k - O), (e.clientX - rc.left) * k - O); upd(); }
+    svg.addEventListener('pointerdown', function (e) { drag = true; svg.setPointerCapture(e.pointerId); mv(e); e.preventDefault(); });
+    svg.addEventListener('pointermove', function (e) { if (drag) mv(e); });
+    svg.addEventListener('pointerup', function () { drag = false; }); svg.addEventListener('pointercancel', function () { drag = false; });
+    upd();
+  })();
 })();
 </script>
 <script src="assets/site.js"></script>

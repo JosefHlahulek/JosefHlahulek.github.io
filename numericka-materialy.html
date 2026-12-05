@@ -107,6 +107,7 @@
         <a class="s2" href="#nasobeni">Násobení matice vektorem</a>
         <a class="s2" href="#obal">Lineární obal, báze</a>
         <a class="s2" href="#skalarni">Skalární součin, norma</a>
+        <a class="s2" href="#gs">Gram–Schmidt, QR</a>
       </aside>
 
       <div class="txt">
@@ -280,6 +281,20 @@
             <label><span id="mnm22"></span><input id="mna22" type="range" min="-3" max="3" step="0.5" value="2"></label>
           </div>
         </div></details>
+
+        <h3 class="sub" id="gs">Gramův–Schmidtův proces a QR rozklad</h3>
+
+        <p>Z lineárně nezávislých vektorů $a_1,\dots,a_k$ chceme vyrobit ortonormální vektory $q_1,\dots,q_k$, které mají stejné lineární obaly, tedy $\operatorname{span}\{q_1,\dots,q_j\}=\operatorname{span}\{a_1,\dots,a_j\}$ pro každé $j$. Postup je tento: od vektoru $a_j$ odečteme jeho projekce na již hotové vektory $q_i$ a zbytek znormujeme.</p>
+        <p><b>Gramův–Schmidtův proces.</b> Pro $j=1,\dots,k$ položíme $w=a_j$ a pro $i=1,\dots,j-1$ spočítáme</p>
+        <div class="eq">$r_{ij}=q_i^*w,\qquad w\leftarrow w-r_{ij}\,q_i,$</div>
+        <p>nakonec $r_{jj}=\|w\|$ a $q_j=w/r_{jj}$. Každé odečtení odstraní z $w$ složku ve směru $q_i$ (projekci z minulého oddílu), takže $w$ je potom kolmé na $q_i$. Po všech odečteních je kolmé na všechna předchozí $q_i$ a stačí ho znormovat.</p>
+        <details class="anim" open><summary>Animace · Gram–Schmidt v rovině</summary><div class="cb"><svg id="gs2s" viewBox="0 0 400 400" role="img" aria-label="Gramův–Schmidtův proces v rovině"><g id="gs2g" stroke="#e4e2d9" stroke-width="1"></g><g stroke="#0d1b2a" stroke-width="1.4"><line x1="10" y1="200" x2="392" y2="200"/><line x1="200" y1="392" x2="200" y2="8"/></g><g id="gs2d"></g></svg><div class="sl"><label><span id="gs2l"></span><input id="gs2k" type="range" min="0" max="3" step="1" value="3"></label></div><div class="ro"><div id="gs21"></div><div id="gs22"></div><div id="gs23"></div></div></div></details>
+        <p>Průběžné odečítání z aktualizovaného $w$, jak je psáno výše, se nazývá <b>modifikovaná varianta</b> (MGS). <b>Klasická varianta</b> (CGS) počítá všechny koeficienty z původního vektoru, tedy $r_{ij}=q_i^*a_j$. V přesné aritmetice dávají obě stejný výsledek, v počítači je však MGS stabilnější.</p>
+        <details class="anim" open><summary>Animace · Klasická a modifikovaná varianta v počítači</summary><div class="cb"><svg id="sts" viewBox="0 0 400 190" role="img" aria-label="Ztráta ortogonality u CGS a MGS"></svg><div class="sl"><label><span id="stl"></span><input id="stk" type="range" min="1" max="8" step="1" value="6"></label></div><div class="ro"><div id="st1"></div><div id="st2"></div></div></div></details>
+        <p>Přečteme-li proces zpětně, dostaneme $a_j=\sum_{i\le j} r_{ij}\,q_i$, tedy $a_j=r_{1j}q_1+\dots+r_{jj}q_j$. V maticovém zápisu je to <b>QR rozklad</b></p>
+        <div class="eq">$A=QR,$</div>
+        <p>kde $A=[a_1,\dots,a_k]$, matice $Q=[q_1,\dots,q_k]$ má ortonormální sloupce (tedy $Q^*Q=I$) a $R$ je horní trojúhelníková matice: $r_{ij}=0$ pro $i>j$, takže pod diagonálou jsou nuly. Prvky matice $R$ jsou souřadnice původních vektorů v nové kolmé bázi. Pro regulární matici $A$ je rozklad s $r_{jj}>0$ jednoznačný.</p>
+        <details class="anim" open><summary>Animace · Gram–Schmidt ve třech rozměrech</summary><div class="cb"><svg id="g3s" viewBox="0 0 400 400" role="img" aria-label="Gramův–Schmidtův proces ve třech rozměrech" style="cursor:grab"><g id="g3g"></g></svg><div class="sl"><label><span id="g3l"></span><input id="g3k" type="range" min="0" max="3" step="1" value="3"></label></div><div class="ro"><div id="g31"></div><div id="g32"></div></div></div></details>
       </div>
     </div>
   </main>
@@ -796,6 +811,117 @@
       K('pr3', 'q^*\\bigl(w-(q^*w)\\,q\\bigr)=' + r2(q[0] * r[0] + q[1] * r[1]));
     }
     $('pra').addEventListener('input', upd); mkdrag(svg, pts, U, upd); upd();
+  })();
+  window.MX = { $: $, r2: r2, pn: pn, K: K, dg: dg, gridIn: gridIn, mkdrag: mkdrag, L: L, T: T, dot: dot, make3: make3, O: O, INK: INK, GR: GR };
+})();
+</script>
+<script>
+(function () {
+  var M = window.MX, $ = M.$, K = M.K, r2 = M.r2, pn = M.pn, O = M.O, L = M.L, T = M.T, dot = M.dot, INK = M.INK, GR = M.GR;
+  function dp(a, b) { var s = 0; for (var i = 0; i < a.length; i++) s += a[i] * b[i]; return s; }
+  function nrm(a) { return Math.sqrt(dp(a, a)); }
+  function vs(v) { return '(' + v.map(r2).join(',\\,') + ')'; }
+  /* ---------- GS v rovině ---------- */
+  (function () {
+    var U = 40, svg = $('gs2s'), a1 = [3, 1], a2 = [2, 3], pts = [a1, a2];
+    M.gridIn('gs2g', U, O, 4);
+    function upd() {
+      var k = +$('gs2k').value, g = '', n1 = nrm(a1), ok = n1 > 0;
+      var q1 = ok ? [a1[0] / n1, a1[1] / n1] : [0, 0], r12 = dp(q1, a2), p = [r12 * q1[0], r12 * q1[1]], w = [a2[0] - p[0], a2[1] - p[1]], r22 = nrm(w), dep = !(r22 > 1e-9) || !ok;
+      var q2 = dep ? [0, 0] : [w[0] / r22, w[1] / r22];
+      if (k >= 2 && ok) {
+        g += L([0, 0], p, U, GR, 7, null, null).replace('stroke-width="7"', 'stroke-width="7" stroke-opacity=".4" stroke-linecap="round"');
+        g += L(p, a2, U, INK, 1.6, null, '5 4');
+        if (!dep) { var s = 12, X = [O + p[0] * U, O - p[1] * U], uw = [w[0] / r22, w[1] / r22], sg = r12 >= 0 ? 1 : -1, A = [X[0] - s * q1[0] * sg, X[1] + s * q1[1] * sg], C = [X[0] + s * uw[0], X[1] - s * uw[1]], B = [A[0] + C[0] - X[0], A[1] + C[1] - X[1]]; g += '<polyline points="' + A + ' ' + B + ' ' + C + '" fill="none" stroke="' + INK + '" stroke-width="1.3"/>'; }
+      }
+      g += L([0, 0], a1, U, GR, 2, 'ah1') + L([0, 0], a2, U, GR, 2, 'ah1') + M.dot(a1, U, 5, GR) + M.dot(a2, U, 5, GR) + T(a1, U, 'a₁', 9, -9) + T(a2, U, 'a₂', 9, -9);
+      if (k >= 1 && ok) g += L([0, 0], q1, U, INK, 3, 'ah3') + T(q1, U, 'q₁', 2, 18);
+      if (k >= 3 && !dep) g += L([0, 0], q2, U, INK, 3, 'ah3') + T(q2, U, 'q₂', -26, 4);
+      $('gs2d').innerHTML = g;
+      $('gs2l').textContent = 'krok ' + k;
+      K('gs21', 'a_1=' + vs(a1) + ',\\ a_2=' + vs(a2));
+      if (!ok) { K('gs22', '\\text{vektor }a_1\\text{ je nulový}'); K('gs23', '\\ '); return; }
+      var t2 = '\\ ', t3 = '\\ ';
+      if (k === 1) t2 = 'r_{11}=\\|a_1\\|=' + r2(n1) + ',\\ q_1=a_1/r_{11}=' + vs(q1);
+      if (k === 2) t2 = 'r_{12}=q_1^*a_2=' + r2(r12) + ',\\ w=a_2-r_{12}q_1=' + vs(w);
+      if (k >= 3) {
+        if (dep) { t2 = 'r_{22}=\\|w\\|=0:\\ \\text{vektory }a_1,a_2\\text{ jsou závislé, proces selhává}'; }
+        else {
+          t2 = 'r_{22}=\\|w\\|=' + r2(r22) + ',\\ q_2=w/r_{22}=' + vs(q2);
+          t3 = 'a_2=r_{12}q_1+r_{22}q_2:\\ R=\\begin{pmatrix}' + r2(n1) + '&' + r2(r12) + '\\\\0&' + r2(r22) + '\\end{pmatrix}';
+        }
+      }
+      K('gs22', t2); K('gs23', t3);
+    }
+    $('gs2k').addEventListener('input', upd); M.mkdrag(svg, pts, U, upd); upd();
+  })();
+
+  /* ---------- CGS x MGS ---------- */
+  (function () {
+    function gsl(cols, mod) {
+      var q = [];
+      cols.forEach(function (a, j) { var w = a.slice(); for (var i = 0; i < j; i++) { var r = dp(q[i], mod ? w : a); for (var k = 0; k < w.length; k++) w[k] -= r * q[i][k]; } var n = nrm(w); q.push(w.map(function (x) { return x / n; })); });
+      return q;
+    }
+    function err(q) { var m = 0; for (var i = 0; i < q.length; i++) for (var j = 0; j < q.length; j++) m = Math.max(m, Math.abs(dp(q[i], q[j]) - (i === j ? 1 : 0))); return m; }
+    function sci(x) { if (x === 0) return '0'; var e = Math.floor(Math.log10(x)), m = x / Math.pow(10, e); return r2(Math.round(m * 10) / 10) + '\\cdot10^{' + e + '}'; }
+    var svg = $('sts');
+    function upd() {
+      var k = +$('stk').value, ep = Math.pow(10, -k), A = [[1, ep, 0, 0], [1, 0, ep, 0], [1, 0, 0, ep]];
+      var e1 = err(gsl(A, false)), e2 = err(gsl(A, true)), x0 = 70, W = 300, g = '';
+      function X(e) { var l = Math.log10(Math.max(e, 1e-17)); return x0 + (l + 17) / 17 * W; }
+      [-16, -12, -8, -4, 0].forEach(function (t) { var x = x0 + (t + 17) / 17 * W; g += '<line x1="' + x + '" y1="20" x2="' + x + '" y2="130" stroke="#d9d7ce"/><text class="m" x="' + x + '" y="150" text-anchor="middle">10<tspan class="sb" style="baseline-shift:super">' + (t === 0 ? '0' : '−' + (-t)) + '</tspan></text>'; });
+      g += '<text x="8" y="52">CGS</text><rect x="' + x0 + '" y="34" width="' + (X(e1) - x0) + '" height="26" fill="#0d1b2a" fill-opacity=".75"/>';
+      g += '<text x="8" y="106">MGS</text><rect x="' + x0 + '" y="88" width="' + (X(e2) - x0) + '" height="26" fill="#0d1b2a" fill-opacity=".35"/>';
+      g += '<text class="m" x="' + (x0 + W / 2) + '" y="180" text-anchor="middle">největší odchylka Q*Q od I</text>';
+      svg.innerHTML = g;
+      $('stl').textContent = 'ε = 10' + ['', '⁻¹', '⁻²', '⁻³', '⁻⁴', '⁻⁵', '⁻⁶', '⁻⁷', '⁻⁸'][k];
+      K('st1', '\\text{CGS: }' + sci(e1) + ',\\qquad \\text{MGS: }' + sci(e2));
+      K('st2', '\\text{vektory }a_1=(1,\\varepsilon,0,0),\\ a_2=(1,0,\\varepsilon,0),\\ a_3=(1,0,0,\\varepsilon)');
+    }
+    $('stk').addEventListener('input', upd); upd();
+  })();
+
+  /* ---------- GS ve 3D ---------- */
+  (function () {
+    var st = { yaw: -0.5, pitch: 0.55, S: 66 };
+    var a = [[2, 1, 0], [1, 2, 1], [0.5, 1, 2]], q = [], R = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], wv = [];
+    function comp() {
+      for (var j = 0; j < 3; j++) { var w = a[j].slice(); for (var i = 0; i < j; i++) { R[i][j] = dp(q[i], w); for (var k = 0; k < 3; k++) w[k] -= R[i][j] * q[i][k]; } R[j][j] = nrm(w); wv[j] = w.slice(); q[j] = w.map(function (x) { return x / R[j][j]; }); }
+    }
+    comp();
+    function sc(v, c) { return [v[0] * c, v[1] * c, v[2] * c]; }
+    function ad(u, v) { return [u[0] + v[0], u[1] + v[1], u[2] + v[2]]; }
+    var upd3 = M.make3('g3s', 'g3g', function (h) {
+      var k = +$('g3k').value, g = '', o = [0, 0, 0];
+      g += h.ln([-3.4, 0, 0], [3.4, 0, 0], '#0d1b2a44', 1) + h.ln([0, -3.4, 0], [0, 3.4, 0], '#0d1b2a44', 1) + h.ln([0, 0, -3.4], [0, 0, 3.4], '#0d1b2a44', 1);
+      if (k >= 2) { var s = 1.9; g += h.poly([ad(sc(q[0], s), sc(q[1], s)), ad(sc(q[0], s), sc(q[1], -s)), ad(sc(q[0], -s), sc(q[1], -s)), ad(sc(q[0], -s), sc(q[1], s))], INK, 0.05); }
+      for (var j = 0; j < 3; j++) g += h.ln(o, a[j], '#6b7782', 1.8, 'ah1') + h.lab(a[j], 'a' + '₁₂₃'[j], 8, -8);
+      if (k >= 2) {
+        var p1 = sc(q[0], R[0][1]);
+        g += h.ln(o, p1, '#6b7782aa', 6) + h.ln(p1, a[1], INK, 1.5, null, '5 4');
+      }
+      if (k >= 3) {
+        var p2 = sc(q[0], R[0][2]), p3 = ad(p2, sc(q[1], R[1][2]));
+        g += h.ln(o, p2, '#6b7782aa', 6) + h.ln(p2, p3, '#6b7782aa', 6) + h.ln(p3, a[2], INK, 1.5, null, '5 4') + h.ln(p2, p3, INK, 1.2, null, '3 3');
+      }
+      if (k >= 1) g += h.ln(o, q[0], INK, 3, 'ah3') + h.lab(q[0], 'q₁', 8, 16);
+      if (k >= 2) g += h.ln(o, q[1], INK, 3, 'ah3') + h.lab(q[1], 'q₂', 8, 16);
+      if (k >= 3) g += h.ln(o, q[2], INK, 3, 'ah3') + h.lab(q[2], 'q₃', 8, 16);
+      return g;
+    }, st);
+    function upd() {
+      var k = +$('g3k').value; $('g3l').textContent = 'krok ' + k;
+      var t1 = '\\ ', t2 = '\\ ';
+      if (k === 1) t1 = 'r_{11}=' + r2(R[0][0]) + ',\\ q_1=' + vs(q[0]);
+      if (k === 2) t1 = 'r_{12}=' + r2(R[0][1]) + ',\\ r_{22}=' + r2(R[1][1]) + ',\\ q_2=' + vs(q[1]);
+      if (k >= 3) {
+        t1 = 'r_{13}=' + r2(R[0][2]) + ',\\ r_{23}=' + r2(R[1][2]) + ',\\ r_{33}=' + r2(R[2][2]) + ',\\ q_3=' + vs(q[2]);
+        t2 = 'R=\\begin{pmatrix}' + r2(R[0][0]) + '&' + r2(R[0][1]) + '&' + r2(R[0][2]) + '\\\\0&' + r2(R[1][1]) + '&' + r2(R[1][2]) + '\\\\0&0&' + r2(R[2][2]) + '\\end{pmatrix}';
+      }
+      K('g31', t1); K('g32', t2); upd3();
+    }
+    $('g3k').addEventListener('input', upd); upd();
   })();
 })();
 </script>

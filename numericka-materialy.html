@@ -13,65 +13,43 @@
 <link rel="stylesheet" href="assets/katex/katex.min.css">
 <style>
   nav ul a.cur { color: var(--ink); }
-  .txt { font-family: var(--serif); font-size: 20.5px; line-height: 1.62; }
-  .txt p { margin: 0 0 14px; max-width: none; }
-  .txt b { font-weight: 600; }
-  .katex { font-size: 1.07em; }
-  .sub { font-family: var(--serif); font-weight: 500; font-size: 26px; line-height: 1.25; margin: 34px 0 16px; }
-  .sub .no { font-family: var(--mono); font-size: 14px; color: var(--accent); margin-right: 12px; }
-  .eq { margin: 6px 0 16px; overflow-x: auto; }
-  .gp { margin: 10px 0 0; }
-  .gp > svg { width: 100%; height: auto; display: block; touch-action: none; user-select: none; }
-  .ro { font-size: 21px; margin: 0 0 8px; } .ro > div { min-height: 1.9em; }
-  .wide { max-width: 1480px; }
+  .wide { max-width: 1280px; }
   .skhead { padding: 44px 0 26px; }
   .skhead .crumb { font-family: var(--mono); font-size: 12.5px; letter-spacing: .04em; color: var(--muted); margin-bottom: 12px; }
   .skhead .crumb a { border-bottom: 1px solid var(--line); }
   .skhead .crumb span { margin: 0 10px; }
-  .skhead h1 { font-family: var(--serif); font-weight: 400; font-size: 52px; line-height: 1.1; margin: 0; letter-spacing: -.01em; }
-  .sk { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 56px; padding: 30px 0 80px; border-top: 1px solid var(--line); }
+  .skhead h1 { font-family: var(--serif); font-weight: 400; font-size: 46px; line-height: 1.1; margin: 0; letter-spacing: -.01em; }
+  .sk { display: grid; grid-template-columns: 200px minmax(0, 900px); gap: 64px; justify-content: center; padding: 30px 0 90px; border-top: 1px solid var(--line); }
   .toc { position: sticky; top: 24px; align-self: start; font-family: var(--sans, Inter, sans-serif); font-size: 14px; display: grid; gap: 9px; padding-top: 8px; }
   .toc .tl { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
   .toc a { color: var(--ink); line-height: 1.35; }
   .toc a:hover { color: var(--accent); }
   .toc a.s2 { padding-left: 14px; color: var(--muted); }
-  .ch { max-width: none; font-family: var(--serif); font-weight: 500; font-size: 34px; margin: 0 0 6px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
-  .rw { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 28px 60px; align-items: start; margin: 0 0 34px; }
-  .rw .fg { position: sticky; top: 24px; }
-  .rw .fg > p { margin: 0 0 4px; }
-  .def { border: 1px solid var(--line); border-left: 3px solid var(--accent); padding: 12px 20px 4px; margin: 4px 0 18px; background: rgba(255,255,255,.35); }
-  .def .lab { display: block; font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
-  .def p { margin: 0 0 10px; }
-  .def .eq { margin: 4px 0 10px; }
-  @media (max-width: 1100px) { .sk { grid-template-columns: 1fr; } .toc { display: none; } .rw { grid-template-columns: 1fr; } .rw .fg { position: static; } }
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 44px; align-items: start; }
-  .two > div { min-width: 0; }
-  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
-  .cb { margin: 0; }
-  .cb > svg { overflow: hidden; }
-  .cb > svg { width: 100%; height: auto; display: block; touch-action: none; user-select: none; }
-  .sl { display: grid; gap: 4px; margin-top: 10px; font-size: 18px; }
+  /* skripta */
+  .txt { font-family: var(--serif); font-size: 20.5px; line-height: 1.6; color: var(--ink); text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+  .txt p { margin: 0 0 12px; max-width: none; }
+  .txt b { font-weight: 600; }
+  .ch { max-width: none; text-align: center; font-family: var(--serif); font-weight: 400; font-variant: small-caps; letter-spacing: .05em; font-size: 26px; margin: 8px 0 30px; }
+  .sub { font-family: var(--serif); font-weight: 600; font-size: 22px; line-height: 1.25; margin: 40px 0 14px; text-align: left; }
+  .eq { margin: 8px 0 14px; overflow-x: auto; overflow-y: hidden; text-align: center; }
+  .katex { font-size: 1.07em; }
+  /* obrázky pod pojmem */
+  .gp, .cb { display: flex; flex-direction: column; width: 100%; max-width: 540px; margin: 8px auto 24px; }
+  .gp > svg, .cb > svg { order: 1; width: 100%; height: auto; display: block; touch-action: none; user-select: none; overflow: hidden; background: transparent; }
+  .gp > .sl, .cb > .sl { order: 2; }
+  .gp > .ro, .cb > .ro { order: 3; margin: 6px 0 0; text-align: center; font-size: 20px; }
+  .ro > div { min-height: 1.9em; }
+  .sl { display: grid; gap: 4px; margin-top: 8px; font-size: 18px; text-align: left; }
+  .sl label { display: grid; grid-template-columns: 6.5em 1fr; gap: 10px; align-items: center; }
   .sl4 { grid-template-columns: 1fr 1fr; gap: 4px 22px; }
   .sl4 label { grid-template-columns: 4.6em 1fr; }
-  .sl label { display: grid; grid-template-columns: 6.5em 1fr; gap: 10px; align-items: center; }
-  .sl input { accent-color: var(--accent); width: 100%; }
-  .fig { margin: 22px 0 8px; display: flex; flex-wrap: wrap; gap: 14px 34px; align-items: center; }
-  .fig > svg { width: 300px; max-width: 100%; height: auto; flex: none; }
-  .fig .cap { font-family: var(--serif); font-size: 18px; line-height: 1.7; color: var(--ink); max-width: 34ch; }
-  .fig .cap p { margin: 0 0 8px; }
-  svg text { font-family: var(--serif); font-size: 17px; fill: var(--ink); }
-  svg .m { fill: var(--muted); font-size: 14px; }
-  svg .ac { fill: var(--accent); }
-  details.ex { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 22px 0 0; }
-  details.ex summary { cursor: pointer; list-style: none; padding: 14px 0; font-family: var(--serif); font-size: 20px; display: flex; gap: 14px; align-items: baseline; }
-  details.ex summary::-webkit-details-marker { display: none; }
-  details.ex summary::after { content: "+"; margin-left: auto; font-family: var(--mono); font-size: 16px; color: var(--accent); }
-  details.ex[open] summary::after { content: "−"; }
-  details.ex summary:hover { color: var(--accent); }
-  details.ex .body { padding: 2px 0 20px; font-family: var(--serif); font-size: 19px; line-height: 1.6; max-width: 66ch; }
-  details.ex .body p { margin: 0 0 10px; max-width: none; }
-  details.ex .body .fm { overflow-x: auto; }
+  .sl input { accent-color: var(--ink); width: 100%; }
+  svg text { font-family: KaTeX_Math, 'Latin Modern Math', 'Times New Roman', serif; font-style: italic; font-size: 19px; fill: #0d1b2a; }
+  svg text.m { font-family: KaTeX_Main, 'Times New Roman', serif; font-style: normal; font-size: 15px; fill: #444; }
+  svg tspan.sb { baseline-shift: sub; font-size: 70%; font-style: normal; font-family: KaTeX_Main, serif; }
+  @media (max-width: 1100px) { .sk { grid-template-columns: minmax(0, 1fr); } .toc { display: none; } .txt { text-align: left; } }
 </style>
+
 </head>
 <body>
 <div class="page">
@@ -108,95 +86,75 @@
         <h2 class="ch" id="start">Co je potřeba umět</h2>
 
         <h3 class="sub" id="komplexni">Komplexní čísla</h3>
-        <div class="rw">
-          <div class="tx">
-            <div class="def"><span class="lab">Definice</span>
-              <p><b>Komplexní číslo</b> je číslo tvaru $z=a+bi$, kde $a,b\in\mathbb R$ jsou reálná čísla a $i$ je číslo, pro které platí $i^2=-1$. Číslo $a$ se nazývá reálná část, číslo $b$ imaginární část. Množinu všech komplexních čísel značíme $\mathbb C$. Reálná čísla jsou ta, která mají $b=0$.</p>
-            </div>
-            <p>Počítá se s nimi jako s obyčejnými výrazy, jen místo $i^2$ píšeme $-1$:</p>
-            <div class="eq">$(a+bi)+(c+di)=(a+c)+(b+d)i,$</div>
-            <div class="eq">$(a+bi)(c+di)=(ac-bd)+(ad+bc)i.$</div>
-            <div class="def"><span class="lab">Definice</span>
-              <p><b>Komplexně sdružené číslo</b> k číslu $z=a+bi$ je číslo $\bar z=a-bi$. Změníme tedy znaménko imaginární části.</p>
-            </div>
-            <div class="def"><span class="lab">Definice</span>
-              <p><b>Absolutní hodnota</b> komplexního čísla je $|z|=\sqrt{z\bar z}=\sqrt{a^2+b^2}.$</p>
-            </div>
-            <p>Rovnost plyne z toho, že $z\bar z=(a+bi)(a-bi)=a^2-b^2i^2=a^2+b^2$.</p>
-          </div>
-          <div class="fg">
-            <p><b>Gaussova rovina.</b> Číslo $z=a+bi$ zakreslíme jako bod $(a,b)$. Vodorovná osa je reálná, svislá imaginární. Bod můžeš tahat myší nebo prstem.</p>
-            <div class="gp">
+        <p><b>Definice.</b> <b>Komplexní číslo</b> je číslo tvaru $z=a+bi$, kde $a,b\in\mathbb R$ jsou reálná čísla a $i$ je číslo, pro které platí $i^2=-1$. Číslo $a$ se nazývá reálná část, číslo $b$ imaginární část. Množinu všech komplexních čísel značíme $\mathbb C$. Reálná čísla jsou ta, která mají $b=0$.</p>
+        <p>Počítá se s nimi jako s obyčejnými výrazy, jen místo $i^2$ píšeme $-1$:</p>
+        <div class="eq">$(a+bi)+(c+di)=(a+c)+(b+d)i,$</div>
+        <div class="eq">$(a+bi)(c+di)=(ac-bd)+(ad+bc)i.$</div>
+        <p><b>Definice.</b> <b>Komplexně sdružené číslo</b> k číslu $z=a+bi$ je číslo $\bar z=a-bi$. Změníme tedy znaménko imaginární části.</p>
+        <p><b>Definice.</b> <b>Absolutní hodnota</b> komplexního čísla $z=a+bi$ je</p>
+        <div class="eq">$|z|=\sqrt{z\bar z}=\sqrt{a^2+b^2}.$</div>
+        <p>Rovnost plyne z toho, že $z\bar z=(a+bi)(a-bi)=a^2-b^2i^2=a^2+b^2$.</p>
+        <p><b>Gaussova rovina.</b> Číslo $z=a+bi$ zakreslíme jako bod $(a,b)$. Vodorovná osa je reálná, svislá imaginární. Bod můžeš tahat myší nebo prstem.</p>
+        <div class="gp">
           <div class="ro"><div id="r1"></div><div id="r2"></div></div>
           <svg id="gp" viewBox="0 0 400 400" role="img" aria-label="Gaussova rovina, posuvné komplexní číslo z">
             <g id="grid" stroke="#d9d7ce" stroke-width="1"></g>
             <g stroke="#0d1b2a" stroke-width="1.4"><line x1="10" y1="200" x2="392" y2="200"/><line x1="200" y1="392" x2="200" y2="8"/></g>
             <text class="m" x="388" y="190" text-anchor="end">Re</text>
             <text class="m" x="208" y="20">Im</text>
-            <circle id="circ" cx="200" cy="200" r="0" fill="none" stroke="#0b6e8a" stroke-opacity=".35" stroke-width="1.4" stroke-dasharray="3 5"/>
+            <circle id="circ" cx="200" cy="200" r="0" fill="none" stroke="#0d1b2a" stroke-opacity=".35" stroke-width="1.4" stroke-dasharray="3 5"/>
             <line id="zb" x1="0" y1="0" x2="0" y2="0" stroke="#6b7782" stroke-width="1.2" stroke-dasharray="4 4"/>
             <line id="la" stroke="#6b7782" stroke-width="1.4" stroke-dasharray="4 4"/>
             <line id="lb" stroke="#6b7782" stroke-width="1.4" stroke-dasharray="4 4"/>
-            <line id="hy" x1="200" y1="200" stroke="#0b6e8a" stroke-width="2.4"/>
+            <line id="hy" x1="200" y1="200" stroke="#0d1b2a" stroke-width="2.4"/>
             <line id="hc" x1="200" y1="200" stroke="#0d1b2a" stroke-opacity=".3" stroke-width="1.4"/>
             <circle id="pc" r="5" fill="#0d1b2a"/>
-            <circle id="pz" r="7" fill="#0b6e8a" style="cursor:grab"/>
+            <circle id="pz" r="7" fill="#0d1b2a" style="cursor:grab"/>
             <circle id="hit" r="26" fill="transparent" style="cursor:grab;touch-action:none"/>
             <text class="ac" id="tz">z</text>
             <text id="tc">z̄</text>
           </svg>
         </div>
-          </div>
-        </div>
 
         <h3 class="sub" id="nasobeni">Násobení matice vektorem</h3>
-        <div class="rw">
-          <div class="tx">
-            <p>Vektor $x$ píšeme jako sloupec. Má-li matice $A$ sloupce $a_1,\dots,a_m$, je</p>
-            <div class="def"><span class="lab">Pozorování</span>
-              <div class="eq">$Ax=x_1a_1+x_2a_2+\dots+x_ma_m.$</div>
-            </div>
-            <p>Výsledek je tedy součet sloupců matice $A$, kde čísla $x_1,\dots,x_m$ jsou váhy: říkají, kolikrát se který sloupec vezme. Matice $A$ má $n$ řádků a $m$ sloupců, vektor $x$ má $m$ složek a výsledek $Ax$ má $n$ složek.</p>
-          </div>
-          <div class="fg"><div class="cb">
+        <p>Vektor $x$ píšeme jako sloupec. Má-li matice $A$ sloupce $a_1,\dots,a_m$, platí</p>
+        <div class="eq">$Ax=x_1a_1+x_2a_2+\dots+x_ma_m.$</div>
+        <p>Výsledek je tedy součet sloupců matice $A$, kde čísla $x_1,\dots,x_m$ jsou váhy: říkají, kolikrát se který sloupec vezme. Matice $A$ má $n$ řádků a $m$ sloupců, vektor $x$ má $m$ složek a výsledek $Ax$ má $n$ složek.</p>
+        <div class="cb">
           <div class="ro"><div id="c1"></div></div>
           <svg id="cs" viewBox="0 0 400 400" role="img" aria-label="Ax jako vážený součet sloupců matice A">
             <g id="cgrid" stroke="#d9d7ce" stroke-width="1"></g>
             <g stroke="#0d1b2a" stroke-width="1.4"><line x1="40" y1="360" x2="396" y2="360"/><line x1="60" y1="380" x2="60" y2="8"/></g>
             <defs>
-              <marker id="ah1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b6e8a"/></marker>
-              <marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a4532a"/></marker>
+              <marker id="ah1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0d1b2a"/></marker>
+              <marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0d1b2a"/></marker>
               <marker id="ah3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0d1b2a"/></marker>
             </defs>
-            <line id="ca1" stroke="#0b6e8a" stroke-width="2.4" marker-end="url(#ah1)"/>
-            <line id="ca2" stroke="#a4532a" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#ah2)"/>
+            <line id="ca1" stroke="#0d1b2a" stroke-width="2.4" marker-end="url(#ah1)"/>
+            <line id="ca2" stroke="#0d1b2a" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#ah2)"/>
             <line id="cax" stroke="#0d1b2a" stroke-width="2.4" marker-end="url(#ah3)"/>
-            <text id="ct1" fill="#0b6e8a"></text><text id="ct2" fill="#a4532a"></text><text id="ctx"></text>
+            <text id="ct1" fill="#0d1b2a"></text><text id="ct2" fill="#0d1b2a"></text><text id="ctx"></text>
           </svg>
           <div class="sl">
             <label><span id="l1"></span><input id="s1" type="range" min="-1" max="5" step="0.5" value="3"></label>
             <label><span id="l2"></span><input id="s2" type="range" min="-1" max="5" step="0.5" value="4"></label>
           </div>
-        </div></div>
         </div>
-        <div class="rw">
-          <div class="tx">
-            <p>Zajímavé je, co $A$ udělá s celou jednotkovou kružnicí, tedy se všemi vektory délky 1. Obrazem je elipsa (případně úsečka nebo bod, když je matice singulární). Prvky matice se dají měnit posuvníky; na začátku je $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$ s poloosami $3$ a $1$.</p>
-          </div>
-          <div class="fg"><div class="cb">
+        <p>Zajímavé je, co $A$ udělá s celou jednotkovou kružnicí, tedy se všemi vektory délky 1. Obrazem je elipsa (případně úsečka nebo bod, když je matice singulární). Prvky matice se dají měnit posuvníky; na začátku je $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$ s poloosami $3$ a $1$.</p>
+        <div class="cb">
           <div class="ro"><div id="e0"></div><div id="e1"></div></div>
           <svg id="es" viewBox="0 0 400 400" role="img" aria-label="Jednotková kružnice a její obraz při zobrazení x ↦ Ax">
             <g id="egrid" stroke="#d9d7ce" stroke-width="1"></g>
             <g stroke="#0d1b2a" stroke-width="1.4"><line x1="10" y1="200" x2="392" y2="200"/><line x1="200" y1="392" x2="200" y2="8"/></g>
             <line id="ax1" stroke="#6b7782" stroke-opacity=".6" stroke-width="1.2" stroke-dasharray="4 4"/>
             <line id="ax2" stroke="#6b7782" stroke-opacity=".6" stroke-width="1.2" stroke-dasharray="4 4"/>
-            <circle id="ucirc" cx="200" cy="200" r="50" fill="none" stroke="#0b6e8a" stroke-width="2"/>
-            <path id="ell" fill="#a4532a" fill-opacity=".06" stroke="#a4532a" stroke-width="2"/>
-            <line id="ex" x1="200" y1="200" stroke="#0b6e8a" stroke-width="1.6"/>
-            <line id="eax" x1="200" y1="200" stroke="#a4532a" stroke-width="1.6"/>
-            <circle id="px" r="5.5" fill="#0b6e8a"/><circle id="pax" r="5.5" fill="#a4532a"/>
+            <circle id="ucirc" cx="200" cy="200" r="50" fill="none" stroke="#0d1b2a" stroke-width="2"/>
+            <path id="ell" fill="#0d1b2a" fill-opacity=".06" stroke="#0d1b2a" stroke-width="2"/>
+            <line id="ex" x1="200" y1="200" stroke="#0d1b2a" stroke-width="1.6"/>
+            <line id="eax" x1="200" y1="200" stroke="#0d1b2a" stroke-width="1.6"/>
+            <circle id="px" r="5.5" fill="#0d1b2a"/><circle id="pax" r="5.5" fill="#0d1b2a"/>
             <circle id="ehit" r="22" fill="transparent" style="cursor:grab"/>
-            <text id="etx" fill="#0b6e8a">x</text><text id="etax" fill="#a4532a">Ax</text>
+            <text id="etx" fill="#0d1b2a">x</text><text id="etax" fill="#0d1b2a">Ax</text>
           </svg>
           <div class="sl sl4">
             <label><span id="m11"></span><input id="a11" type="range" min="-3" max="3" step="0.5" value="2"></label>
@@ -204,71 +162,42 @@
             <label><span id="m21"></span><input id="a21" type="range" min="-3" max="3" step="0.5" value="1"></label>
             <label><span id="m22"></span><input id="a22" type="range" min="-3" max="3" step="0.5" value="2"></label>
           </div>
-        </div></div>
         </div>
 
         <h3 class="sub" id="obal">Lineární obal, nezávislost, báze, dimenze</h3>
-        <div class="rw">
-          <div class="tx">
-            <div class="def"><span class="lab">Definice</span>
-              <p><b>Lineární obal</b> vektorů $v_1,\dots,v_k$, značený $\operatorname{span}\{v_1,\dots,v_k\}$, je množina všech jejich lineárních kombinací $c_1v_1+\dots+c_kv_k$, kde $c_1,\dots,c_k$ jsou čísla. Je to všechno, kam se dá dojít, když se vektory natahují a sčítají.</p>
-            </div>
-            <p>Podle předchozího oddílu tedy $Ax$ vždy leží v lineárním obalu sloupců matice $A$.</p>
-            <div class="def"><span class="lab">Definice</span>
-              <p>Vektory $v_1,\dots,v_k$ jsou <b>lineárně nezávislé</b>, jestliže z rovnosti $c_1v_1+\dots+c_kv_k=0$ plyne $c_1=\dots=c_k=0$. V opačném případě jsou <b>lineárně závislé</b>.</p>
-            </div>
-            <p>Závislost znamená, že se některý z vektorů dá napsat jako kombinace ostatních, takže nepřidává nový směr a lineární obal se jeho přidáním nezvětší.</p>
-            <div class="def"><span class="lab">Definice</span>
-              <p><b>Báze</b> prostoru je lineárně nezávislá množina vektorů, jejíž lineární obal je celý prostor. Každý vektor prostoru se pak dá pomocí báze napsat jediným způsobem; příslušným číslům $c_1,\dots,c_k$ se říká souřadnice vektoru v bázi. Počet vektorů báze je <b>dimenze</b> prostoru.</p>
-            </div>
-          </div>
-          <div class="fg">
-            <p>V rovině: táhni konce vektorů $v_1$, $v_2$ a bod $p$.</p>
-            <div class="cb">
+        <p><b>Definice.</b> <b>Lineární obal</b> vektorů $v_1,\dots,v_k$, značený $\operatorname{span}\{v_1,\dots,v_k\}$, je množina všech jejich lineárních kombinací $c_1v_1+\dots+c_kv_k$, kde $c_1,\dots,c_k$ jsou čísla. Je to všechno, kam se dá dojít, když se vektory natahují a sčítají.</p>
+        <p>Podle předchozího oddílu tedy $Ax$ vždy leží v lineárním obalu sloupců matice $A$.</p>
+        <p><b>Definice.</b> Vektory $v_1,\dots,v_k$ jsou <b>lineárně nezávislé</b>, jestliže z rovnosti $c_1v_1+\dots+c_kv_k=0$ plyne $c_1=\dots=c_k=0$. V opačném případě jsou <b>lineárně závislé</b>.</p>
+        <p>Závislost znamená, že se některý z vektorů dá napsat jako kombinace ostatních, takže nepřidává nový směr a lineární obal se jeho přidáním nezvětší.</p>
+        <p><b>Definice.</b> <b>Báze</b> prostoru je lineárně nezávislá množina vektorů, jejíž lineární obal je celý prostor. Každý vektor prostoru se pak dá pomocí báze napsat jediným způsobem; příslušným číslům $c_1,\dots,c_k$ se říká souřadnice vektoru v bázi. Počet vektorů báze je <b>dimenze</b> prostoru.</p>
+        <p>V rovině: táhni konce vektorů $v_1$, $v_2$ a bod $p$.</p>
+        <div class="cb">
               <div class="ro"><div id="q1"></div><div id="q2"></div><div id="q3"></div></div>
               <svg id="ls" viewBox="0 0 400 400" role="img" aria-label="Lineární obal, závislost a souřadnice v rovině">
-                <rect id="ltint" x="10" y="8" width="382" height="384" fill="#0b6e8a" fill-opacity=".05"/>
+                <rect id="ltint" x="0" y="0" width="400" height="400" fill="#0d1b2a" fill-opacity=".05"/>
                 <g id="lgrid" stroke="#e4e2d9" stroke-width="1"></g>
-                <g id="llat" stroke="#0b6e8a" stroke-opacity=".28" stroke-width="1"></g>
+                <g id="llat" stroke="#0d1b2a" stroke-opacity=".28" stroke-width="1"></g>
                 <g stroke="#0d1b2a" stroke-width="1.4"><line x1="10" y1="200" x2="392" y2="200"/><line x1="200" y1="392" x2="200" y2="8"/></g>
-                <line id="lline" stroke="#0b6e8a" stroke-opacity=".45" stroke-width="7" stroke-linecap="round"/>
-                <line id="ld1" stroke="#0b6e8a" stroke-width="1.4" stroke-dasharray="4 4"/>
-                <line id="ld2" stroke="#a4532a" stroke-width="1.4" stroke-dasharray="4 4"/>
-                <line id="lv1" x1="200" y1="200" stroke="#0b6e8a" stroke-width="2.4" marker-end="url(#ah1)"/>
-                <line id="lv2" x1="200" y1="200" stroke="#a4532a" stroke-width="2.4" marker-end="url(#ah2)"/>
+                <line id="lline" stroke="#0d1b2a" stroke-opacity=".45" stroke-width="7" stroke-linecap="round"/>
+                <line id="ld1" stroke="#0d1b2a" stroke-width="1.4" stroke-dasharray="4 4"/>
+                <line id="ld2" stroke="#0d1b2a" stroke-width="1.4" stroke-dasharray="4 4"/>
+                <line id="lv1" x1="200" y1="200" stroke="#0d1b2a" stroke-width="2.4" marker-end="url(#ah1)"/>
+                <line id="lv2" x1="200" y1="200" stroke="#0d1b2a" stroke-width="2.4" marker-end="url(#ah2)"/>
                 <circle id="lp" r="6" fill="#0d1b2a"/>
-                <text id="lt1" fill="#0b6e8a">v₁</text><text id="lt2" fill="#a4532a">v₂</text><text id="ltp">p</text>
+                <text id="lt1" fill="#0d1b2a">v₁</text><text id="lt2" fill="#0d1b2a">v₂</text><text id="ltp">p</text>
               </svg>
             </div>
-          </div>
-        </div>
-
-        <div class="rw">
-          <div class="tx">
-            <p>Ve třech rozměrech je situace stejná. Tři vektory $v_1,v_2,v_3$ jsou nezávislé, právě když neleží v jedné rovině, tedy když rovnoběžnostěn, který určují, nemá nulový objem. Pak tvoří bázi $\mathbb R^3$. Leží-li $v_3$ v rovině $\operatorname{span}\{v_1,v_2\}$, je obalem jen tato rovina. Obrázek se dá otáčet tažením myší, posuvník mění třetí složku vektoru $v_3$.</p>
-            <div class="def"><span class="lab">Definice</span>
-              <p><b>Hodnost</b> $\operatorname{rank}(A)$ matice $A$ je počet jejích lineárně nezávislých sloupců, tedy dimenze lineárního obalu sloupců.</p>
-            </div>
-            <div class="def"><span class="lab">Definice</span>
-              <p>Čtvercová matice $A$ rozměru $n\times n$ je <b>regulární</b>, má-li hodnost $n$, tj. její sloupce tvoří bázi. Ekvivalentně:</p>
-              <p>existuje inverzní matice $A^{-1}$, pro kterou $AA^{-1}=A^{-1}A=I$, kde $I$ je jednotková matice;</p>
-              <p>rovnice $Ax=0$ má jediné řešení $x=0$;</p>
-              <p>determinant $\det A\neq 0$.</p>
-            </div>
-            <div class="def"><span class="lab">Definice</span>
-              <p>Podprostor $V$ je <b>$A$-invariantní</b>, jestliže z $x\in V$ plyne $Ax\in V$. Matice $A$ z něj tedy nikdy „nevyskočí“.</p>
-            </div>
-          </div>
-          <div class="fg">
-            <div class="cb">
+        <p>Ve třech rozměrech je situace stejná. Tři vektory $v_1,v_2,v_3$ jsou nezávislé, právě když neleží v jedné rovině, tedy když rovnoběžnostěn, který určují, nemá nulový objem. Pak tvoří bázi $\mathbb R^3$. Leží-li $v_3$ v rovině $\operatorname{span}\{v_1,v_2\}$, je obalem jen tato rovina. Obrázek se dá otáčet tažením myší, posuvník mění třetí složku vektoru $v_3$.</p>
+        <div class="cb">
               <div class="ro"><div id="t1"></div><div id="t2"></div></div>
               <svg id="ts" viewBox="0 0 400 400" role="img" aria-label="Tři vektory v prostoru a rovnoběžnostěn" style="cursor:grab"><g id="tg"></g></svg>
               <div class="sl">
                 <label><span id="th"></span><input id="hs" type="range" min="-2" max="2" step="0.5" value="1"></label>
               </div>
             </div>
-          </div>
-        </div>
+        <p><b>Definice.</b> <b>Hodnost</b> $\operatorname{rank}(A)$ matice $A$ je počet jejích lineárně nezávislých sloupců, tedy dimenze lineárního obalu sloupců.</p>
+        <p><b>Definice.</b> Čtvercová matice $A$ rozměru $n\times n$ je <b>regulární</b>, má-li hodnost $n$, tj. její sloupce tvoří bázi. Ekvivalentně: existuje inverzní matice $A^{-1}$, pro kterou $AA^{-1}=A^{-1}A=I$, kde $I$ je jednotková matice; rovnice $Ax=0$ má jediné řešení $x=0$; determinant $\det A\neq 0$.</p>
+        <p><b>Definice.</b> Podprostor $V$ je <b>$A$-invariantní</b>, jestliže z $x\in V$ plyne $Ax\in V$. Matice $A$ z něj tedy nikdy „nevyskočí“.</p>
       </div>
     </div>
   </main>
@@ -477,14 +406,14 @@
     function lab(q, t, c) { var r = P(q); return '<text x="' + (r[0] + 8) + '" y="' + (r[1] - 8) + '" fill="' + c + '">' + t + '</text>'; }
     function upd() {
       var v3 = [0.5, 1, h], o = [0, 0, 0], g = '', i;
-      g += poly([[-3, -3, 0], [3, -3, 0], [3, 3, 0], [-3, 3, 0]], '#0b6e8a', 0.06, '#0b6e8a33');
-      for (i = -3; i <= 3; i++) g += line([i, -3, 0], [i, 3, 0], '#0b6e8a33', 1) + line([-3, i, 0], [3, i, 0], '#0b6e8a33', 1);
+      g += poly([[-3, -3, 0], [3, -3, 0], [3, 3, 0], [-3, 3, 0]], '#0d1b2a', 0.06, '#0d1b2a33');
+      for (i = -3; i <= 3; i++) g += line([i, -3, 0], [i, 3, 0], '#0d1b2a33', 1) + line([-3, i, 0], [3, i, 0], '#0d1b2a33', 1);
       g += line([-3.4, 0, 0], [3.4, 0, 0], '#0d1b2a88', 1.2) + line([0, -3.4, 0], [0, 3.4, 0], '#0d1b2a88', 1.2) + line([0, 0, -2.6], [0, 0, 2.8], '#0d1b2a88', 1.2);
       g += lab([3.4, 0, 0], 'x', '#5b6672') + lab([0, 3.4, 0], 'y', '#5b6672') + lab([0, 0, 2.8], 'z', '#5b6672');
-      var s12 = add(v1, v2), s13 = add(v1, v3), s23 = add(v2, v3), s = add(v1, v2, v3), f = '#0b6e8a', e = '#6b7782';
+      var s12 = add(v1, v2), s13 = add(v1, v3), s23 = add(v2, v3), s = add(v1, v2, v3), f = '#0d1b2a', e = '#6b7782';
       [[o, v1, s12, v2], [o, v1, s13, v3], [o, v2, s23, v3], [v3, s13, s, s23], [v2, s12, s, s23], [v1, s12, s, s13]].forEach(function (q) { g += poly(q, f, 0.07, e); });
-      g += line(o, v1, '#0b6e8a', 2.6, 'ah1') + line(o, v2, '#a4532a', 2.6, 'ah2') + line(o, v3, '#0d1b2a', 2.6, 'ah3');
-      g += lab(v1, 'v₁', '#0b6e8a') + lab(v2, 'v₂', '#a4532a') + lab(v3, 'v₃', '#0d1b2a');
+      g += line(o, v1, '#0d1b2a', 2.6, 'ah1') + line(o, v2, '#0d1b2a', 2.6, 'ah2') + line(o, v3, '#0d1b2a', 2.6, 'ah3');
+      g += lab(v1, 'v₁', '#0d1b2a') + lab(v2, 'v₂', '#0d1b2a') + lab(v3, 'v₃', '#0d1b2a');
       $('tg').innerHTML = g;
       var cr = [v2[1] * v3[2] - v2[2] * v3[1], v2[2] * v3[0] - v2[0] * v3[2], v2[0] * v3[1] - v2[1] * v3[0]];
       var det = v1[0] * cr[0] + v1[1] * cr[1] + v1[2] * cr[2];
@@ -500,6 +429,19 @@
     svg.addEventListener('pointerup', function () { drag = false; }); svg.addEventListener('pointercancel', function () { drag = false; });
     upd();
   })();
+})();
+</script>
+<script>
+(function () {
+  var SUB = '₀₁₂₃₄₅₆₇₈₉';
+  window.fixSub = function (root) {
+    root.querySelectorAll('text').forEach(function (e) {
+      var t = e.textContent;
+      if (!/[₀-₉]|\u0304/.test(t)) return;
+      e.innerHTML = t.replace(/(.)\u0304/g, '<tspan style="text-decoration:overline">$1</tspan>').replace(/[₀-₉]/g, function (c) { return '<tspan class="sb">' + SUB.indexOf(c) + '</tspan>'; });
+    });
+  };
+  document.querySelectorAll('svg').forEach(function (v) { fixSub(v); new MutationObserver(function () { fixSub(v); }).observe(v, { childList: true, subtree: true, characterData: true }); });
 })();
 </script>
 <script src="assets/site.js"></script>

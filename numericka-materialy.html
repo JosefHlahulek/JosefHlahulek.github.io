@@ -13,20 +13,41 @@
 <link rel="stylesheet" href="assets/katex/katex.min.css">
 <style>
   nav ul a.cur { color: var(--ink); }
-  .txt { font-family: var(--serif); font-size: 21px; line-height: 1.65; max-width: none; }
+  .txt { font-family: var(--serif); font-size: 20.5px; line-height: 1.62; }
   .txt p { margin: 0 0 14px; max-width: none; }
   .txt b { font-weight: 600; }
   .katex { font-size: 1.07em; }
-  .sub { font-family: var(--serif); font-weight: 500; font-size: 24px; line-height: 1.25; margin: 38px 0 14px; }
+  .sub { font-family: var(--serif); font-weight: 500; font-size: 26px; line-height: 1.25; margin: 34px 0 16px; }
   .sub .no { font-family: var(--mono); font-size: 14px; color: var(--accent); margin-right: 12px; }
   .eq { margin: 6px 0 16px; overflow-x: auto; }
-  .gp { margin: 18px 0 22px; max-width: 540px; }
+  .gp { margin: 10px 0 0; }
   .gp > svg { width: 100%; height: auto; display: block; touch-action: none; user-select: none; }
   .ro { font-size: 21px; margin: 0 0 8px; } .ro > div { min-height: 1.9em; }
+  .wide { max-width: 1480px; }
+  .skhead { padding: 44px 0 26px; }
+  .skhead .crumb { font-family: var(--mono); font-size: 12.5px; letter-spacing: .04em; color: var(--muted); margin-bottom: 12px; }
+  .skhead .crumb a { border-bottom: 1px solid var(--line); }
+  .skhead .crumb span { margin: 0 10px; }
+  .skhead h1 { font-family: var(--serif); font-weight: 400; font-size: 52px; line-height: 1.1; margin: 0; letter-spacing: -.01em; }
+  .sk { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 56px; padding: 30px 0 80px; border-top: 1px solid var(--line); }
+  .toc { position: sticky; top: 24px; align-self: start; font-family: var(--sans, Inter, sans-serif); font-size: 14px; display: grid; gap: 9px; padding-top: 8px; }
+  .toc .tl { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .toc a { color: var(--ink); line-height: 1.35; }
+  .toc a:hover { color: var(--accent); }
+  .toc a.s2 { padding-left: 14px; color: var(--muted); }
+  .ch { max-width: none; font-family: var(--serif); font-weight: 500; font-size: 34px; margin: 0 0 6px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+  .rw { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 28px 60px; align-items: start; margin: 0 0 34px; }
+  .rw .fg { position: sticky; top: 24px; }
+  .rw .fg > p { margin: 0 0 4px; }
+  .def { border: 1px solid var(--line); border-left: 3px solid var(--accent); padding: 12px 20px 4px; margin: 4px 0 18px; background: rgba(255,255,255,.35); }
+  .def .lab { display: block; font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+  .def p { margin: 0 0 10px; }
+  .def .eq { margin: 4px 0 10px; }
+  @media (max-width: 1100px) { .sk { grid-template-columns: 1fr; } .toc { display: none; } .rw { grid-template-columns: 1fr; } .rw .fg { position: static; } }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 44px; align-items: start; }
   .two > div { min-width: 0; }
   @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
-  .cb { margin: 18px 0 22px; }
+  .cb { margin: 0; }
   .cb > svg { width: 100%; height: auto; display: block; touch-action: none; user-select: none; }
   .sl { display: grid; gap: 4px; margin-top: 10px; font-size: 18px; }
   .sl4 { grid-template-columns: 1fr 1fr; gap: 4px 22px; }
@@ -54,7 +75,7 @@
 <body>
 <div class="page">
   <nav>
-    <div class="wrap">
+    <div class="wrap wide">
       <a class="logo" href="index.html">Josef Hlahulek</a>
       <ul>
         <li><a class="cur" href="numericka-matematika.html">Numerická matematika</a></li>
@@ -65,34 +86,45 @@
     </div>
   </nav>
 
-  <header class="hero short" id="top">
-    <div class="wrap">
-      <h1 class="sm">Vlastní čísla</h1>
-      <p class="lead"><a href="numericka-matematika.html" style="border-bottom:1px solid var(--ink)">Numerická matematika</a></p>
+  <header class="skhead">
+    <div class="wrap wide">
+      <div class="crumb"><a href="numericka-matematika.html">Numerická matematika</a><span>/</span>Materiály</div>
+      <h1>Vlastní čísla</h1>
     </div>
   </header>
 
-  <main class="wrap">
-    <div style="padding: 40px 0 70px; border-top: 1px solid var(--line);">
-      <h2 class="sec">Co je potřeba umět</h2>
+  <main class="wrap wide">
+    <div class="sk">
+      <aside class="toc">
+        <div class="tl">Obsah</div>
+        <a href="#start">Co je potřeba umět</a>
+        <a class="s2" href="#komplexni">Komplexní čísla</a>
+        <a class="s2" href="#nasobeni">Násobení matice vektorem</a>
+      </aside>
 
       <div class="txt">
-        <h3 class="sub">Komplexní čísla</h3>
+        <h2 class="ch" id="start">Co je potřeba umět</h2>
 
-        <p><b>Komplexní číslo</b> je číslo tvaru $z=a+bi$, kde $a,b\in\mathbb R$ jsou reálná čísla a $i$ je číslo, pro které platí $i^2=-1$. Číslo $a$ se nazývá reálná část, číslo $b$ imaginární část. Množinu všech komplexních čísel značíme $\mathbb C$. Reálná čísla jsou ta, která mají $b=0$.</p>
-        <p>Počítá se s nimi jako s obyčejnými výrazy, jen místo $i^2$ píšeme $-1$:</p>
-        <div class="eq">$(a+bi)+(c+di)=(a+c)+(b+d)i,$</div>
-        <div class="eq">$(a+bi)(c+di)=(ac-bd)+(ad+bc)i.$</div>
-
-        <p><b>Komplexně sdružené číslo</b> k číslu $z=a+bi$ je číslo $\bar z=a-bi$. Změníme tedy znaménko imaginární části.</p>
-
-        <p><b>Absolutní hodnota</b> komplexního čísla je
-        $|z|=\sqrt{z\bar z}=\sqrt{a^2+b^2}.$
-        Rovnost plyne z toho, že $z\bar z=(a+bi)(a-bi)=a^2-b^2i^2=a^2+b^2$.</p>
-
-        <p><b>Gaussova rovina.</b> Číslo $z=a+bi$ zakreslíme jako bod $(a,b)$. Vodorovná osa je reálná, svislá imaginární. Bod můžeš tahat myší nebo prstem.</p>
-
-        <div class="gp">
+        <h3 class="sub" id="komplexni">Komplexní čísla</h3>
+        <div class="rw">
+          <div class="tx">
+            <div class="def"><span class="lab">Definice</span>
+              <p><b>Komplexní číslo</b> je číslo tvaru $z=a+bi$, kde $a,b\in\mathbb R$ jsou reálná čísla a $i$ je číslo, pro které platí $i^2=-1$. Číslo $a$ se nazývá reálná část, číslo $b$ imaginární část. Množinu všech komplexních čísel značíme $\mathbb C$. Reálná čísla jsou ta, která mají $b=0$.</p>
+            </div>
+            <p>Počítá se s nimi jako s obyčejnými výrazy, jen místo $i^2$ píšeme $-1$:</p>
+            <div class="eq">$(a+bi)+(c+di)=(a+c)+(b+d)i,$</div>
+            <div class="eq">$(a+bi)(c+di)=(ac-bd)+(ad+bc)i.$</div>
+            <div class="def"><span class="lab">Definice</span>
+              <p><b>Komplexně sdružené číslo</b> k číslu $z=a+bi$ je číslo $\bar z=a-bi$. Změníme tedy znaménko imaginární části.</p>
+            </div>
+            <div class="def"><span class="lab">Definice</span>
+              <p><b>Absolutní hodnota</b> komplexního čísla je $|z|=\sqrt{z\bar z}=\sqrt{a^2+b^2}.$</p>
+            </div>
+            <p>Rovnost plyne z toho, že $z\bar z=(a+bi)(a-bi)=a^2-b^2i^2=a^2+b^2$.</p>
+          </div>
+          <div class="fg">
+            <p><b>Gaussova rovina.</b> Číslo $z=a+bi$ zakreslíme jako bod $(a,b)$. Vodorovná osa je reálná, svislá imaginární. Bod můžeš tahat myší nebo prstem.</p>
+            <div class="gp">
           <div class="ro"><div id="r1"></div><div id="r2"></div></div>
           <svg id="gp" viewBox="0 0 400 400" role="img" aria-label="Gaussova rovina, posuvné komplexní číslo z">
             <g id="grid" stroke="#d9d7ce" stroke-width="1"></g>
@@ -112,16 +144,19 @@
             <text id="tc">z̄</text>
           </svg>
         </div>
+          </div>
+        </div>
 
-        <h3 class="sub">Násobení matice vektorem</h3>
-
-        <div class="two">
-        <div>
-        <p>Vektor $x$ píšeme jako sloupec. Má-li matice $A$ sloupce $a_1,\dots,a_m$, je
-        $Ax=x_1a_1+x_2a_2+\dots+x_ma_m.$
-        Výsledek je tedy součet sloupců matice $A$, kde čísla $x_1,\dots,x_m$ jsou váhy: říkají, kolikrát se který sloupec vezme. Matice $A$ má $n$ řádků a $m$ sloupců, vektor $x$ má $m$ složek a výsledek $Ax$ má $n$ složek.</p>
-
-        <div class="cb">
+        <h3 class="sub" id="nasobeni">Násobení matice vektorem</h3>
+        <div class="rw">
+          <div class="tx">
+            <p>Vektor $x$ píšeme jako sloupec. Má-li matice $A$ sloupce $a_1,\dots,a_m$, je</p>
+            <div class="def"><span class="lab">Pozorování</span>
+              <div class="eq">$Ax=x_1a_1+x_2a_2+\dots+x_ma_m.$</div>
+            </div>
+            <p>Výsledek je tedy součet sloupců matice $A$, kde čísla $x_1,\dots,x_m$ jsou váhy: říkají, kolikrát se který sloupec vezme. Matice $A$ má $n$ řádků a $m$ sloupců, vektor $x$ má $m$ složek a výsledek $Ax$ má $n$ složek.</p>
+          </div>
+          <div class="fg"><div class="cb">
           <div class="ro"><div id="c1"></div></div>
           <svg id="cs" viewBox="0 0 400 400" role="img" aria-label="Ax jako vážený součet sloupců matice A">
             <g id="cgrid" stroke="#d9d7ce" stroke-width="1"></g>
@@ -140,13 +175,13 @@
             <label><span id="l1"></span><input id="s1" type="range" min="-1" max="5" step="0.5" value="3"></label>
             <label><span id="l2"></span><input id="s2" type="range" min="-1" max="5" step="0.5" value="4"></label>
           </div>
+        </div></div>
         </div>
-
-        </div>
-        <div>
-        <p>Zajímavé je, co $A$ udělá s celou jednotkovou kružnicí, tedy se všemi vektory délky 1. Obrazem je elipsa (případně úsečka nebo bod, když je matice singulární). Prvky matice se dají měnit posuvníky; na začátku je $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$ s poloosami $3$ a $1$.</p>
-
-        <div class="cb">
+        <div class="rw">
+          <div class="tx">
+            <p>Zajímavé je, co $A$ udělá s celou jednotkovou kružnicí, tedy se všemi vektory délky 1. Obrazem je elipsa (případně úsečka nebo bod, když je matice singulární). Prvky matice se dají měnit posuvníky; na začátku je $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$ s poloosami $3$ a $1$.</p>
+          </div>
+          <div class="fg"><div class="cb">
           <div class="ro"><div id="e0"></div><div id="e1"></div></div>
           <svg id="es" viewBox="0 0 400 400" role="img" aria-label="Jednotková kružnice a její obraz při zobrazení x ↦ Ax">
             <g id="egrid" stroke="#d9d7ce" stroke-width="1"></g>
@@ -167,7 +202,7 @@
             <label><span id="m21"></span><input id="a21" type="range" min="-3" max="3" step="0.5" value="1"></label>
             <label><span id="m22"></span><input id="a22" type="range" min="-3" max="3" step="0.5" value="2"></label>
           </div>
-        </div>
+        </div></div>
         </div>
       </div>
     </div>

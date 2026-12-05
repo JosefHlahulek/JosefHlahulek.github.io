@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Materiály · Numerická matematika · Josef Hlahulek</title>
-<meta name="description" content="Materiály k numerické matematice: co je potřeba umět.">
+<title>Vlastní čísla · Materiály · Numerická matematika · Josef Hlahulek</title>
+<meta name="description" content="Materiály k numerické matematice: vlastní čísla.">
 <meta name="theme-color" content="#f6f5f1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,6 +20,9 @@
   .sub { font-family: var(--serif); font-weight: 500; font-size: 24px; line-height: 1.25; margin: 38px 0 14px; }
   .sub .no { font-family: var(--mono); font-size: 14px; color: var(--accent); margin-right: 12px; }
   .eq { margin: 6px 0 16px; overflow-x: auto; }
+  .gp { margin: 18px 0 0; max-width: 420px; }
+  .gp > svg { width: 100%; height: auto; display: block; touch-action: none; user-select: none; }
+  .ro { font-size: 19px; margin: 0 0 8px; } .ro > div { min-height: 1.9em; }
   .fig { margin: 22px 0 8px; display: flex; flex-wrap: wrap; gap: 14px 34px; align-items: center; }
   .fig > svg { width: 300px; max-width: 100%; height: auto; flex: none; }
   .fig .cap { font-family: var(--serif); font-size: 18px; line-height: 1.7; color: var(--ink); max-width: 34ch; }
@@ -54,7 +57,7 @@
 
   <header class="hero short" id="top">
     <div class="wrap">
-      <h1 class="sm">Materiály</h1>
+      <h1 class="sm">Vlastní čísla</h1>
       <p class="lead"><a href="numericka-matematika.html" style="border-bottom:1px solid var(--ink)">Numerická matematika</a></p>
     </div>
   </header>
@@ -75,54 +78,30 @@
 
         <p><b>Absolutní hodnota</b> komplexního čísla je
         $|z|=\sqrt{z\bar z}=\sqrt{a^2+b^2}.$
-        Rovnost plyne z toho, že $z\bar z=(a+bi)(a-bi)=a^2-b^2i^2=a^2+b^2$. Je to nezáporné reálné číslo, takže odmocnina je v pořádku. Pro reálné číslo ($b=0$) je to obyčejná absolutní hodnota.</p>
+        Rovnost plyne z toho, že $z\bar z=(a+bi)(a-bi)=a^2-b^2i^2=a^2+b^2$.</p>
 
-        <p><b>Gaussova rovina.</b> Číslo $z=a+bi$ zakreslíme jako bod o souřadnicích $(a,b)$. Vodorovná osa je reálná, svislá imaginární. Číslo $|z|$ je potom vzdálenost bodu od počátku (Pythagorova věta pro trojúhelník s odvěsnami $|a|$ a $|b|$) a číslo $\bar z$ je bod souměrně sdružený s $z$ podle reálné osy.</p>
+        <p><b>Gaussova rovina.</b> Číslo $z=a+bi$ zakreslíme jako bod $(a,b)$. Vodorovná osa je reálná, svislá imaginární. Bod můžeš tahat myší nebo prstem.</p>
 
-        <div class="fig">
-          <svg viewBox="0 0 300 400" role="img" aria-label="Gaussova rovina s čísly z = 3 + 4i a sdruženým číslem">
-            <g stroke="#d9d7ce" stroke-width="1">
-              <line x1="104" y1="30" x2="104" y2="376"/><line x1="138" y1="30" x2="138" y2="376"/><line x1="172" y1="30" x2="172" y2="376"/><line x1="206" y1="30" x2="206" y2="376"/><line x1="240" y1="30" x2="240" y2="376"/>
-              <line x1="36" y1="64" x2="274" y2="64"/><line x1="36" y1="98" x2="274" y2="98"/><line x1="36" y1="132" x2="274" y2="132"/><line x1="36" y1="166" x2="274" y2="166"/>
-              <line x1="36" y1="234" x2="274" y2="234"/><line x1="36" y1="268" x2="274" y2="268"/><line x1="36" y1="302" x2="274" y2="302"/><line x1="36" y1="336" x2="274" y2="336"/>
-            </g>
-            <g stroke="#0d1b2a" stroke-width="1.4">
-              <line x1="30" y1="200" x2="282" y2="200"/><line x1="70" y1="376" x2="70" y2="22"/>
-            </g>
-            <g class="m" text-anchor="middle">
-              <text class="m" x="104" y="218">1</text><text class="m" x="138" y="218">2</text><text class="m" x="172" y="218">3</text><text class="m" x="206" y="218">4</text>
-              <text class="m" x="60" y="172" text-anchor="end">1</text>
-            </g>
-            <text class="m" x="276" y="190" text-anchor="end">Re</text>
-            <text class="m" x="78" y="30">Im</text>
-            <text class="m" x="60" y="70" text-anchor="end">4</text><text class="m" x="60" y="104" text-anchor="end">3</text><text class="m" x="60" y="138" text-anchor="end">2</text><text class="m" x="60" y="342" text-anchor="end">−4</text>
-            <!-- odvěsny a přepona -->
-            <line x1="70" y1="200" x2="172" y2="200" stroke="#6b7782" stroke-width="1.4" stroke-dasharray="4 4"/>
-            <line x1="172" y1="200" x2="172" y2="64" stroke="#6b7782" stroke-width="1.4" stroke-dasharray="4 4"/>
-            <line x1="70" y1="200" x2="172" y2="64" stroke="#0b6e8a" stroke-width="2.2"/>
-            <line x1="172" y1="200" x2="172" y2="336" stroke="#6b7782" stroke-width="1.4" stroke-dasharray="4 4"/>
-            <line x1="70" y1="200" x2="172" y2="336" stroke="#0d1b2a" stroke-opacity=".35" stroke-width="1.4"/>
-            <circle cx="172" cy="64" r="5" fill="#0b6e8a"/><circle cx="172" cy="336" r="5" fill="#0d1b2a"/>
-            <text class="ac" x="182" y="62">z = 3 + 4i</text>
-            <g><text x="182" y="344">z</text><line x1="183" y1="331" x2="192" y2="331" stroke="#0d1b2a" stroke-width="1.2"/><text x="194" y="344">= 3 − 4i</text></g>
-            <text class="ac" x="94" y="124" transform="rotate(-53 94 124)">|z| = 5</text>
+        <div class="gp">
+          <div class="ro"><div id="r1"></div><div id="r2"></div></div>
+          <svg id="gp" viewBox="0 0 400 400" role="img" aria-label="Gaussova rovina, posuvné komplexní číslo z">
+            <g id="grid" stroke="#d9d7ce" stroke-width="1"></g>
+            <g stroke="#0d1b2a" stroke-width="1.4"><line x1="10" y1="200" x2="392" y2="200"/><line x1="200" y1="392" x2="200" y2="8"/></g>
+            <text class="m" x="388" y="190" text-anchor="end">Re</text>
+            <text class="m" x="208" y="20">Im</text>
+            <circle id="circ" cx="200" cy="200" r="0" fill="none" stroke="#0b6e8a" stroke-opacity=".35" stroke-width="1.4" stroke-dasharray="3 5"/>
+            <line id="zb" x1="0" y1="0" x2="0" y2="0" stroke="#6b7782" stroke-width="1.2" stroke-dasharray="4 4"/>
+            <line id="la" stroke="#6b7782" stroke-width="1.4" stroke-dasharray="4 4"/>
+            <line id="lb" stroke="#6b7782" stroke-width="1.4" stroke-dasharray="4 4"/>
+            <line id="hy" x1="200" y1="200" stroke="#0b6e8a" stroke-width="2.4"/>
+            <line id="hc" x1="200" y1="200" stroke="#0d1b2a" stroke-opacity=".3" stroke-width="1.4"/>
+            <circle id="pc" r="5" fill="#0d1b2a"/>
+            <circle id="pz" r="7" fill="#0b6e8a" style="cursor:grab"/>
+            <circle id="hit" r="26" fill="transparent" style="cursor:grab;touch-action:none"/>
+            <text class="ac" id="tz">z</text>
+            <text id="tc">z̄</text>
           </svg>
-          <div class="cap">
-            <p>Číslo $z=3+4i$ je bod $(3,4)$. Jeho vzdálenost od počátku je $\sqrt{3^2+4^2}=5$.</p>
-            <p>Sdružené číslo $\bar z=3-4i$ leží pod reálnou osou přesně naproti.</p>
-          </div>
         </div>
-
-        <details class="ex">
-          <summary>Příklad</summary>
-          <div class="body">
-            <p>Vezmeme $z=3+4i$. Pak $\bar z=3-4i$ a</p>
-            <div class="fm">$z\bar z=(3+4i)(3-4i)=9-16i^2=9+16=25,\qquad |z|=\sqrt{25}=5.$</div>
-            <p>Stejný výsledek dá vzorec $\sqrt{a^2+b^2}=\sqrt{3^2+4^2}=5$.</p>
-            <p>Druhá mocnina je $z^2=(3+4i)^2=9+24i+16i^2=-7+24i$ a její absolutní hodnota je $\sqrt{(-7)^2+24^2}=\sqrt{625}=25=|z|^2$.</p>
-            <p>Obecně platí $|zw|=|z|\,|w|$, protože $|zw|^2=zw\,\bar z\bar w=(z\bar z)(w\bar w)=|z|^2|w|^2$. Odtud $|z^k|=|z|^k$. Je-li $|z|<1$, jde $|z|^k\to0$, a proto $z^k\to0$. Například pro $z=0{,}3+0{,}4i$ je $|z|=0{,}5$ a $|z^k|=0{,}5^k\to0$. Na tomto faktu stojí konvergence většiny metod, které přijdou později.</p>
-          </div>
-        </details>
       </div>
     </div>
   </main>
@@ -143,6 +122,47 @@
     });
   }
   render(document.querySelector('main'));
+})();
+
+(function () {
+  var U = 40, O = 200, svg = document.getElementById('gp');
+  function $(id) { return document.getElementById(id); }
+  var g = '';
+  for (var k = -4; k <= 4; k++) { if (!k) continue; var v = O + k * U;
+    g += '<line x1="' + v + '" y1="8" x2="' + v + '" y2="392"/><line x1="10" y1="' + v + '" x2="392" y2="' + v + '"/>'; }
+  $('grid').innerHTML = g;
+  var a = 3, b = 2;
+  function fmt(x) { return String(x).replace('.', '{,}'); }
+  function upd() {
+    var X = O + a * U, Y = O - b * U, Yc = O + b * U, r = Math.sqrt(a * a + b * b);
+    $('circ').setAttribute('r', r * U);
+    [['pz', X, Y], ['hit', X, Y], ['pc', X, Yc]].forEach(function (q) { $(q[0]).setAttribute('cx', q[1]); $(q[0]).setAttribute('cy', q[2]); });
+    function ln(id, x1, y1, x2, y2) { var e = $(id); e.setAttribute('x1', x1); e.setAttribute('y1', y1); e.setAttribute('x2', x2); e.setAttribute('y2', y2); }
+    ln('hy', O, O, X, Y); ln('hc', O, O, X, Yc);
+    ln('la', O, O, X, O); ln('lb', X, O, X, Y); ln('zb', X, Y, X, Yc);
+    var tz = $('tz'), tc = $('tc'), dx = a >= 0 ? 12 : -12, an = a >= 0 ? 'start' : 'end';
+    tz.setAttribute('x', X + dx); tz.setAttribute('y', Y - 10); tz.setAttribute('text-anchor', an); tz.textContent = 'z';
+    tc.setAttribute('x', X + dx); tc.setAttribute('y', Yc + 22); tc.setAttribute('text-anchor', an); tc.textContent = 'z̄';
+    tc.style.display = $('pc').style.display = $('hc').style.display = $('zb').style.display = (b === 0) ? 'none' : '';
+    var sb = b < 0 ? '-' : '+', ab = Math.abs(b), rr = Math.round(r * 100) / 100;
+    var pa = a < 0 ? '(' + fmt(a) + ')' : fmt(a);
+    var t1 = 'z=' + fmt(a) + sb + fmt(ab) + 'i,\\qquad \\bar z=' + fmt(a) + (b < 0 ? '+' : '-') + fmt(ab) + 'i';
+    var t2 = '|z|=\\sqrt{' + pa + '^2+' + fmt(ab) + '^2}=' + fmt(rr);
+    katex.render(t1, $('r1'), { throwOnError: false }); katex.render(t2, $('r2'), { throwOnError: false });
+  }
+  function move(e) {
+    var rc = svg.getBoundingClientRect(), s = 400 / rc.width;
+    var x = (e.clientX - rc.left) * s, y = (e.clientY - rc.top) * s;
+    a = Math.max(-4.5, Math.min(4.5, Math.round((x - O) / U * 10) / 10));
+    b = Math.max(-4.5, Math.min(4.5, Math.round((O - y) / U * 10) / 10));
+    upd();
+  }
+  var drag = false;
+  svg.addEventListener('pointerdown', function (e) { drag = true; svg.setPointerCapture(e.pointerId); move(e); e.preventDefault(); });
+  svg.addEventListener('pointermove', function (e) { if (drag) move(e); });
+  svg.addEventListener('pointerup', function () { drag = false; });
+  svg.addEventListener('pointercancel', function () { drag = false; });
+  upd();
 })();
 </script>
 <script src="assets/site.js"></script>

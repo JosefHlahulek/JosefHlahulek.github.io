@@ -289,7 +289,10 @@
         <div class="eq">$r_{ij}=q_i^*w,\qquad w\leftarrow w-r_{ij}\,q_i,$</div>
         <p>nakonec $r_{jj}=\|w\|$ a $q_j=w/r_{jj}$. Každé odečtení odstraní z $w$ složku ve směru $q_i$ (projekci z minulého oddílu), takže $w$ je potom kolmé na $q_i$. Po všech odečteních je kolmé na všechna předchozí $q_i$ a stačí ho znormovat.</p>
         <details class="anim" open><summary>Animace · Gram–Schmidt v rovině</summary><div class="cb"><svg id="gs2s" viewBox="0 0 400 400" role="img" aria-label="Gramův–Schmidtův proces v rovině"><g id="gs2g" stroke="#e4e2d9" stroke-width="1"></g><g stroke="#0d1b2a" stroke-width="1.4"><line x1="10" y1="200" x2="392" y2="200"/><line x1="200" y1="392" x2="200" y2="8"/></g><g id="gs2d"></g></svg><div class="sl"><label><span id="gs2l"></span><input id="gs2k" type="range" min="0" max="3" step="1" value="3"></label></div><div class="ro"><div id="gs21"></div><div id="gs22"></div><div id="gs23"></div></div></div></details>
-        <p>Průběžné odečítání z aktualizovaného $w$, jak je psáno výše, se nazývá <b>modifikovaná varianta</b> (MGS). <b>Klasická varianta</b> (CGS) počítá všechny koeficienty z původního vektoru, tedy $r_{ij}=q_i^*a_j$. V přesné aritmetice dávají obě stejný výsledek, v počítači je však MGS stabilnější.</p>
+        <p>Průběžné odečítání z aktualizovaného $w$, jak je napsáno výše, je <b>modifikovaná varianta</b> (MGS). <b>Klasická varianta</b> (CGS) bere všechny koeficienty z původního vektoru, $r_{ij}=q_i^*a_j$, a odečte je najednou: $w=a_j-\sum_{i<j} r_{ij}\,q_i$. Liší se tedy jen tím, ze kterého vektoru se koeficient počítá: u CGS z $a_j$, u MGS z aktuálního $w$.</p>
+        <p>V přesné aritmetice vyjde totéž, protože vektory $q_i$ jsou kolmé a odečtení složek ve směrech $q_1,\dots,q_{i-1}$ nezmění skalární součin s $q_i$, tedy $q_i^*w=q_i^*a_j$. V počítači ale $q_i$ kolmé přesně nejsou. CGS pak všechny koeficienty spočítá z původního vektoru a nijak nereaguje na to, že odečtení $q_1$ už zasáhlo i složku ve směru $q_2$. MGS počítá každý další koeficient z vektoru, ze kterého už se odečítalo, a chybu předchozího kroku tak při dalším odečtení zčásti napraví. Navíc se u MGS odečítá z $w$, který je malý, když je $a_j$ téměř v obalu předchozích vektorů, takže je malá i chyba. U CGS se odečítá z celého $a_j$. Právě tento případ, tedy téměř závislé sloupce a velké $\kappa(A)$, je pro CGS nebezpečný: ztráta ortogonality roste zhruba s $\kappa(A)^2$, kdežto u MGS jen s $\kappa(A)$.</p>
+        <p>Na obrázku jsou $q_1$ a $q_2$ jen téměř kolmé; odchylku od pravého úhlu volíš posuvníkem. Vektor $a$ leží v jejich rovině a po odečtení obou složek by v ní nemělo nic zůstat. Označme $e_{\mathrm{CGS}}$ a $e_{\mathrm{MGS}}$ to, co v rovině po odečtení zůstalo u klasické a u modifikované varianty. Bod $a$ můžeš tahat; všimni si, že zbytek u MGS je malý hlavně tehdy, když je $a$ blízko směru $q_1$.</p>
+        <details class="anim" open><summary>Animace · Co zůstane po odečtení: CGS a MGS</summary><div class="cb"><svg id="mgs" viewBox="0 0 400 400" role="img" aria-label="Zbytek po odečtení u CGS a MGS"><g id="mgg" stroke="#e4e2d9" stroke-width="1"></g><g stroke="#0d1b2a" stroke-width="1.4"><line x1="10" y1="200" x2="392" y2="200"/><line x1="200" y1="392" x2="200" y2="8"/></g><g id="mgd"></g></svg><div class="sl"><label><span id="mgl"></span><input id="mgk" type="range" min="0" max="30" step="5" value="15"></label></div><div class="ro"><div id="mg1"></div><div id="mg2"></div></div></div></details>
         <details class="anim" open><summary>Animace · Klasická a modifikovaná varianta v počítači</summary><div class="cb"><svg id="sts" viewBox="0 0 400 190" role="img" aria-label="Ztráta ortogonality u CGS a MGS"></svg><div class="sl"><label><span id="stl"></span><input id="stk" type="range" min="1" max="8" step="1" value="6"></label></div><div class="ro"><div id="st1"></div><div id="st2"></div></div></div></details>
         <p>Přečteme-li proces zpětně, dostaneme $a_j=\sum_{i\le j} r_{ij}\,q_i$, tedy $a_j=r_{1j}q_1+\dots+r_{jj}q_j$. V maticovém zápisu je to <b>QR rozklad</b></p>
         <div class="eq">$A=QR,$</div>
@@ -925,6 +928,28 @@
   })();
 })();
 </script>
+<script>
+(function () {
+  var M = window.MX, $ = M.$, K = M.K, r2 = M.r2, O = M.O, L = M.L, T = M.T, INK = M.INK, GR = M.GR, U = 58, a = [3, 0.5];
+  function dp(u, v) { return u[0] * v[0] + u[1] * v[1]; }
+  function sub(u, v, c) { return [u[0] - c * v[0], u[1] - c * v[1]]; }
+  M.gridIn('mgg', U, O, 3);
+  function upd() {
+    var deg = +$('mgk').value, d = deg * Math.PI / 180, q1 = [1, 0], q2 = [Math.sin(d), Math.cos(d)];
+    var ec = sub(sub(a, q1, dp(q1, a)), q2, dp(q2, a)), w1 = sub(a, q1, dp(q1, a)), em = sub(w1, q2, dp(q2, w1)), n = function (v) { return Math.hypot(v[0], v[1]); };
+    var g = L([0, 0], a, U, GR, 2, 'ah1') + M.dot(a, U, 5, GR) + T(a, U, 'a', 9, -9);
+    g += L([0, 0], q1, U, INK, 3, 'ah3') + T(q1, U, 'q₁', -6, -14) + L([0, 0], q2, U, INK, 3, 'ah3') + T(q2, U, 'q₂', -26, 4);
+    g += L([0, 0], ec, U, INK, 2.4, 'ah2') + M.dot(ec, U, 4, INK) + T(ec, U, 'CGS', -50, 22);
+    g += L([0, 0], em, U, GR, 2.4, 'ah1', '4 3') + M.dot(em, U, 4, GR) + T(em, U, 'MGS', 10, 34);
+    $('mgd').innerHTML = g;
+    $('mgl').textContent = 'odchylka ' + deg + '°';
+    K('mg1', '\\|e_{\\mathrm{CGS}}\\|=' + r2(n(ec)) + ',\\qquad \\|e_{\\mathrm{MGS}}\\|=' + r2(n(em)));
+    K('mg2', 'q_1^*q_2=' + r2(dp(q1, q2)) + ',\\qquad \\|a\\|=' + r2(n(a)));
+  }
+  $('mgk').addEventListener('input', upd); M.mkdrag($('mgs'), [a], U, upd); upd();
+})();
+</script>
+
 <script>
 (function () {
   var SUB = '₀₁₂₃₄₅₆₇₈₉';

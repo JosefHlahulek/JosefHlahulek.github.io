@@ -40,18 +40,44 @@
   .gp > .ro, .cb > .ro { order: 3; margin: 6px 0 0; text-align: center; font-size: 20px; }
   .ro > div { min-height: 1.9em; }
   .sl { display: grid; gap: 4px; margin-top: 8px; font-size: 18px; text-align: left; }
-  .sl label { display: grid; grid-template-columns: 6.5em 1fr; gap: 10px; align-items: center; }
+  .sl label { display: grid; grid-template-columns: 9em 1fr; gap: 10px; align-items: center; }
   .sl4 { grid-template-columns: 1fr 1fr; gap: 4px 22px; }
   .sl4 label { grid-template-columns: 4.6em 1fr; }
   .sl input { accent-color: var(--ink); width: 100%; }
   svg text { font-family: KaTeX_Math, 'Latin Modern Math', 'Times New Roman', serif; font-style: italic; font-size: 19px; fill: #0d1b2a; }
   svg text.m { font-family: KaTeX_Main, 'Times New Roman', serif; font-style: normal; font-size: 15px; fill: #444; }
   svg tspan.sb { baseline-shift: sub; font-size: 70%; font-style: normal; font-family: KaTeX_Main, serif; }
+  details.anim { max-width: 540px; margin: 10px auto 24px; border-top: 1px solid var(--line); }
+  details.anim > summary { cursor: pointer; list-style: none; padding: 9px 0 6px; font-family: var(--mono); font-size: 12px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); text-align: left; }
+  details.anim > summary::-webkit-details-marker { display: none; }
+  details.anim > summary::before { content: "▸"; display: inline-block; width: 1.3em; }
+  details.anim[open] > summary::before { content: "▾"; }
+  details.anim > summary:hover { color: var(--ink); }
+  details.anim .gp, details.anim .cb { margin-top: 2px; }
+  .animbar { text-align: center; margin: -10px 0 22px; }
+  .animbar button, .btns button { font-family: var(--sans, Inter, sans-serif); font-size: 13px; color: var(--ink); background: transparent; border: 1px solid var(--ink); padding: 5px 14px; cursor: pointer; border-radius: 0; }
+  .animbar button:hover, .btns button:hover { background: var(--ink); color: var(--bg); }
+  .btns { display: flex; gap: 10px; justify-content: center; margin-top: 4px; }
+  .btns button.on { background: var(--ink); color: var(--bg); }
+  .bt3 { margin: 6px 0 12px; }
+  .hmr { min-height: 4.6em; }
+  .hmr > div:nth-child(2) { font-size: 17px; color: var(--muted); }
+  .trw { display: flex; align-items: center; justify-content: center; gap: 14px; height: 190px; }
+  .trn { font-size: 22px; }
+  .trm { box-sizing: content-box; position: relative; border-left: 2px solid var(--ink); border-right: 2px solid var(--ink); }
+  .trm::before, .trm::after { content: ""; position: absolute; left: -2px; width: 8px; height: 0; border-top: 2px solid var(--ink); }
+  .trm::before { top: -2px; } .trm::after { bottom: -2px; }
+  .tc { position: absolute; display: flex; align-items: center; justify-content: center; font-size: 22px; box-sizing: border-box; border: 1px solid rgba(255,255,255,.7); }
   @media (max-width: 1100px) { .sk { grid-template-columns: minmax(0, 1fr); } .toc { display: none; } .txt { text-align: left; } }
 </style>
 
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+              <marker id="ah1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0d1b2a"/></marker>
+              <marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0d1b2a"/></marker>
+              <marker id="ah3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0d1b2a"/></marker>
+            </defs></svg>
 <div class="page">
   <nav>
     <div class="wrap wide">
@@ -80,10 +106,12 @@
         <a class="s2" href="#komplexni">Komplexní čísla</a>
         <a class="s2" href="#nasobeni">Násobení matice vektorem</a>
         <a class="s2" href="#obal">Lineární obal, báze</a>
+        <a class="s2" href="#skalarni">Skalární součin, norma</a>
       </aside>
 
       <div class="txt">
         <h2 class="ch" id="start">Co je potřeba umět</h2>
+        <div class="animbar"><button type="button" id="animtoggle">Skrýt všechny animace</button></div>
 
         <h3 class="sub" id="komplexni">Komplexní čísla</h3>
         <p><b>Definice.</b> <b>Komplexní číslo</b> je číslo tvaru $z=a+bi$, kde $a,b\in\mathbb R$ jsou reálná čísla a $i$ je číslo, pro které platí $i^2=-1$. Číslo $a$ se nazývá reálná část, číslo $b$ imaginární část. Množinu všech komplexních čísel značíme $\mathbb C$. Reálná čísla jsou ta, která mají $b=0$.</p>
@@ -95,7 +123,7 @@
         <div class="eq">$|z|=\sqrt{z\bar z}=\sqrt{a^2+b^2}.$</div>
         <p>Rovnost plyne z toho, že $z\bar z=(a+bi)(a-bi)=a^2-b^2i^2=a^2+b^2$.</p>
         <p><b>Gaussova rovina.</b> Číslo $z=a+bi$ zakreslíme jako bod $(a,b)$. Vodorovná osa je reálná, svislá imaginární. Bod můžeš tahat myší nebo prstem.</p>
-        <div class="gp">
+        <details class="anim" open><summary>Animace · Gaussova rovina</summary><div class="gp">
           <div class="ro"><div id="r1"></div><div id="r2"></div></div>
           <svg id="gp" viewBox="0 0 400 400" role="img" aria-label="Gaussova rovina, posuvné komplexní číslo z">
             <g id="grid" stroke="#d9d7ce" stroke-width="1"></g>
@@ -114,22 +142,17 @@
             <text class="ac" id="tz">z</text>
             <text id="tc">z̄</text>
           </svg>
-        </div>
+        </div></details>
 
         <h3 class="sub" id="nasobeni">Násobení matice vektorem</h3>
         <p>Vektor $x$ píšeme jako sloupec. Má-li matice $A$ sloupce $a_1,\dots,a_m$, platí</p>
         <div class="eq">$Ax=x_1a_1+x_2a_2+\dots+x_ma_m.$</div>
         <p>Výsledek je tedy součet sloupců matice $A$, kde čísla $x_1,\dots,x_m$ jsou váhy: říkají, kolikrát se který sloupec vezme. Matice $A$ má $n$ řádků a $m$ sloupců, vektor $x$ má $m$ složek a výsledek $Ax$ má $n$ složek.</p>
-        <div class="cb">
+        <details class="anim" open><summary>Animace · Skládání ze sloupců</summary><div class="cb">
           <div class="ro"><div id="c1"></div></div>
           <svg id="cs" viewBox="0 0 400 400" role="img" aria-label="Ax jako vážený součet sloupců matice A">
             <g id="cgrid" stroke="#d9d7ce" stroke-width="1"></g>
             <g stroke="#0d1b2a" stroke-width="1.4"><line x1="40" y1="360" x2="396" y2="360"/><line x1="60" y1="380" x2="60" y2="8"/></g>
-            <defs>
-              <marker id="ah1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0d1b2a"/></marker>
-              <marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0d1b2a"/></marker>
-              <marker id="ah3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0d1b2a"/></marker>
-            </defs>
             <line id="ca1" stroke="#0d1b2a" stroke-width="2.4" marker-end="url(#ah1)"/>
             <line id="ca2" stroke="#0d1b2a" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#ah2)"/>
             <line id="cax" stroke="#0d1b2a" stroke-width="2.4" marker-end="url(#ah3)"/>
@@ -139,9 +162,9 @@
             <label><span id="l1"></span><input id="s1" type="range" min="-1" max="5" step="0.5" value="3"></label>
             <label><span id="l2"></span><input id="s2" type="range" min="-1" max="5" step="0.5" value="4"></label>
           </div>
-        </div>
+        </div></details>
         <p>Zajímavé je, co $A$ udělá s celou jednotkovou kružnicí, tedy se všemi vektory délky 1. Obrazem je elipsa (případně úsečka nebo bod, když je matice singulární). Prvky matice se dají měnit posuvníky; na začátku je $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$ s poloosami $3$ a $1$.</p>
-        <div class="cb">
+        <details class="anim" open><summary>Animace · Jednotková kružnice a elipsa</summary><div class="cb">
           <div class="ro"><div id="e0"></div><div id="e1"></div></div>
           <svg id="es" viewBox="0 0 400 400" role="img" aria-label="Jednotková kružnice a její obraz při zobrazení x ↦ Ax">
             <g id="egrid" stroke="#d9d7ce" stroke-width="1"></g>
@@ -162,7 +185,7 @@
             <label><span id="m21"></span><input id="a21" type="range" min="-3" max="3" step="0.5" value="1"></label>
             <label><span id="m22"></span><input id="a22" type="range" min="-3" max="3" step="0.5" value="2"></label>
           </div>
-        </div>
+        </div></details>
 
         <h3 class="sub" id="obal">Lineární obal, nezávislost, báze, dimenze</h3>
         <p><b>Definice.</b> <b>Lineární obal</b> vektorů $v_1,\dots,v_k$, značený $\operatorname{span}\{v_1,\dots,v_k\}$, je množina všech jejich lineárních kombinací $c_1v_1+\dots+c_kv_k$, kde $c_1,\dots,c_k$ jsou čísla. Je to všechno, kam se dá dojít, když se vektory natahují a sčítají.</p>
@@ -171,7 +194,7 @@
         <p>Závislost znamená, že se některý z vektorů dá napsat jako kombinace ostatních, takže nepřidává nový směr a lineární obal se jeho přidáním nezvětší.</p>
         <p><b>Definice.</b> <b>Báze</b> prostoru je lineárně nezávislá množina vektorů, jejíž lineární obal je celý prostor. Každý vektor prostoru se pak dá pomocí báze napsat jediným způsobem; příslušným číslům $c_1,\dots,c_k$ se říká souřadnice vektoru v bázi. Počet vektorů báze je <b>dimenze</b> prostoru.</p>
         <p>V rovině: táhni konce vektorů $v_1$, $v_2$ a bod $p$.</p>
-        <div class="cb">
+        <details class="anim" open><summary>Animace · Obal, závislost a souřadnice v rovině</summary><div class="cb">
               <div class="ro"><div id="q1"></div><div id="q2"></div><div id="q3"></div></div>
               <svg id="ls" viewBox="0 0 400 400" role="img" aria-label="Lineární obal, závislost a souřadnice v rovině">
                 <rect id="ltint" x="0" y="0" width="400" height="400" fill="#0d1b2a" fill-opacity=".05"/>
@@ -186,18 +209,77 @@
                 <circle id="lp" r="6" fill="#0d1b2a"/>
                 <text id="lt1" fill="#0d1b2a">v₁</text><text id="lt2" fill="#0d1b2a">v₂</text><text id="ltp">p</text>
               </svg>
-            </div>
+            </div></details>
         <p>Ve třech rozměrech je situace stejná. Tři vektory $v_1,v_2,v_3$ jsou nezávislé, právě když neleží v jedné rovině, tedy když rovnoběžnostěn, který určují, nemá nulový objem. Pak tvoří bázi $\mathbb R^3$. Leží-li $v_3$ v rovině $\operatorname{span}\{v_1,v_2\}$, je obalem jen tato rovina. Obrázek se dá otáčet tažením myší, posuvník mění třetí složku vektoru $v_3$.</p>
-        <div class="cb">
+        <details class="anim" open><summary>Animace · Tři vektory v prostoru</summary><div class="cb">
               <div class="ro"><div id="t1"></div><div id="t2"></div></div>
               <svg id="ts" viewBox="0 0 400 400" role="img" aria-label="Tři vektory v prostoru a rovnoběžnostěn" style="cursor:grab"><g id="tg"></g></svg>
               <div class="sl">
                 <label><span id="th"></span><input id="hs" type="range" min="-2" max="2" step="0.5" value="1"></label>
               </div>
-            </div>
+            </div></details>
         <p><b>Definice.</b> <b>Hodnost</b> $\operatorname{rank}(A)$ matice $A$ je počet jejích lineárně nezávislých sloupců, tedy dimenze lineárního obalu sloupců.</p>
         <p><b>Definice.</b> Čtvercová matice $A$ rozměru $n\times n$ je <b>regulární</b>, má-li hodnost $n$, tj. její sloupce tvoří bázi. Ekvivalentně: existuje inverzní matice $A^{-1}$, pro kterou $AA^{-1}=A^{-1}A=I$, kde $I$ je jednotková matice; rovnice $Ax=0$ má jediné řešení $x=0$; determinant $\det A\neq 0$.</p>
         <p><b>Definice.</b> Podprostor $V$ je <b>$A$-invariantní</b>, jestliže z $x\in V$ plyne $Ax\in V$. Matice $A$ z něj tedy nikdy „nevyskočí“.</p>
+
+        <h3 class="sub" id="skalarni">Skalární součin, norma, ortogonalita</h3>
+
+        <p><b>Definice.</b> <b>Transponovaná matice</b> $A^T$ k matici $A$ vznikne tak, že se vymění řádky a sloupce: $(A^T)_{ij}=a_{ji}$, kde $a_{ji}$ je prvek matice $A$ v $j$-tém řádku a $i$-tém sloupci. Matice rozměru $n\times m$ se tak změní na matici rozměru $m\times n$.</p>
+        <details class="anim" open><summary>Animace · Transponování</summary><div class="cb"><div class="trw"><div class="trn" id="trn"></div><div class="trm" id="trm"></div></div><div class="sl"><label><span id="trl"></span><input id="trs" type="range" min="0" max="1" step="0.01" value="0"></label><div class="btns"><button type="button" id="trp">Přehrát</button></div></div><div class="ro"><div id="trr"></div></div></div></details>
+        <p>Pro součin platí $(AB)^T=B^TA^T$, pořadí se tedy otočí. Důvod je vidět už na rozměrech: je-li $A$ rozměru $n\times m$ a $B$ rozměru $m\times p$, má $AB$ rozměr $n\times p$, a tak $(AB)^T$ má rozměr $p\times n$. Součin $B^T$ (rozměr $p\times m$) s $A^T$ (rozměr $m\times n$) má právě tento rozměr, kdežto $A^TB^T$ se v obecném případě nedá ani vynásobit.</p>
+        <details class="anim" open><summary>Animace · Rozměry u součinu a transpozice</summary><div class="cb"><svg id="dms" viewBox="0 0 400 290" role="img" aria-label="Rozměry matic u součinu a transpozice"></svg><div class="sl"><label><span id="dml1"></span><input id="dmn" type="range" min="1" max="5" step="1" value="2"></label><label><span id="dml2"></span><input id="dmm" type="range" min="1" max="5" step="1" value="3"></label><label><span id="dml3"></span><input id="dmp" type="range" min="1" max="5" step="1" value="4"></label></div><div class="ro"><div id="dmr"></div><div id="dmr2"></div></div></div></details>
+
+        <p><b>Definice.</b> <b>Hermitovsky sdružená matice</b> $A^*$ vznikne z $A$ tak, že ji transponujeme a každý prvek nahradíme komplexně sdruženým číslem: $(A^*)_{ij}=\overline{a_{ji}}$. Pro matici s reálnými prvky je $A^*=A^T$. Také zde platí $(AB)^*=B^*A^*$. Vektor $x$ s $m$ složkami píšeme jako sloupec, takže $x^*$ je řádek, jehož složky jsou komplexně sdružené složky $x$.</p>
+        <details class="anim" open><summary>Animace · Hermitovsky sdružená matice</summary><div class="cb"><div class="btns bt3"><button type="button" data-s="0">A</button><button type="button" data-s="1">Ā</button><button type="button" data-s="2">A*</button></div><div class="ro hmr"><div id="hm1"></div><div id="hm2"></div></div></div></details>
+
+        <p><b>Definice.</b> <b>Skalární součin</b> vektorů $x,y$ s $m$ složkami je číslo
+        $x^*y=\sum_{j=1}^m \overline{x_j}\,y_j.$
+        Je to součin matice $1\times m$ s maticí $m\times 1$, tedy matice $1\times 1$, kterou považujeme za číslo. Pro reálné vektory je $x^*y=x_1y_1+\dots+x_my_m$ a platí $x^*y=\|x\|\,\|y\|\cos\theta$, kde $\theta$ je úhel mezi vektory a $\|x\|$ je délka vektoru $x$ (definujeme ji hned níže).</p>
+        <details class="anim" open><summary>Animace · Skalární součin</summary><div class="cb"><svg id="sps" viewBox="0 0 400 400" role="img" aria-label="Skalární součin dvou vektorů"><g id="spg" stroke="#e4e2d9" stroke-width="1"></g><g stroke="#0d1b2a" stroke-width="1.4"><line x1="10" y1="200" x2="392" y2="200"/><line x1="200" y1="392" x2="200" y2="8"/></g><g id="spd"></g></svg><div class="ro"><div id="sp1"></div><div id="sp2"></div></div></div></details>
+
+        <p><b>Definice.</b> <b>Norma</b> (délka) vektoru $x$ je
+        $\|x\|=\sqrt{x^*x}=\sqrt{\textstyle\sum_{j}|x_j|^2}.$
+        Vzorec je Pythagorova věta zobecněná na více rozměrů: ve třech rozměrech se nejprve spočítá úhlopříčka v podstavě a potom úhlopříčka celého kvádru.</p>
+        <details class="anim" open><summary>Animace · Norma ve třech rozměrech</summary><div class="cb"><svg id="n3s" viewBox="0 0 400 400" role="img" aria-label="Norma vektoru ve třech rozměrech" style="cursor:grab"><g id="n3g"></g></svg><div class="sl"><label><span id="n3l1"></span><input id="n3a" type="range" min="-3" max="3" step="0.5" value="2"></label><label><span id="n3l2"></span><input id="n3b" type="range" min="-3" max="3" step="0.5" value="2"></label><label><span id="n3l3"></span><input id="n3c" type="range" min="-3" max="3" step="0.5" value="1"></label></div><div class="ro"><div id="n3r"></div></div></div></details>
+
+        <p><b>Definice.</b> Vektory $x,y$ jsou <b>ortogonální</b> (kolmé), píšeme $x\perp y$, jestliže $x^*y=0$.</p>
+        <p>Proč je to právě kolmost, ukazuje Pythagorova věta. Pro libovolné vektory je
+        $\|x+y\|^2=(x+y)^*(x+y)=x^*x+x^*y+y^*x+y^*y.$
+        U reálných vektorů jsou prostřední dva členy stejné, takže $\|x+y\|^2=\|x\|^2+\|y\|^2+2\,x^*y$. Vektory $x$, $y$ a $x+y$ tvoří trojúhelník a rovnost $\|x+y\|^2=\|x\|^2+\|y\|^2$ platí právě tehdy, když $x^*y=0$. Podle obrácené Pythagorovy věty je to právě tehdy, když je trojúhelník pravoúhlý, tedy když $x$ a $y$ jsou kolmé.</p>
+        <details class="anim" open><summary>Animace · Proč je nulový skalární součin kolmost</summary><div class="cb"><svg id="ors" viewBox="0 0 400 400" role="img" aria-label="Pythagorova věta a ortogonalita"><g id="org" stroke="#e4e2d9" stroke-width="1"></g><g stroke="#0d1b2a" stroke-width="1.4"><line x1="10" y1="200" x2="392" y2="200"/><line x1="200" y1="392" x2="200" y2="8"/></g><g id="ord"></g></svg><div class="ro"><div id="or1"></div><div id="or2"></div><div id="or3"></div></div></div></details>
+
+        <p><b>Definice.</b> Množina vektorů $v_1,\dots,v_k$ je <b>ortonormální</b>, jestliže $v_i^*v_j=0$ pro $i\ne j$ a $v_i^*v_i=1$. Pro matici $V=[v_1,\dots,v_k]$ se sloupci $v_1,\dots,v_k$ to znamená přesně $V^*V=I$, protože prvek matice $V^*V$ na místě $(i,j)$ je právě $v_i^*v_j$.</p>
+        <details class="anim" open><summary>Animace · Ortonormální dvojice a matice V*V</summary><div class="cb"><svg id="ons" viewBox="0 0 400 400" role="img" aria-label="Dva vektory a matice V*V"><g id="ong" stroke="#e4e2d9" stroke-width="1"></g><g stroke="#0d1b2a" stroke-width="1.4"><line x1="10" y1="200" x2="392" y2="200"/><line x1="200" y1="392" x2="200" y2="8"/></g><g id="ond"></g></svg><div class="sl"><label><span id="onl1"></span><input id="ona" type="range" min="-90" max="90" step="15" value="30"></label><label><span id="onl2"></span><input id="onb" type="range" min="-60" max="60" step="15" value="0"></label><label><span id="onl3"></span><input id="onc" type="range" min="0.5" max="2" step="0.5" value="1"></label></div><div class="ro"><div id="on1"></div><div id="on2"></div></div></div></details>
+
+        <p><b>Projekce.</b> Je-li $\|q\|=1$, je $(q^*w)\,q$ složka vektoru $w$ ve směru $q$ a $w-(q^*w)\,q$ je na $q$ kolmé, protože
+        $q^*\bigl(w-(q^*w)\,q\bigr)=q^*w-(q^*w)(q^*q)=q^*w-q^*w=0.$
+        Složka $(q^*w)\,q$ je „stín“ vektoru $w$ na přímce určené vektorem $q$.</p>
+        <details class="anim" open><summary>Animace · Projekce na přímku</summary><div class="cb"><svg id="prs" viewBox="0 0 400 400" role="img" aria-label="Projekce vektoru na přímku"><g id="prg" stroke="#e4e2d9" stroke-width="1"></g><g stroke="#0d1b2a" stroke-width="1.4"><line x1="10" y1="200" x2="392" y2="200"/><line x1="200" y1="392" x2="200" y2="8"/></g><g id="prd"></g></svg><div class="sl"><label><span id="prl"></span><input id="pra" type="range" min="0" max="180" step="15" value="30"></label></div><div class="ro"><div id="pr1"></div><div id="pr2"></div><div id="pr3"></div></div></div></details>
+
+        <p><b>Definice.</b> <b>Norma matice</b> $A$ je $\|A\|=\max_{\|x\|=1}\|Ax\|$. Udává největší natažení, které matice způsobí. Odtud $\|Ax\|\le\|A\|\,\|x\|$ a $\|AB\|\le\|A\|\,\|B\|$. <b>Číslo podmíněnosti</b> regulární matice $A$ je $\kappa(A)=\|A\|\,\|A^{-1}\|\ge 1$.</p>
+        <p>Matice $A$ zobrazí jednotkovou kružnici, tedy všechny vektory $x$ s $\|x\|=1$, na elipsu. Norma $\|A\|$ je délka nejdelší poloosy této elipsy a $\|A^{-1}\|$ je převrácená hodnota délky nejkratší poloosy. Číslo $\kappa(A)$ je tedy poměr nejdelší a nejkratší poloosy a říká, jak moc je elipsa zploštělá. Zploštělá matice silně natahuje jeden směr a jiný téměř ztratí, takže se v ní chyby snadno zesílí. Pro $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$ vyjde $\kappa(A)=3/1=3$.</p>
+<details class="anim" open><summary>Animace · Norma matice a číslo podmíněnosti</summary><div class="cb">
+          <div class="ro"><div id="mne0"></div><div id="mne1"></div></div>
+          <svg id="mnes" viewBox="0 0 400 400" role="img" aria-label="Jednotková kružnice a její obraz při zobrazení x ↦ Ax">
+            <g id="mnegrid" stroke="#d9d7ce" stroke-width="1"></g>
+            <g stroke="#0d1b2a" stroke-width="1.4"><line x1="10" y1="200" x2="392" y2="200"/><line x1="200" y1="392" x2="200" y2="8"/></g>
+            <line id="mnax1" stroke="#0d1b2a" stroke-opacity=".9" stroke-width="1.4" stroke-dasharray="6 4"/>
+            <line id="mnax2" stroke="#0d1b2a" stroke-opacity=".9" stroke-width="1.4" stroke-dasharray="6 4"/>
+            <circle id="mnucirc" cx="200" cy="200" r="50" fill="none" stroke="#0d1b2a" stroke-width="2"/>
+            <path id="mnell" fill="#0d1b2a" fill-opacity=".06" stroke="#0d1b2a" stroke-width="2"/>
+            <line id="mnex" x1="200" y1="200" stroke="#0d1b2a" stroke-width="1.6"/>
+            <line id="mneax" x1="200" y1="200" stroke="#0d1b2a" stroke-width="1.6"/>
+            <circle id="mnpx" r="5.5" fill="#0d1b2a"/><circle id="mnpax" r="5.5" fill="#0d1b2a"/>
+            <circle id="mnehit" r="22" fill="transparent" style="cursor:grab"/>
+            <text id="mnetx" fill="#0d1b2a">x</text><text id="mnetax" fill="#0d1b2a">Ax</text>
+          </svg>
+          <div class="sl sl4">
+            <label><span id="mnm11"></span><input id="mna11" type="range" min="-3" max="3" step="0.5" value="2"></label>
+            <label><span id="mnm12"></span><input id="mna12" type="range" min="-3" max="3" step="0.5" value="1"></label>
+            <label><span id="mnm21"></span><input id="mna21" type="range" min="-3" max="3" step="0.5" value="1"></label>
+            <label><span id="mnm22"></span><input id="mna22" type="range" min="-3" max="3" step="0.5" value="2"></label>
+          </div>
+        </div></details>
       </div>
     </div>
   </main>
@@ -429,6 +511,292 @@
     svg.addEventListener('pointerup', function () { drag = false; }); svg.addEventListener('pointercancel', function () { drag = false; });
     upd();
   })();
+/* --- kružnice na elipsu --- */
+  (function () {
+    var O = 200, th = Math.PI / 6, B = [[2, 1], [1, 2]], s = 50;
+    var ids = ['mna11', 'mna12', 'mna21', 'mna22'];
+    function grid() {
+      var g = '', kmax = Math.floor(190 / s);
+      for (var k = -kmax; k <= kmax; k++) { if (!k) continue; var v = O + k * s;
+        g += '<line x1="' + v + '" y1="8" x2="' + v + '" y2="392"/><line x1="10" y1="' + v + '" x2="392" y2="' + v + '"/>'; }
+      $('mnegrid').innerHTML = g;
+    }
+    function r2(v) { return fm(Math.round(v * 100) / 100); }
+    function img(c, n) { return [B[0][0] * c + B[0][1] * n, B[1][0] * c + B[1][1] * n]; }
+    function upd() {
+      for (var q = 0; q < 4; q++) B[q >> 1][q & 1] = parseFloat($(ids[q]).value);
+      var t = B[0][0] * B[0][0] + B[0][1] * B[0][1] + B[1][0] * B[1][0] + B[1][1] * B[1][1];
+      var dt = B[0][0] * B[1][1] - B[0][1] * B[1][0], disc = Math.sqrt(Math.max(0, t * t - 4 * dt * dt));
+      var s1 = Math.sqrt((t + disc) / 2), s2 = Math.sqrt(Math.max(0, (t - disc) / 2));
+      s = Math.min(50, 180 / Math.max(s1, 0.01)); grid();
+      $('mnucirc').setAttribute('r', s);
+      var phi = 0.5 * Math.atan2(2 * (B[0][0] * B[0][1] + B[1][0] * B[1][1]), B[0][0] * B[0][0] + B[1][0] * B[1][0] - B[0][1] * B[0][1] - B[1][1] * B[1][1]);
+      var w1 = img(Math.cos(phi), Math.sin(phi)), w2 = img(-Math.sin(phi), Math.cos(phi));
+      ln('mnax1', O - w1[0] * s, O + w1[1] * s, O + w1[0] * s, O - w1[1] * s); ln('mnax2', O - w2[0] * s, O + w2[1] * s, O + w2[0] * s, O - w2[1] * s);
+      var d = '';
+      for (var i = 0; i <= 120; i++) { var tt = 2 * Math.PI * i / 120, y = img(Math.cos(tt), Math.sin(tt));
+        d += (i ? 'L' : 'M') + (O + y[0] * s).toFixed(1) + ' ' + (O - y[1] * s).toFixed(1); }
+      $('mnell').setAttribute('d', d + 'Z');
+      var c = Math.cos(th), n = Math.sin(th), y = img(c, n);
+      var X = O + c * s, Y = O - n * s, XA = O + y[0] * s, YA = O - y[1] * s;
+      ln('mnex', O, O, X, Y); ln('mneax', O, O, XA, YA);
+      [['mnpx', X, Y], ['mnehit', X, Y], ['mnpax', XA, YA]].forEach(function (z) { $(z[0]).setAttribute('cx', z[1]); $(z[0]).setAttribute('cy', z[2]); });
+      var a = $('mnetx'), b = $('mnetax');
+      a.setAttribute('x', X + 10); a.setAttribute('y', Y + (n > 0 ? -10 : 20)); b.setAttribute('x', XA + 10); b.setAttribute('y', YA + (y[1] > 0 ? -10 : 20));
+      var lab = [['mnm11', 'a₁₁'], ['mnm12', 'a₁₂'], ['mnm21', 'a₂₁'], ['mnm22', 'a₂₂']];
+      for (q = 0; q < 4; q++) $(lab[q][0]).textContent = lab[q][1] + ' = ' + String(B[q >> 1][q & 1]).replace('.', ',').replace('-', '−');
+      katex.render('A=\\begin{pmatrix}' + fm(B[0][0]) + '&' + fm(B[0][1]) + '\\\\' + fm(B[1][0]) + '&' + fm(B[1][1]) + '\\end{pmatrix},\\qquad \\|A\\|=' + r2(s1) + ',\\ \\|A^{-1}\\|=' + (s2 > 1e-9 ? r2(1 / s2) : '\\infty') + ',\\ \\kappa(A)=' + (s2 > 1e-9 ? r2(s1 / s2) : '\\infty'), $('mne0'), { throwOnError: false });
+      katex.render('x=\\begin{pmatrix}' + r2(c) + '\\\\' + r2(n) + '\\end{pmatrix},\\quad Ax=\\begin{pmatrix}' + r2(y[0]) + '\\\\' + r2(y[1]) + '\\end{pmatrix}', $('mne1'), { throwOnError: false });
+    }
+    ids.forEach(function (k) { $(k).addEventListener('input', upd); });
+    var svg = $('mnes'), drag = false;
+    function mv(e) { var rc = svg.getBoundingClientRect(), k = 400 / rc.width; th = Math.atan2(-((e.clientY - rc.top) * k - O), (e.clientX - rc.left) * k - O); upd(); }
+    svg.addEventListener('pointerdown', function (e) { drag = true; svg.setPointerCapture(e.pointerId); mv(e); e.preventDefault(); });
+    svg.addEventListener('pointermove', function (e) { if (drag) mv(e); });
+    svg.addEventListener('pointerup', function () { drag = false; }); svg.addEventListener('pointercancel', function () { drag = false; });
+    upd();
+  })();
+})();
+
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function fm(x) { return String(Math.round(x * 100) / 100).replace('.', '{,}'); }
+  function ln(id, x1, y1, x2, y2) { var e = $(id); e.setAttribute('x1', x1); e.setAttribute('y1', y1); e.setAttribute('x2', x2); e.setAttribute('y2', y2); }
+  function col(a, b) { return '\\begin{pmatrix}' + fm(a) + '\\\\' + fm(b) + '\\end{pmatrix}'; }
+  })();
+</script>
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function r2(v) { var x = Math.round(v * 100) / 100; if (x === 0) x = 0; return String(x).replace('.', '{,}'); }
+  function pn(v) { return v < 0 ? '(' + r2(v) + ')' : r2(v); }
+  function K(id, tex) { katex.render(tex, $(id), { throwOnError: false }); }
+  function dg(x) { return String(x).replace('.', ',').replace('-', '−'); }
+  var NS = 'http://www.w3.org/2000/svg';
+  function gridIn(id, U, O, n) {
+    var g = '';
+    for (var k = -n; k <= n; k++) { if (!k) continue; var v = O + k * U; g += '<line x1="' + v + '" y1="8" x2="' + v + '" y2="392"/><line x1="10" y1="' + v + '" x2="392" y2="' + v + '"/>'; }
+    $(id).innerHTML = g;
+  }
+  var O = 200;
+  function mkdrag(svg, pts, U, onchange) {
+    var cur = -1;
+    function pos(e) { var rc = svg.getBoundingClientRect(), k = 400 / rc.width; return [(e.clientX - rc.left) * k, (e.clientY - rc.top) * k]; }
+    svg.addEventListener('pointerdown', function (e) {
+      var m = pos(e), best = 1e9; cur = -1;
+      pts.forEach(function (q, i) { var d = Math.hypot(m[0] - (O + q[0] * U), m[1] - (O - q[1] * U)); if (d < best) { best = d; cur = i; } });
+      if (best > 34) { cur = -1; return; }
+      svg.setPointerCapture(e.pointerId); e.preventDefault();
+    });
+    svg.addEventListener('pointermove', function (e) {
+      if (cur < 0) return; var m = pos(e), q = pts[cur], lim = 190 / U - 0.2;
+      q[0] = Math.max(-lim, Math.min(lim, Math.round((m[0] - O) / U * 2) / 2));
+      q[1] = Math.max(-lim, Math.min(lim, Math.round((O - m[1]) / U * 2) / 2));
+      onchange();
+    });
+    svg.addEventListener('pointerup', function () { cur = -1; }); svg.addEventListener('pointercancel', function () { cur = -1; });
+  }
+  function L(a, b, U, st, w, mk, da) {
+    return '<line x1="' + (O + a[0] * U) + '" y1="' + (O - a[1] * U) + '" x2="' + (O + b[0] * U) + '" y2="' + (O - b[1] * U) + '" stroke="' + st + '" stroke-width="' + w + '"' + (mk ? ' marker-end="url(#' + mk + ')"' : '') + (da ? ' stroke-dasharray="' + da + '"' : '') + '/>';
+  }
+  function T(a, U, t, dx, dy) { return '<text x="' + (O + a[0] * U + dx) + '" y="' + (O - a[1] * U + dy) + '">' + t + '</text>'; }
+  function dot(a, U, r, fill) { return '<circle cx="' + (O + a[0] * U) + '" cy="' + (O - a[1] * U) + '" r="' + r + '" fill="' + fill + '"/>'; }
+  var INK = '#0d1b2a', GR = '#6b7782';
+
+  /* ---------- transpozice ---------- */
+  (function () {
+    var W = 78, H = 50, box = $('trm'), cells = [], t = 0, raf = 0;
+    var shade = ['#ebe8df', '#d8d5c9'];
+    for (var i = 0; i < 2; i++) for (var j = 0; j < 3; j++) {
+      var d = document.createElement('div'); d.className = 'tc'; d.style.width = W + 'px'; d.style.height = H + 'px'; d.style.background = shade[i];
+      katex.render('a_{' + (i + 1) + (j + 1) + '}', d, { throwOnError: false }); box.appendChild(d); cells.push({ i: i, j: j, d: d });
+    }
+    K('trr', '(A^T)_{ij}=a_{ji}');
+    function upd() {
+      cells.forEach(function (c) {
+        c.d.style.left = (c.j * W + (c.i * W - c.j * W) * t) + 'px'; c.d.style.top = (c.i * H + (c.j * H - c.i * H) * t) + 'px';
+      });
+      box.style.width = (3 * W - W * t) + 'px'; box.style.height = (2 * H + H * t) + 'px';
+      katex.render(t < 0.5 ? 'A=' : 'A^T=', $('trn'), { throwOnError: false });
+      $('trl').textContent = 'překlopení'; $('trs').value = t;
+    }
+    $('trs').addEventListener('input', function () { cancelAnimationFrame(raf); t = parseFloat(this.value); upd(); });
+    $('trp').addEventListener('click', function () {
+      cancelAnimationFrame(raf); var from = t, to = t < 0.5 ? 1 : 0, t0 = null;
+      function step(ts) { if (t0 === null) t0 = ts; var u = Math.min(1, (ts - t0) / 1100); t = from + (to - from) * (u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2); upd(); if (u < 1) raf = requestAnimationFrame(step); }
+      raf = requestAnimationFrame(step);
+    });
+    upd();
+  })();
+
+  /* ---------- rozměry (AB)^T ---------- */
+  (function () {
+    var svg = $('dms'), u = 19;
+    function box(x, y, r, c, name) {
+      var w = c * u, h = r * u;
+      return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="#0d1b2a" fill-opacity=".07" stroke="#0d1b2a" stroke-width="1.4"/><text x="' + (x + w / 2) + '" y="' + (y - 8) + '" text-anchor="middle">' + name + '</text><text class="m" x="' + (x + w / 2) + '" y="' + (y + h + 17) + '" text-anchor="middle">' + r + '×' + c + '</text>';
+    }
+    function op(x, y, s) { return '<text class="m" x="' + x + '" y="' + y + '" text-anchor="middle" style="font-size:20px">' + s + '</text>'; }
+    function upd() {
+      var n = +$('dmn').value, m = +$('dmm').value, p = +$('dmp').value;
+      var wA = m * u, wB = p * u, wC = p * u, y1 = 40, y2 = 172, x = 12;
+      var s = box(x, y1, n, m, 'A') + op(x + wA + 14, y1 + n * u / 2 + 6, '·') + box(x + wA + 28, y1, m, p, 'B') + op(x + wA + 28 + wB + 14, y1 + n * u / 2 + 6, '=') + box(x + wA + 28 + wB + 28, y1, n, p, 'AB');
+      var wBt = m * u, wAt = n * u;
+      s += box(x, y2, p, m, 'Bᵀ') + op(x + wBt + 14, y2 + p * u / 2 + 6, '·') + box(x + wBt + 28, y2, m, n, 'Aᵀ') + op(x + wBt + 28 + wAt + 14, y2 + p * u / 2 + 6, '=') + box(x + wBt + 28 + wAt + 28, y2, p, n, '(AB)ᵀ');
+      svg.innerHTML = s;
+      $('dml1').textContent = 'n = ' + n; $('dml2').textContent = 'm = ' + m; $('dml3').textContent = 'p = ' + p;
+      var bad = n !== p ? '\\text{nelze násobit, protože }n\\ne p' : '\\text{rozměr }m\\times m\\ne p\\times n';
+      K('dmr', '(n\\times m)(m\\times p)=n\\times p');K('dmr2', '(p\\times m)(m\\times n)=p\\times n');
+    }
+    ['dmn', 'dmm', 'dmp'].forEach(function (id) { $(id).addEventListener('input', upd); });
+    upd();
+  })();
+
+  /* ---------- hermitovsky sdružená ---------- */
+  (function () {
+    var st = [
+      ['\\begin{pmatrix}1+2i&3\\\\-i&2-i\\end{pmatrix}', 'A=', 'Výchozí matice s komplexními prvky.'],
+      ['\\begin{pmatrix}\\colorbox{#e3e1d8}{$1-2i$}&3\\\\\\colorbox{#e3e1d8}{$i$}&\\colorbox{#e3e1d8}{$2+i$}\\end{pmatrix}', '\\bar A=', 'Každý prvek nahradíme komplexně sdruženým číslem: u imaginárních částí se otočí znaménko.'],
+      ['\\begin{pmatrix}1-2i&\\colorbox{#e3e1d8}{$i$}\\\\\\colorbox{#e3e1d8}{$3$}&2+i\\end{pmatrix}', 'A^*=\\bar A^T=', 'Potom matici transponujeme: řádky se vymění za sloupce.']
+    ];
+    var btn = document.querySelectorAll('.bt3 button');
+    function set(k) {
+      katex.render(st[k][1] + st[k][0], $('hm1'), { throwOnError: false });
+      $('hm2').textContent = st[k][2];
+      btn.forEach(function (b, i) { b.className = i === k ? 'on' : ''; });
+    }
+    btn.forEach(function (b) { b.addEventListener('click', function () { set(+b.getAttribute('data-s')); }); });
+    set(0);
+  })();
+
+  /* ---------- skalární součin ---------- */
+  (function () {
+    var U = 40, svg = $('sps'), x = [3, 1], y = [1, 3], pts = [x, y];
+    gridIn('spg', U, O, 4);
+    function upd() {
+      var d = x[0] * y[0] + x[1] * y[1], nx = Math.hypot(x[0], x[1]), ny = Math.hypot(y[0], y[1]), g = '';
+      if (nx > 0) {
+        var t = d / (nx * nx), f = [t * x[0], t * x[1]];
+        g += L([0, 0], f, U, '#6b7782', 7, null, null).replace('stroke-width="7"', 'stroke-width="7" stroke-opacity=".4" stroke-linecap="round"');
+        g += L(y, f, U, GR, 1.4, null, '4 4');
+      }
+      if (nx > 0 && ny > 0) {
+        var a1 = Math.atan2(x[1], x[0]), a2 = Math.atan2(y[1], y[0]), dd = a2 - a1; while (dd > Math.PI) dd -= 2 * Math.PI; while (dd <= -Math.PI) dd += 2 * Math.PI;
+        var r = 30, p1 = [O + r * Math.cos(a1), O - r * Math.sin(a1)], p2 = [O + r * Math.cos(a2), O - r * Math.sin(a2)];
+        g += '<path d="M' + p1[0] + ' ' + p1[1] + ' A' + r + ' ' + r + ' 0 0 ' + (dd > 0 ? 0 : 1) + ' ' + p2[0] + ' ' + p2[1] + '" fill="none" stroke="' + INK + '" stroke-width="1.2"/>';
+      }
+      g += L([0, 0], x, U, INK, 2.4, 'ah1') + L([0, 0], y, U, INK, 2.4, 'ah2') + dot(x, U, 5, INK) + dot(y, U, 5, INK) + T(x, U, 'x', 10, -10) + T(y, U, 'y', 10, -10);
+      $('spd').innerHTML = g;
+      K('sp1', 'x^*y=x_1y_1+x_2y_2=' + pn(x[0]) + '\\cdot' + pn(y[0]) + '+' + pn(x[1]) + '\\cdot' + pn(y[1]) + '=' + r2(d));
+      if (nx > 0 && ny > 0) { var th = Math.round(Math.acos(Math.max(-1, Math.min(1, d / (nx * ny)))) * 1800 / Math.PI) / 10; K('sp2', '\\|x\\|\\,\\|y\\|\\cos\\theta=' + r2(nx) + '\\cdot' + r2(ny) + '\\cdot\\cos ' + r2(th) + '^\\circ=' + r2(d)); }
+      else K('sp2', '\\ ');
+    }
+    mkdrag(svg, pts, U, upd); upd();
+  })();
+
+  /* ---------- 3D pomocník ---------- */
+  function make3(svgId, gId, draw, state) {
+    var svg = $(svgId), S = state.S || 55, drag = false, lx = 0, ly = 0;
+    function P(q) { var c = Math.cos(state.yaw), s = Math.sin(state.yaw), x1 = q[0] * c - q[1] * s, y1 = q[0] * s + q[1] * c; return [O + S * x1, O - S * (q[2] * Math.cos(state.pitch) + y1 * Math.sin(state.pitch))]; }
+    function ln(a, b, st, w, mk, da) { var A = P(a), B = P(b); return '<line x1="' + A[0].toFixed(1) + '" y1="' + A[1].toFixed(1) + '" x2="' + B[0].toFixed(1) + '" y2="' + B[1].toFixed(1) + '" stroke="' + st + '" stroke-width="' + w + '"' + (mk ? ' marker-end="url(#' + mk + ')"' : '') + (da ? ' stroke-dasharray="' + da + '"' : '') + '/>'; }
+    function poly(qs, f, o) { return '<polygon points="' + qs.map(function (q) { var p = P(q); return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '" fill="' + f + '" fill-opacity="' + o + '"/>'; }
+    function lab(q, t, dx, dy) { var p = P(q); return '<text x="' + (p[0] + (dx || 8)) + '" y="' + (p[1] + (dy || -8)) + '">' + t + '</text>'; }
+    function upd() { $(gId).innerHTML = draw({ ln: ln, poly: poly, lab: lab, P: P }); }
+    svg.addEventListener('pointerdown', function (e) { drag = true; lx = e.clientX; ly = e.clientY; svg.setPointerCapture(e.pointerId); e.preventDefault(); });
+    svg.addEventListener('pointermove', function (e) { if (!drag) return; state.yaw += (e.clientX - lx) * 0.01; state.pitch = Math.max(-1.4, Math.min(1.4, state.pitch + (e.clientY - ly) * 0.01)); lx = e.clientX; ly = e.clientY; upd(); });
+    svg.addEventListener('pointerup', function () { drag = false; }); svg.addEventListener('pointercancel', function () { drag = false; });
+    return upd;
+  }
+
+  /* ---------- norma ve 3D ---------- */
+  (function () {
+    var st = { yaw: 0.6, pitch: 0.45, S: 62 }, v = [2, 2, 1];
+    var upd3 = make3('n3s', 'n3g', function (h) {
+      var x = v, d = [x[0], x[1], 0], g = '', G = '#9aa3ab';
+      g += h.poly([[0, 0, 0], [x[0], 0, 0], [x[0], x[1], 0], [0, x[1], 0]], INK, 0.06);
+      g += h.ln([-3.6, 0, 0], [3.6, 0, 0], '#0d1b2a77', 1.1) + h.ln([0, -3.6, 0], [0, 3.6, 0], '#0d1b2a77', 1.1) + h.ln([0, 0, -3.6], [0, 0, 3.6], '#0d1b2a77', 1.1);
+      var cs = [[0, 0, 0], [x[0], 0, 0], [0, x[1], 0], [x[0], x[1], 0], [0, 0, x[2]], [x[0], 0, x[2]], [0, x[1], x[2]], x];
+      [[0, 1], [0, 2], [1, 3], [2, 3], [4, 5], [4, 6], [5, 7], [6, 7], [0, 4], [1, 5], [2, 6], [3, 7]].forEach(function (e) { g += h.ln(cs[e[0]], cs[e[1]], G, 1); });
+      g += h.ln([0, 0, 0], d, INK, 1.6, null, '5 4') + h.ln(d, x, INK, 1.6, null, '5 4');
+      g += h.ln([0, 0, 0], x, INK, 2.8, 'ah3');
+      g += h.lab([x[0] / 2, 0, 0], 'x₁', 0, 18) + h.lab([x[0], x[1] / 2, 0], 'x₂', 8, 16) + h.lab([x[0], x[1], x[2] / 2], 'x₃', 8, 4) + h.lab(x, 'x', 8, -8);
+      return g;
+    }, st);
+    function upd() {
+      v = [+$('n3a').value, +$('n3b').value, +$('n3c').value];
+      $('n3l1').textContent = 'x₁ = ' + dg(v[0]); $('n3l2').textContent = 'x₂ = ' + dg(v[1]); $('n3l3').textContent = 'x₃ = ' + dg(v[2]);
+      var s = v[0] * v[0] + v[1] * v[1] + v[2] * v[2];
+      K('n3r', '\\|x\\|=\\sqrt{x_1^2+x_2^2+x_3^2}=\\sqrt{' + r2(v[0] * v[0]) + '+' + r2(v[1] * v[1]) + '+' + r2(v[2] * v[2]) + '}=\\sqrt{' + r2(s) + '}=' + r2(Math.sqrt(s)));
+      upd3();
+    }
+    ['n3a', 'n3b', 'n3c'].forEach(function (id) { $(id).addEventListener('input', upd); });
+    var s3 = $('n3s'); s3.addEventListener('pointermove', function () { }); upd();
+  })();
+
+  /* ---------- ortogonalita a Pythagorova věta ---------- */
+  (function () {
+    var U = 40, svg = $('ors'), x = [3, 1], y = [-1, 3], pts = [x, y];
+    gridIn('org', U, O, 4);
+    function upd() {
+      var z = [x[0] + y[0], x[1] + y[1]], d = x[0] * y[0] + x[1] * y[1], g = '';
+      var nx2 = x[0] * x[0] + x[1] * x[1], ny2 = y[0] * y[0] + y[1] * y[1], nz2 = z[0] * z[0] + z[1] * z[1];
+      g += L(x, z, U, INK, 1.8, 'ah2', '6 4') + L([0, 0], z, U, INK, 3, 'ah3');
+      if (d === 0 && nx2 > 0 && ny2 > 0) {
+        var ux = [x[0] / Math.sqrt(nx2), x[1] / Math.sqrt(nx2)], uy = [y[0] / Math.sqrt(ny2), y[1] / Math.sqrt(ny2)], s = 13;
+        var X = [O + x[0] * U, O - x[1] * U], a = [X[0] - s * ux[0], X[1] + s * ux[1]], c = [X[0] + s * uy[0], X[1] - s * uy[1]], b = [a[0] + c[0] - X[0], a[1] + c[1] - X[1]];
+        g += '<polyline points="' + a + ' ' + b + ' ' + c + '" fill="none" stroke="' + INK + '" stroke-width="1.4"/>';
+      }
+      g += L([0, 0], x, U, INK, 2.4, 'ah1') + L([0, 0], y, U, GR, 2.4, 'ah1') + dot(x, U, 5, INK) + dot(y, U, 5, GR);
+      g += T(x, U, 'x', 10, 16) + T(y, U, 'y', -16, -10) + T(z, U, 'x+y', 10, -8);
+      $('ord').innerHTML = g;
+      K('or1', '\\|x\\|^2+\\|y\\|^2=' + r2(nx2) + '+' + r2(ny2) + '=' + r2(nx2 + ny2));
+      K('or2', '\\|x+y\\|^2=' + r2(nz2));
+      K('or3', d === 0 ? 'x^*y=0:\\ \\text{trojúhelník je pravoúhlý, }x\\perp y' : '2\\,x^*y=' + r2(2 * d) + '\\ne 0:\\ \\text{trojúhelník není pravoúhlý}');
+    }
+    mkdrag(svg, pts, U, upd); upd();
+  })();
+
+  /* ---------- ortonormální dvojice ---------- */
+  (function () {
+    var U = 80; gridIn('ong', U, O, 2);
+    function upd() {
+      var ph = +$('ona').value * Math.PI / 180, ps = +$('onb').value * Math.PI / 180, s = +$('onc').value, a2 = ph + Math.PI / 2 + ps;
+      var v1 = [s * Math.cos(ph), s * Math.sin(ph)], v2 = [Math.cos(a2), Math.sin(a2)];
+      var g = '<circle cx="' + O + '" cy="' + O + '" r="' + U + '" fill="none" stroke="' + GR + '" stroke-width="1.2" stroke-dasharray="3 5"/>';
+      g += L([0, 0], v1, U, INK, 2.6, 'ah1') + L([0, 0], v2, U, INK, 2.6, 'ah2') + T(v1, U, 'v₁', 8, -8) + T(v2, U, 'v₂', 8, -8);
+      $('ond').innerHTML = g;
+      $('onl1').textContent = 'natočení ' + dg(+$('ona').value) + '°'; $('onl2').textContent = 'odchylka ' + dg(+$('onb').value) + '°'; $('onl3').textContent = '‖v₁‖ = ' + dg(s);
+      var G = [[v1[0] * v1[0] + v1[1] * v1[1], v1[0] * v2[0] + v1[1] * v2[1]], [v1[0] * v2[0] + v1[1] * v2[1], 1]];
+      var isI = Math.abs(G[0][0] - 1) < 0.005 && Math.abs(G[0][1]) < 0.005;
+      K('on1', 'V^*V=\\begin{pmatrix}v_1^*v_1&v_1^*v_2\\\\v_2^*v_1&v_2^*v_2\\end{pmatrix}=\\begin{pmatrix}' + r2(G[0][0]) + '&' + r2(G[0][1]) + '\\\\' + r2(G[1][0]) + '&' + r2(G[1][1]) + '\\end{pmatrix}');
+      K('on2', isI ? 'V^*V=I:\\ \\text{ortonormální dvojice}' : 'V^*V\\ne I:\\ \\text{dvojice není ortonormální}');
+    }
+    ['ona', 'onb', 'onc'].forEach(function (id) { $(id).addEventListener('input', upd); });
+    upd();
+  })();
+
+  /* ---------- projekce ---------- */
+  (function () {
+    var U = 40, svg = $('prs'), w = [1, 3], pts = [w];
+    gridIn('prg', U, O, 4);
+    function upd() {
+      var al = +$('pra').value * Math.PI / 180, q = [Math.cos(al), Math.sin(al)], c = q[0] * w[0] + q[1] * w[1], p = [c * q[0], c * q[1]], r = [w[0] - p[0], w[1] - p[1]], g = '';
+      g += L([-6 * q[0], -6 * q[1]], [6 * q[0], 6 * q[1]], U, '#9aa3ab', 1.2, null, '2 4');
+      g += L([0, 0], p, U, GR, 7, null, null).replace('stroke-width="7"', 'stroke-width="7" stroke-opacity=".4" stroke-linecap="round"');
+      if (Math.hypot(r[0], r[1]) > 1e-9 && Math.hypot(p[0], p[1]) > 1e-9) {
+        var s = 12, X = [O + p[0] * U, O - p[1] * U], ur = [r[0] / Math.hypot(r[0], r[1]), r[1] / Math.hypot(r[0], r[1])], a = [X[0] - s * q[0] * Math.sign(c), X[1] + s * q[1] * Math.sign(c)], cc = [X[0] + s * ur[0], X[1] - s * ur[1]], b = [a[0] + cc[0] - X[0], a[1] + cc[1] - X[1]];
+        g += '<polyline points="' + a + ' ' + b + ' ' + cc + '" fill="none" stroke="' + INK + '" stroke-width="1.3"/>';
+      }
+      g += L(p, w, U, INK, 1.8, null, '5 4') + L([0, 0], w, U, INK, 2.4, 'ah1') + L([0, 0], q, U, INK, 2.8, 'ah3') + dot(w, U, 5, INK);
+      g += T(w, U, 'w', 10, -10) + T(q, U, 'q', -6, -12);
+      $('prd').innerHTML = g;
+      $('prl').textContent = 'směr q: ' + dg(+$('pra').value) + '°';
+      K('pr1', 'q=(' + r2(q[0]) + ',' + r2(q[1]) + '),\\ q^*w=' + r2(c));
+      K('pr2', '(q^*w)\\,q=(' + r2(p[0]) + ',' + r2(p[1]) + '),\\quad w-(q^*w)\\,q=(' + r2(r[0]) + ',' + r2(r[1]) + ')');
+      K('pr3', 'q^*\\bigl(w-(q^*w)\\,q\\bigr)=' + r2(q[0] * r[0] + q[1] * r[1]));
+    }
+    $('pra').addEventListener('input', upd); mkdrag(svg, pts, U, upd); upd();
+  })();
 })();
 </script>
 <script>
@@ -442,6 +810,17 @@
     });
   };
   document.querySelectorAll('svg').forEach(function (v) { fixSub(v); new MutationObserver(function () { fixSub(v); }).observe(v, { childList: true, subtree: true, characterData: true }); });
+})();
+</script>
+
+<script>
+(function () {
+  var btn = document.getElementById('animtoggle');
+  function all() { return document.querySelectorAll('details.anim'); }
+  function setAll(open) { all().forEach(function (d) { d.open = open; }); btn.textContent = open ? 'Skrýt všechny animace' : 'Zobrazit všechny animace'; try { localStorage.setItem('anim-open', open ? '1' : '0'); } catch (e) {} }
+  var pref = null; try { pref = localStorage.getItem('anim-open'); } catch (e) {}
+  if (pref === '0') setAll(false);
+  btn.addEventListener('click', function () { var anyOpen = false; all().forEach(function (d) { if (d.open) anyOpen = true; }); setAll(!anyOpen); });
 })();
 </script>
 <script src="assets/site.js"></script>

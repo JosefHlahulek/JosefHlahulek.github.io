@@ -108,6 +108,9 @@
         <a class="s2" href="#obal">Lineární obal, báze</a>
         <a class="s2" href="#skalarni">Skalární součin, norma</a>
         <a class="s2" href="#gs">Gram–Schmidt, QR</a>
+        <a class="s2" href="#unit">Unitární matice</a>
+        <a class="s2" href="#hh">Householderova reflexe</a>
+        <a class="s2" href="#gv">Givensova rotace</a>
       </aside>
 
       <div class="txt">
@@ -289,7 +292,7 @@
         <div class="eq">$r_{ij}=q_i^*w,\qquad w\leftarrow w-r_{ij}\,q_i,$</div>
         <p>nakonec $r_{jj}=\|w\|$ a $q_j=w/r_{jj}$. Každé odečtení odstraní z $w$ složku ve směru $q_i$ (projekci z minulého oddílu), takže $w$ je potom kolmé na $q_i$. Po všech odečteních je kolmé na všechna předchozí $q_i$ a stačí ho znormovat.</p>
         <details class="anim" open><summary>Animace · Gram–Schmidt v rovině</summary><div class="cb"><svg id="gs2s" viewBox="0 0 400 400" role="img" aria-label="Gramův–Schmidtův proces v rovině"><g id="gs2g" stroke="#e4e2d9" stroke-width="1"></g><g stroke="#0d1b2a" stroke-width="1.4"><line x1="10" y1="200" x2="392" y2="200"/><line x1="200" y1="392" x2="200" y2="8"/></g><g id="gs2d"></g></svg><div class="sl"><label><span id="gs2l"></span><input id="gs2k" type="range" min="0" max="3" step="1" value="3"></label></div><div class="ro"><div id="gs21"></div><div id="gs22"></div><div id="gs23"></div></div></div></details>
-        <p>Průběžné odečítání z aktualizovaného $w$, jak je napsáno výše, je <b>modifikovaná varianta</b> (MGS). <b>Klasická varianta</b> (CGS) bere všechny koeficienty z původního vektoru, $r_{ij}=q_i^*a_j$, a odečte je najednou: $w=a_j-\sum_{i<j} r_{ij}\,q_i$. Liší se tedy jen tím, ze kterého vektoru se koeficient počítá: u CGS z $a_j$, u MGS z aktuálního $w$.</p>
+        <p>Průběžné odečítání z aktualizovaného $w$, jak je napsáno výše, je <b>modifikovaná varianta</b> (MGS). <b>Klasická varianta</b> (CGS) bere všechny koeficienty z původního vektoru, $r_{ij}=q_i^*a_j$, a odečte je najednou: $w=a_j-\sum_{i\lt j} r_{ij}\,q_i$. Liší se tedy jen tím, ze kterého vektoru se koeficient počítá: u CGS z $a_j$, u MGS z aktuálního $w$.</p>
         <p>V přesné aritmetice vyjde totéž, protože vektory $q_i$ jsou kolmé a odečtení složek ve směrech $q_1,\dots,q_{i-1}$ nezmění skalární součin s $q_i$, tedy $q_i^*w=q_i^*a_j$. V počítači ale $q_i$ kolmé přesně nejsou. CGS pak všechny koeficienty spočítá z původního vektoru a nijak nereaguje na to, že odečtení $q_1$ už zasáhlo i složku ve směru $q_2$. MGS počítá každý další koeficient z vektoru, ze kterého už se odečítalo, a chybu předchozího kroku tak při dalším odečtení zčásti napraví. Navíc se u MGS odečítá z $w$, který je malý, když je $a_j$ téměř v obalu předchozích vektorů, takže je malá i chyba. U CGS se odečítá z celého $a_j$. Právě tento případ, tedy téměř závislé sloupce a velké $\kappa(A)$, je pro CGS nebezpečný: ztráta ortogonality roste zhruba s $\kappa(A)^2$, kdežto u MGS jen s $\kappa(A)$.</p>
         <p>Na obrázku jsou $q_1$ a $q_2$ jen téměř kolmé; odchylku od pravého úhlu volíš posuvníkem. Vektor $a$ leží v jejich rovině a po odečtení obou složek by v ní nemělo nic zůstat. Označme $e_{\mathrm{CGS}}$ a $e_{\mathrm{MGS}}$ to, co v rovině po odečtení zůstalo u klasické a u modifikované varianty. Bod $a$ můžeš tahat; všimni si, že zbytek u MGS je malý hlavně tehdy, když je $a$ blízko směru $q_1$.</p>
         <details class="anim" open><summary>Animace · Co zůstane po odečtení: CGS a MGS</summary><div class="cb"><svg id="mgs" viewBox="0 0 400 400" role="img" aria-label="Zbytek po odečtení u CGS a MGS"><g id="mgg" stroke="#e4e2d9" stroke-width="1"></g><g stroke="#0d1b2a" stroke-width="1.4"><line x1="10" y1="200" x2="392" y2="200"/><line x1="200" y1="392" x2="200" y2="8"/></g><g id="mgd"></g></svg><div class="sl"><label><span id="mgl"></span><input id="mgk" type="range" min="0" max="30" step="5" value="15"></label></div><div class="ro"><div id="mg1"></div><div id="mg2"></div></div></div></details>
@@ -298,6 +301,43 @@
         <div class="eq">$A=QR,$</div>
         <p>kde $A=[a_1,\dots,a_k]$, matice $Q=[q_1,\dots,q_k]$ má ortonormální sloupce (tedy $Q^*Q=I$) a $R$ je horní trojúhelníková matice: $r_{ij}=0$ pro $i>j$, takže pod diagonálou jsou nuly. Prvky matice $R$ jsou souřadnice původních vektorů v nové kolmé bázi. Pro regulární matici $A$ je rozklad s $r_{jj}>0$ jednoznačný.</p>
         <details class="anim" open><summary>Animace · Gram–Schmidt ve třech rozměrech</summary><div class="cb"><svg id="g3s" viewBox="0 0 400 400" role="img" aria-label="Gramův–Schmidtův proces ve třech rozměrech" style="cursor:grab"><g id="g3g"></g></svg><div class="sl"><label><span id="g3l"></span><input id="g3k" type="range" min="0" max="3" step="1" value="3"></label></div><div class="ro"><div id="g31"></div><div id="g32"></div></div></div></details>
+
+        <h3 class="sub" id="unit">Unitární matice</h3>
+
+        <p>Čtvercová matice $U$ je <b>unitární</b>, když $U^*U=UU^*=I$; v reálném případě se říká ortogonální a stačí $U^TU=I$. Sloupce takové matice tvoří ortonormální množinu. Unitární matice zachovává normu: $\|Ux\|^2=(Ux)^*(Ux)=x^*U^*Ux=x^*x=\|x\|^2$. Proto je $\|U\|=1$, $\kappa(U)=1$ a také $\|UAU^*\|=\|A\|$. Unitární transformace tedy nezesilují zaokrouhlovací chyby, a jsou proto numericky bezpečné. Součin unitárních matic je unitární: $(U_1U_2)^*(U_1U_2)=U_2^*U_1^*U_1U_2=I$.</p>
+        <p>Chceme-li ve vektoru vynulovat některé složky a nezkazit přitom jeho délku, použijeme jednu ze dvou elementárních unitárních transformací. <b>Householderova reflexe</b> vynuluje najednou všechny složky kromě první. <b>Givensova rotace</b> otáčí jen ve dvou souřadnicích a vynuluje jeden prvek. Obě dál probíráme v reálném případě.</p>
+
+        <h3 class="sub" id="hh">Householderova reflexe</h3>
+
+        <p><b>Definice.</b> Pro vektor $u$ s $\|u\|=1$ je <b>Householderova reflexe</b></p>
+        <div class="eq">$H=I-2uu^*,\qquad Hx=x-2\,(u^*x)\,u.$</div>
+        <p>Člen $(u^*x)\,u$ je projekce $x$ na $u$ z oddílu o skalárním součinu. Odečtením jedné projekce bychom $x$ postavili kolmo na $u$; odečtením dvou ho přeneseme na druhou stranu přímky (v $\mathbb R^3$ roviny), která je kolmá na $u$. Je to tedy zrcadlení a zrcadlem je právě tato přímka. Směr $u$ nastavuješ posuvníkem, vektor $x$ můžeš tahat.</p>
+        <details class="anim" open><summary>Animace · Householderova reflexe jako zrcadlení</summary><div class="cb"><svg id="hh1s" viewBox="0 0 400 400" role="img" aria-label="Zrcadlení vektoru podle přímky kolmé na u"><g id="hh1g" stroke="#e4e2d9" stroke-width="1"></g><g stroke="#0d1b2a" stroke-width="1.4"><line x1="10" y1="200" x2="392" y2="200"/><line x1="200" y1="392" x2="200" y2="8"/></g><g id="hh1d"></g></svg><div class="sl"><label><span id="hh1l"></span><input id="hh1k" type="range" min="0" max="180" step="5" value="60"></label></div><div class="ro"><div id="hh11"></div><div id="hh12"></div><div id="hh13"></div></div></div></details>
+        <p>Matice $H$ je hermitovská, $H^*=I-2(uu^*)^*=H$, a zároveň unitární: $H^*H=H^2=I-4uu^*+4u(u^*u)u^*=I$, protože $u^*u=1$. Zrcadlení tedy zachovává délky a dvojí zrcadlení vrátí vektor tam, odkud vyšel.</p>
+        <p><b>Jak zvolit $u$.</b> Chceme, aby reflexe převedla daný vektor $x\neq0$ na vektor $y=\alpha e_1$, který má stejnou normu, tedy $|\alpha|=\|x\|$. Zrcadlo, které zobrazí jeden vektor na druhý stejné délky, je kolmé na jejich rozdíl. Položíme proto</p>
+        <div class="eq">$v=x-\alpha e_1,\qquad u=\dfrac{v}{\|v\|},\qquad H=I-2\dfrac{vv^T}{v^Tv}.$</div>
+        <p>Ověření: ze stejných norem plyne $v^Tv=\|x\|^2-2\alpha x_1+\alpha^2=2(\|x\|^2-\alpha x_1)$ a $v^Tx=\|x\|^2-\alpha x_1$, takže $2\,v^Tx/v^Tv=1$ a</p>
+        <div class="eq">$Hx=x-2\dfrac{v^Tx}{v^Tv}\,v=x-v=\alpha e_1.$</div>
+        <p>Na obrázku je příklad z poznámek, $x=(1,2)$, kde $Hx=(\sqrt5,0)$. Druhou složku jsme vynulovali a délka $\sqrt5$ zůstala. Vektor $x$ můžeš tahat a zkusit i druhé znaménko $\alpha$.</p>
+        <details class="anim" open><summary>Animace · Reflexe, která položí vektor na osu</summary><div class="cb"><svg id="hh2s" viewBox="0 0 400 400" role="img" aria-label="Householderova reflexe převádí x na αe1"><g id="hh2g" stroke="#e4e2d9" stroke-width="1"></g><g stroke="#0d1b2a" stroke-width="1.4"><line x1="10" y1="200" x2="392" y2="200"/><line x1="200" y1="392" x2="200" y2="8"/></g><g id="hh2d"></g></svg><div class="btns bt3"><button id="hh2p" class="on">α = +‖x‖</button><button id="hh2m">α = −‖x‖</button></div><div class="ro"><div id="hh21"></div><div id="hh22"></div><div id="hh23"></div></div></div></details>
+        <p><b>Znaménko $\alpha$.</b> Obě volby $\alpha=\pm\|x\|$ jsou správné, ale první složka vektoru $v$ je $v_1=x_1-\alpha$. Je-li $\alpha$ stejného znaménka jako $x_1$ a $x$ leží téměř na ose $e_1$, odečítáme dvě téměř stejná čísla a $v$ vyjde skoro nulový, takže se ztratí přesnost. V praxi se proto volí $\alpha=-\operatorname{sign}(x_1)\,\|x\|$; pak je $v_1=x_1+\operatorname{sign}(x_1)\|x\|$ a nic se neodečítá. Na obrázku to uvidíš tak, že když tahem přiblížíš $x$ ke kladné poloose, u volby $\alpha=+\|x\|$ se délka $\|v\|$ zmenší.</p>
+        <p>Ve vyšších rozměrech je to totéž: zrcadlem je nadrovina kolmá na $v$ a jediná reflexe vynuluje všech $n-1$ složek najednou. Složky vektoru $x\in\mathbb R^3$ nastavuješ posuvníky; sloupce ukazují $x$ a $Hx$.</p>
+        <details class="anim" open><summary>Animace · Jedna reflexe vynuluje všechny složky pod první</summary><div class="cb"><svg id="hh3s" viewBox="0 0 400 180" role="img" aria-label="Složky vektoru před a po reflexi"></svg><div class="sl"><label><span id="hh3a"></span><input id="hh3x" type="range" min="-5" max="5" step="0.5" value="3"></label><label><span id="hh3b"></span><input id="hh3y" type="range" min="-5" max="5" step="0.5" value="1"></label><label><span id="hh3c"></span><input id="hh3z" type="range" min="-5" max="5" step="0.5" value="2"></label></div><div class="ro"><div id="hh31"></div><div id="hh32" style="min-height:6em"></div><div id="hh33"></div></div></div></details>
+
+        <h3 class="sub" id="gv">Givensova rotace</h3>
+
+        <p><b>Definice.</b> <b>Givensova rotace</b> v rovině je matice</p>
+        <div class="eq">$G=\begin{pmatrix}c&s\\-s&c\end{pmatrix},\qquad c^2+s^2=1.$</div>
+        <p>Platí $G^TG=\begin{pmatrix}c&-s\\s&c\end{pmatrix}\begin{pmatrix}c&s\\-s&c\end{pmatrix}=(c^2+s^2)I=I$, takže $G$ je ortogonální. Píšeme-li $c=\cos\theta$, $s=\sin\theta$, otáčí $G$ vektor o úhel $-\theta$, tedy po směru hodinových ručiček.</p>
+        <p><b>Jak zvolit $c$ a $s$.</b> Pro vektor $(a,b)^T$ je $G\binom ab=\binom{ca+sb}{-sa+cb}$. Druhá složka je nulová, právě když $-sa+cb=0$, tj. $(c,s)$ je násobkem $(a,b)$. Spolu s podmínkou $c^2+s^2=1$ to dá</p>
+        <div class="eq">$r=\sqrt{a^2+b^2},\qquad c=\dfrac{a}{r},\qquad s=\dfrac{b}{r},\qquad G\binom ab=\binom{(a^2+b^2)/r}{0}=\binom r0.$</div>
+        <p>Rotace tedy otočí vektor přesně na kladnou osu, tj. o úhel, který s ní svíral. Délka $r$ zůstane. Vektor $(a,b)$ můžeš tahat, posuvník otáčí od nuly do plné rotace.</p>
+        <details class="anim" open><summary>Animace · Givensova rotace položí vektor na osu</summary><div class="cb"><svg id="gv1s" viewBox="0 0 400 400" role="img" aria-label="Givensova rotace otáčí vektor na osu"><g id="gv1g" stroke="#e4e2d9" stroke-width="1"></g><g stroke="#0d1b2a" stroke-width="1.4"><line x1="10" y1="200" x2="392" y2="200"/><line x1="200" y1="392" x2="200" y2="8"/></g><g id="gv1d"></g></svg><div class="sl"><label><span id="gv1l"></span><input id="gv1k" type="range" min="0" max="1" step="0.02" value="1"></label></div><div class="ro"><div id="gv11"></div><div id="gv12"></div><div id="gv13"></div></div></div></details>
+        <p>V prostoru $\mathbb R^n$ je <b>Givensova rotace</b> $G_{ij}$ jednotková matice, v níž jsou na řádcích a sloupcích $i,j$ prvky $c,s,-s,c$ místo odpovídajících jedniček a nul. Násobení zleva změní jen dva řádky:</p>
+        <div class="eq">$\tilde r_i=c\,r_i+s\,r_j,\qquad \tilde r_j=-s\,r_i+c\,r_j,$</div>
+        <p>kde $r_i,r_j$ jsou řádky matice. Číslo $c,s$ určíme z prvků $a=a_{ii}$ a $b=a_{ji}$ stejnými vzorci jako výše, takže se $a_{ji}$ vynuluje a $a_{ii}$ se změní na $r$. Ostatní řádky zůstanou. Postupným nulováním prvků pod diagonálou dostaneme horní trojúhelníkovou matici $R=G_k\cdots G_1A$, tedy $A=QR$ s $Q=G_1^T\cdots G_k^T$. Na animaci je matice $3\times3$ a krok po kroku se nuluje poddiagonála; barevné jsou řádky, které rotace mění.</p>
+        <details class="anim" open><summary>Animace · Givensovy rotace nulují prvky pod diagonálou</summary><div class="cb"><div class="sl"><label><span id="gv2l"></span><input id="gv2k" type="range" min="0" max="2" step="1" value="1"></label></div><div class="ro"><div id="gv21" style="min-height:5.4em"></div><div id="gv22" style="min-height:5.4em"></div><div id="gv23"></div></div></div></details>
+        <p>Obě transformace dělají totéž, každá po svém: Householder vynuluje celý sloupec jednou reflexí, a hodí se proto na plné matice. Givens nuluje prvky po jednom, což se vyplatí tam, kde je už většina prvků nulová (Hessenbergova a tridiagonální matice), protože stačí jedna rotace na každý nenulový prvek, který chceme odstranit.</p>
       </div>
     </div>
   </main>
@@ -947,6 +987,160 @@
     K('mg2', 'q_1^*q_2=' + r2(dp(q1, q2)) + ',\\qquad \\|a\\|=' + r2(n(a)));
   }
   $('mgk').addEventListener('input', upd); M.mkdrag($('mgs'), [a], U, upd); upd();
+})();
+</script>
+
+<script>
+(function () {
+  var M = window.MX, $ = M.$, K = M.K, r2 = M.r2, O = M.O, L = M.L, T = M.T, dot = M.dot, INK = M.INK, GR = M.GR, ACC = '#0b6e8a';
+  function dp(a, b) { var s = 0; for (var i = 0; i < a.length; i++) s += a[i] * b[i]; return s; }
+  function nrm(a) { return Math.sqrt(dp(a, a)); }
+  function vs(v) { return '(' + v.map(r2).join(',\\,') + ')'; }
+  function r3(v) { var x = Math.round(v * 1000) / 1000; if (x === 0) x = 0; return String(x).replace('.', '{,}'); }
+  var NS = 'http://www.w3.org/2000/svg';
+
+  /* ---------- Householder: zrcadlení ---------- */
+  (function () {
+    var U = 40, svg = $('hh1s'), x = [3, 1];
+    M.gridIn('hh1g', U, O, 4);
+    function upd() {
+      var deg = +$('hh1k').value, th = deg * Math.PI / 180, u = [Math.cos(th), Math.sin(th)], d = [-u[1], u[0]];
+      var ux = dp(u, x), p = [ux * u[0], ux * u[1]], Hx = [x[0] - 2 * p[0], x[1] - 2 * p[1]], g = '';
+      g += L([-4.7 * d[0], -4.7 * d[1]], [4.7 * d[0], 4.7 * d[1]], U, ACC, 2, null, '8 5');
+      g += L([0, 0], p, U, GR, 7, null, null).replace('stroke-width="7"', 'stroke-width="7" stroke-opacity=".4" stroke-linecap="round"');
+      g += L(x, Hx, U, INK, 1.6, null, '5 4');
+      g += L([0, 0], x, U, GR, 2, 'ah1') + dot(x, U, 5, GR) + T(x, U, 'x', 9, -9);
+      g += L([0, 0], Hx, U, INK, 3, 'ah3') + dot(Hx, U, 5, INK) + T(Hx, U, 'Hx', 9, -9);
+      g += L([0, 0], u, U, ACC, 3, null, null) + dot(u, U, 4.5, ACC) + T(u, U, 'u', 8, -8);
+      g += T([-3.2 * d[0], -3.2 * d[1]], U, 'zrcadlo', 8, d[1] > 0 ? 20 : -8).replace('<text', '<text class="m"');
+      $('hh1d').innerHTML = g;
+      $('hh1l').textContent = 'směr u: ' + deg + '°';
+      K('hh11', 'u=' + vs(u) + ',\\quad u^*x=' + r2(ux));
+      K('hh12', 'Hx=x-2(u^*x)u=' + vs(Hx));
+      K('hh13', '\\|x\\|=' + r2(nrm(x)) + ',\\quad \\|Hx\\|=' + r2(nrm(Hx)));
+    }
+    $('hh1k').addEventListener('input', upd); M.mkdrag(svg, [x], U, upd); upd();
+  })();
+
+  /* ---------- Householder: x na osu ---------- */
+  (function () {
+    var U = 40, svg = $('hh2s'), x = [1, 2], sg = 1;
+    M.gridIn('hh2g', U, O, 4);
+    function upd() {
+      var n = nrm(x), g = '';
+      $('hh2p').className = sg > 0 ? 'on' : ''; $('hh2m').className = sg < 0 ? 'on' : '';
+      if (n === 0) { $('hh2d').innerHTML = ''; K('hh21', '\\text{vektor }x\\text{ je nulový}'); K('hh22', '\\ '); K('hh23', '\\ '); return; }
+      var al = sg * n, y = [al, 0], v = [x[0] - al, x[1]], nv = nrm(v);
+      g += '<circle cx="' + O + '" cy="' + O + '" r="' + (n * U) + '" fill="none" stroke="#c9c6bb" stroke-width="1.2" stroke-dasharray="3 4"/>';
+      if (nv > 1e-9) {
+        var u = [v[0] / nv, v[1] / nv], d = [-u[1], u[0]];
+        g += L([-4.7 * d[0], -4.7 * d[1]], [4.7 * d[0], 4.7 * d[1]], U, ACC, 2, null, '8 5');
+        g += T([3.2 * d[0], 3.2 * d[1]], U, 'zrcadlo', -62, d[1] > 0 ? 18 : -8).replace('<text', '<text class="m"');
+      }
+      g += L(y, x, U, INK, 1.6, null, '5 4');
+      g += L([0, 0], x, U, GR, 2, 'ah1') + dot(x, U, 5, GR) + T(x, U, 'x', 9, -9);
+      g += L([0, 0], y, U, INK, 3, 'ah3') + dot(y, U, 5, INK) + T(y, U, 'αe₁', y[0] >= 0 ? 6 : -4, y[0] >= 0 ? 22 : -16);
+      $('hh2d').innerHTML = g;
+      K('hh21', '\\alpha=' + r2(al) + ',\\quad v=x-\\alpha e_1=' + vs(v) + ',\\quad \\|v\\|=' + r2(nv));
+      if (nv <= 1e-9) { K('hh22', '\\text{vektor }x\\text{ už leží na ose, }v=0,\\ H=I'); K('hh23', 'Hx=x=' + vs(x)); return; }
+      var u2 = [v[0] / nv, v[1] / nv], ux = dp(u2, x), Hx = [x[0] - 2 * ux * u2[0], x[1] - 2 * ux * u2[1]];
+      K('hh22', 'u=v/\\|v\\|=' + vs(u2) + ',\\quad Hx=x-2(u^*x)u=' + vs(Hx));
+      K('hh23', nv < 0.6 ? '\\text{malé }\\|v\\|:\\ v_1=x_1-\\alpha\\text{ je rozdíl skoro stejných čísel}' : '\\text{délka zůstala: }\\|Hx\\|=' + r2(nrm(Hx)));
+    }
+    $('hh2p').addEventListener('click', function () { sg = 1; upd(); }); $('hh2m').addEventListener('click', function () { sg = -1; upd(); });
+    M.mkdrag(svg, [x], U, upd); upd();
+  })();
+
+  /* ---------- Householder v R^3: sloupce ---------- */
+  (function () {
+    var svg = $('hh3s'), sc = 9, base = 90;
+    function upd() {
+      var x = [+$('hh3x').value, +$('hh3y').value, +$('hh3z').value], n = nrm(x);
+      $('hh3a').textContent = 'x₁ = ' + String(x[0]).replace('.', ',').replace('-', '−');
+      $('hh3b').textContent = 'x₂ = ' + String(x[1]).replace('.', ',').replace('-', '−');
+      $('hh3c').textContent = 'x₃ = ' + String(x[2]).replace('.', ',').replace('-', '−');
+      var g = '<line x1="20" y1="' + base + '" x2="380" y2="' + base + '" stroke="#0d1b2a" stroke-width="1.4"/>'; g += '<rect x="20" y="6" width="12" height="12" fill="#b9bdc2"/><text class="m" x="38" y="17">x</text><rect x="80" y="6" width="12" height="12" fill="#0d1b2a"/><text class="m" x="98" y="17">Hx</text>';
+      if (n === 0) { svg.innerHTML = g; K('hh31', '\\text{vektor }x\\text{ je nulový}'); K('hh32', '\\ '); K('hh33', '\\ '); return; }
+      var al = (x[0] >= 0 ? -1 : 1) * n, v = [x[0] - al, x[1], x[2]], vv = dp(v, v), H = [];
+      for (var i = 0; i < 3; i++) { H.push([]); for (var j = 0; j < 3; j++) H[i].push((i === j ? 1 : 0) - 2 * v[i] * v[j] / vv); }
+      var Hx = [0, 1, 2].map(function (i) { return dp(H[i], x); });
+      var lab = ['x₁', 'x₂', 'x₃'];
+      for (var k = 0; k < 3; k++) {
+        var cx = 80 + k * 120, h1 = -x[k] * sc, h2 = -Hx[k] * sc;
+        g += '<rect x="' + (cx - 30) + '" y="' + Math.min(base, base + h1) + '" width="26" height="' + Math.abs(h1) + '" fill="#b9bdc2"/>';
+        g += '<rect x="' + (cx + 4) + '" y="' + Math.min(base, base + h2) + '" width="26" height="' + Math.abs(h2) + '" fill="#0d1b2a"/>';
+        g += '<text x="' + (cx - 17) + '" y="172" text-anchor="middle">' + lab[k] + '</text><text x="' + (cx + 17) + '" y="172" text-anchor="middle"' + (k ? ' class="m"' : '') + '>' + (k ? '0' : 'α') + '</text>';
+      }
+      svg.innerHTML = g;
+      K('hh31', '\\alpha=-\\operatorname{sign}(x_1)\\|x\\|=' + r2(al) + ',\\quad v=x-\\alpha e_1=' + vs(v));
+      var rows = H.map(function (r) { return r.map(r2).join('&'); }).join('\\\\');
+      K('hh32', 'H=I-2\\frac{vv^T}{v^Tv}=\\begin{pmatrix}' + rows + '\\end{pmatrix},\\quad Hx=' + vs(Hx) + '^T');
+      K('hh33', '\\|x\\|=' + r2(n) + ',\\quad \\|Hx\\|=' + r2(nrm(Hx)));
+    }
+    ['hh3x', 'hh3y', 'hh3z'].forEach(function (id) { $(id).addEventListener('input', upd); }); upd();
+  })();
+
+  /* ---------- Givens: otočení na osu ---------- */
+  (function () {
+    var U = 40, svg = $('gv1s'), x = [3, 2];
+    M.gridIn('gv1g', U, O, 4);
+    function upd() {
+      var t = +$('gv1k').value, a = x[0], b = x[1], r = nrm(x), g = '';
+      if (r === 0) { $('gv1d').innerHTML = ''; K('gv11', '\\text{vektor je nulový}'); K('gv12', '\\ '); K('gv13', '\\ '); return; }
+      var th = Math.atan2(b, a), ph = -t * th, y = [a * Math.cos(ph) - b * Math.sin(ph), a * Math.sin(ph) + b * Math.cos(ph)], c = a / r, s = b / r;
+      g += '<circle cx="' + O + '" cy="' + O + '" r="' + (r * U) + '" fill="none" stroke="#c9c6bb" stroke-width="1.2" stroke-dasharray="3 4"/>';
+      var pts = '', N = 40;
+      for (var i = 0; i <= N; i++) { var f = th * (1 - t * i / N), px = O + (r * U * 0.35) * Math.cos(f), py = O - (r * U * 0.35) * Math.sin(f); pts += (i ? 'L' : 'M') + px + ' ' + py; }
+      if (t > 0 && Math.abs(th) > 1e-9) g += '<path d="' + pts + '" fill="none" stroke="' + ACC + '" stroke-width="2"/>';
+      g += dot([r, 0], U, 4, '#c9c6bb');
+      g += L([0, 0], x, U, GR, 2, 'ah1') + dot(x, U, 5, GR) + T(x, U, 'x', 9, -9);
+      g += L([0, 0], y, U, INK, 3, 'ah3') + dot(y, U, 5, INK) + T(y, U, t >= 0.999 ? 'Gx' : 'x′', 9, y[1] >= 0 ? -9 : 20);
+      $('gv1d').innerHTML = g;
+      $('gv1l').textContent = 'otočení o ' + Math.round(t * Math.abs(th) * 180 / Math.PI) + '°';
+      K('gv11', 'r=\\sqrt{a^2+b^2}=' + r2(r) + ',\\quad c=a/r=' + r3(c) + ',\\quad s=b/r=' + r3(s));
+      K('gv12', t >= 0.999 ? 'G\\binom ab=\\binom{ca+sb}{-sa+cb}=' + vs([r, 0]) : '\\text{rozpracovaná poloha}=' + vs(y));
+      K('gv13', '\\|x\\|=' + r2(r) + ',\\quad \\|\\text{otočený}\\|=' + r2(nrm(y)));
+    }
+    $('gv1k').addEventListener('input', upd); M.mkdrag(svg, [x], U, upd); upd();
+  })();
+
+  /* ---------- Givens: nulování matice ---------- */
+  (function () {
+    var A0 = [[3, 1, 2], [4, 2, 1], [0, 2, 5]], steps = [[0, 1], [1, 2]];
+    function mat(A, rows, zero) {
+      return '\\begin{pmatrix}' + A.map(function (row, i) {
+        return row.map(function (v, j) {
+          var s = r2(v);
+          if (zero && zero[0] === i && zero[1] === j) return '\\boxed{\\color{#0b6e8a}{0}}';
+          return rows && (i === rows[0] || i === rows[1]) ? '\\color{#0b6e8a}{' + s + '}' : s;
+        }).join('&');
+      }).join('\\\\') + '\\end{pmatrix}';
+    }
+    function gm(n, i, j, c, s) {
+      var G = []; for (var p = 0; p < n; p++) { G.push([]); for (var q = 0; q < n; q++) G[p].push(p === q ? '1' : '0'); }
+      G[i][i] = r3(c); G[j][j] = r3(c); G[i][j] = r3(s); G[j][i] = r3(-s);
+      return '\\begin{pmatrix}' + G.map(function (r) { return r.join('&'); }).join('\\\\') + '\\end{pmatrix}';
+    }
+    function upd() {
+      var k = +$('gv2k').value, A = A0.map(function (r) { return r.slice(); }), info = null;
+      for (var m = 0; m < k; m++) {
+        var i = steps[m][0], j = steps[m][1], a = A[i][i], b = A[j][i], r = Math.hypot(a, b), c = a / r, s = b / r, ri = A[i].slice(), rj = A[j].slice();
+        for (var q = 0; q < 3; q++) { A[i][q] = c * ri[q] + s * rj[q]; A[j][q] = -s * ri[q] + c * rj[q]; }
+        A[j][i] = 0; info = { i: i, j: j, a: a, b: b, r: r, c: c, s: s };
+      }
+      $('gv2l').textContent = k === 0 ? 'začátek' : 'po ' + k + '. rotaci';
+      if (k === 0) {
+        K('gv21', 'A=' + mat(A, null, null));
+        K('gv22', '\\text{první rotace vynuluje }a_{21}\\text{ z prvků }a=a_{11}=3,\\ b=a_{21}=4');
+        K('gv23', '\\ ');
+      } else {
+        K('gv21', 'G_{' + (info.j + 1) + (info.i + 1) + '}=' + gm(3, info.i, info.j, info.c, info.s) + ',\\quad a=' + r2(info.a) + ',\\ b=' + r2(info.b) + ',\\ r=' + r2(info.r));
+        K('gv22', (k === 1 ? 'G_{21}A=' : 'G_{32}G_{21}A=') + mat(A, [info.i, info.j], [info.j, info.i]));
+        K('gv23', k === 2 ? 'R=G_{32}G_{21}A\\ \\text{je horní trojúhelníková, }A=QR,\\ Q=G_{21}^TG_{32}^T' : '\\text{další rotace vynuluje }a_{32}\\text{ z prvků }a=a_{22},\\ b=a_{32}');
+      }
+    }
+    $('gv2k').addEventListener('input', upd); upd();
+  })();
 })();
 </script>
 

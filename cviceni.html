@@ -5,196 +5,148 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cvičení z matematické analýzy · Josef Hlahulek</title>
 <meta name="description" content="Záznamy z cvičení, animace, rady a odkazy k dobrovolným cvičením z matematické analýzy pro studenty IES FSV UK.">
-<meta name="theme-color" content="#f6f5f1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+<meta name="theme-color" content="#080b12">
+<link rel="preload" href="assets/fonts/geologica-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/theme.css">
+<script>document.documentElement.className = 'js';</script>
 </head>
-<body>
+<body class="teach">
+<div id="progress" aria-hidden="true"></div>
 
-<div class="page">
-  <nav>
-    <div class="wrap">
-      <a class="logo" href="index.html">Josef Hlahulek</a>
-      <ul>
-        <li><a href="numericka-matematika.html">Numerická matematika</a></li>
-        <li><a href="linearni-algebra.html">Lineární algebra</a></li>
-        <li><a href="index.html">Úvod</a></li>
-      </ul>
-    </div>
+<div class="top" id="top">
+  <nav class="in" aria-label="Hlavní">
+    <a class="name" href="index.html">Josef Hlahulek</a>
+    <ul class="menu">
+      <li><a href="numericka-matematika.html">Numerická matematika</a></li>
+      <li><a href="linearni-algebra.html">Lineární algebra</a></li>
+      <li><a href="index.html">Úvod</a></li>
+    </ul>
   </nav>
-
-  <header class="hero short" id="top">
-    <div class="wrap">
-      <h1 class="sm rv">Matematická analýza pro studenty <em>IES FSV</em></h1>
-      <p class="lead rv">Animace, rady a záznamy z dobrovolných cvičení.</p>
-      <p class="lead rv">Cvičení jsou v pátek v 15:30, Opletalova, učebna 109.</p>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <div class="tlayout">
-
-      <div class="tmain">
-
-        <section id="animace">
-          <h2 class="sec rv">Animace</h2>
-
-          <!-- Nová animace: zkopíruj blok <article class="item rv"> … </article>, uprav název, popis a odkaz.
-               Soubor s animací patří do složky animace/. -->
-          <article class="item rv">
-            <div>
-              <h3>Supremum množiny: která část definice selhala?</h3>
-            </div>
-            <a class="go" href="animace/supremum.html">Otevřít</a>
-          </article>
-
-          <article class="item rv">
-            <div>
-              <h3>Limita posloupnosti: definice pomocí ε a N</h3>
-            </div>
-            <a class="go" href="animace/limita-posloupnosti.html">Otevřít</a>
-          </article>
-
-          <article class="item rv">
-            <div>
-              <h3>Binomická věta v limitách: příklad 79</h3>
-            </div>
-            <a class="go" href="animace/binomicka-veta.html">Otevřít</a>
-          </article>
-
-          <article class="item rv">
-            <div>
-              <h3>Věta 18: limita složené funkce</h3>
-            </div>
-            <a class="go" href="animace/limita-slozene-funkce.html">Otevřít</a>
-          </article>
-        </section>
-
-        <section id="rady">
-          <h2 class="sec rv">Rady</h2>
-
-          <!-- Nová rada: zkopíruj blok <article class="item rv"> … </article> bez odkazu. -->
-          <article class="item rv">
-            <div>
-              <h3>Udělejte si matematiku co nejjednodušší</h3>
-              <p>Hlavní je si udělat matematiku jednoduchou, dokud to jde :). Později narazíte na abstraktní pojmy, které se těžko chápou celé najednou, a pak se vám hodí mít pod nimi prostý obrázek nebo příklad, o který se můžete opřít. Podle toho jsou stavěná i moje cvičení: lehké protipříklady, aby se pojmy dobře zapamatovaly, a těžké příklady, abyste zvládli i náročnější zadání a dostali dobrou známku.</p>
-            </div>
-          </article>
-
-          <article class="item rv">
-            <div>
-              <h3>Tahák</h3>
-              <p>Užitečný tahák na jedné straně A4: vzorce a věty, které se při počítání limit hodí, a bude se postupně doplňovat.</p>
-            </div>
-            <a class="go" href="materialy/tahak.pdf">Otevřít (PDF)</a>
-          </article>
-
-          <article class="item rv">
-            <div>
-              <h3>Postup na limity funkcí</h3>
-              <p>Orientační postup krok za krokem: definiční obor, dosazení, úpravy, součin, známé limity a podmínky (P) a (S). Na konci vzorový příklad a užitečné vzorce.</p>
-            </div>
-            <a class="go" href="materialy/postup-na-limity.pdf">Otevřít (PDF)</a>
-          </article>
-        </section>
-
-        <section id="odkazy">
-          <h2 class="sec rv">Odkazy</h2>
-
-          <!-- Nový odkaz: zkopíruj blok <article class="item rv"> … </article> a uprav href. -->
-          <article class="item rv">
-            <div>
-              <h3>Matematická analýza 1: sady příkladů a řešení</h3>
-              <p>Archiv cvičení od kolegyně Kuncové (MFF UK, zimní semestr 2024/25): příklady s řešeními, teoretické podklady a písemky. Je úžasná v tom, co dělá, a je to výborný zdroj, ze kterého se můžete učit na Matematiku I.</p>
-            </div>
-            <a class="go" href="https://www2.karlin.mff.cuni.cz/~kuncova/historie33.php" target="_blank" rel="noopener">Otevřít ↗</a>
-          </article>
-        </section>
-
-      </div>
-
-      <aside class="side" aria-label="Záznamy ze cvičení">
-        <div class="k">Záznamy ze cvičení</div>
-
-        <!-- Nové cvičení: zkopíruj blok <div class="sess"> … </div> a vlož ho NAD ten nejstarší (nejnovější nahoře).
-             PDF nahraj do složky materialy/. Odkazy, které ještě nemáš, prostě vynech. -->
-        <div class="sess">
-          <div class="date">8. cvičení · 27. 11.</div>
-          <h3>Opakování limit</h3>
-          <div class="lk"><a href="materialy/8-cviceni-priklady.pdf">Příklady (PDF)</a></div>
-          <div class="lk"><a href="materialy/8-cviceni-reseni.pdf">Řešené příklady (PDF)</a></div>
-        </div>
-        <div class="sess">
-          <div class="date">7. cvičení · 14. 11. a 20. 11.</div>
-          <h3>Derivace funkcí, jednostranné derivace</h3>
-          <div class="lk"><a href="materialy/7-cviceni-priklady.pdf">Příklady (PDF)</a></div>
-          <div class="lk"><a href="cviceni-7-reseni.html">Řešení</a></div>
-        </div>
-        <div class="sess">
-          <div class="date">6. cvičení · 6. 11.</div>
-          <h3>Limity typu 1<sup>∞</sup>: Heineova věta a obecná mocnina</h3>
-          <div class="lk">
-            <a href="materialy/6-cviceni-reseni.pdf">Řešené příklady (PDF)</a>
-          </div>
-        </div>
-
-        <div class="sess">
-          <div class="date">5. cvičení · 30. 10.</div>
-          <h3>Binomická věta, odmocniny, celá část a dva policajti</h3>
-          <div class="lk">
-            <a href="materialy/5-cviceni-priklady.pdf">Příklady (PDF)</a>
-          </div>
-        </div>
-
-        <div class="sess">
-          <div class="date">4. cvičení · 21. 10. a 23. 10.</div>
-          <h3>Celá část, limity funkcí se sin, cos, arcsin</h3>
-          <div class="lk">
-            <a href="materialy/4-cviceni-priklady.pdf">Příklady (PDF)</a>
-          </div>
-        </div>
-
-        <div class="sess">
-          <div class="date">3. cvičení · 14. 10. a 16. 10.</div>
-          <h3>Limity posloupností: příklady</h3>
-          <div class="lk">
-            <a href="materialy/3-cviceni-priklady.pdf">Příklady (PDF)</a>
-            <a href="animace/binomicka-veta.html">Animace: binomická věta</a>
-            <a href="materialy/3-cviceni-reseni.pdf">Řešení (PDF)</a>
-          </div>
-        </div>
-
-        <div class="sess">
-          <div class="date">2. cvičení · 9. 10.</div>
-          <h3>Příklady na škálu: limity s odmocninami</h3>
-          <div class="lk">
-            <a href="animace/priklad-26.html">Animace: příklad 26</a>
-            <a href="materialy/skala-a-obecny-postup.pdf">Poznámky (PDF)</a>
-          </div>
-        </div>
-
-        <div class="sess">
-          <div class="date">1. cvičení · 2. 10.</div>
-          <h3>Úvod: supremum a limita posloupnosti</h3>
-          <div class="lk">
-            <a href="materialy/uvod-supremum-limita-posloupnosti.pdf">Poznámky (PDF)</a>
-          </div>
-        </div>
-      </aside>
-
-    </div>
-  </main>
-
-  <footer>
-    <div class="wrap">
-      <span>© <span id="y"></span> Josef Hlahulek</span>
-      <a href="index.html">Zpět na úvod</a>
-    </div>
-  </footer>
 </div>
 
-<script src="assets/site.js"></script>
+<header class="head">
+  <div class="in">
+    <h1 data-words>Matematická analýza pro studenty IES FSV</h1>
+    <div>
+      <p class="ln">Animace, rady a záznamy z dobrovolných cvičení.</p>
+      <p class="ln" style="--d:120ms">Cvičení jsou v pátek v 15:30, Opletalova, učebna 109.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="zaznamy">
+    <div class="in">
+      <h2 data-words>Záznamy ze cvičení</h2>
+      <div class="year">
+        <div class="dial"><div id="ring"></div><canvas id="ball" aria-hidden="true"></canvas>
+          <p class="cap">Uprostřed je graf funkce sin(<i>ar</i>)/(<i>ar</i>), kde <i>r</i> je vzdálenost od středu a <i>a</i> se pomalu mění. V bodě <i>r</i> = 0 není definovaná, její limita je tam ale pro každé <i>a</i> rovna 1, a vrchol proto zůstává na místě.</p></div>
+        <!-- Nové cvičení: zkopíruj blok <li class="sess"> … </li> a vlož ho NAHORU (nejnovější první).
+             PDF nahraj do složky materialy/. Odkazy, které ještě nemáš, prostě vynech.
+             Kalendář vedle se z tohoto seznamu vykreslí sám, datum piš jako „27. 11.“ -->
+        <ol class="sessions">
+          <li class="sess">
+            <div class="when"><span class="no">8. cvičení</span> <span class="date">27. 11.</span></div>
+            <h3>Opakování limit</h3>
+            <div class="lk"><a href="materialy/8-cviceni-priklady.pdf">Příklady (PDF)</a> <a href="materialy/8-cviceni-reseni.pdf">Řešené příklady (PDF)</a></div>
+          </li>
+          <li class="sess">
+            <div class="when"><span class="no">7. cvičení</span> <span class="date">14. 11. a 20. 11.</span></div>
+            <h3>Derivace funkcí, jednostranné derivace</h3>
+            <div class="lk"><a href="materialy/7-cviceni-priklady.pdf">Příklady (PDF)</a> <a href="cviceni-7-reseni.html">Řešení</a></div>
+          </li>
+          <li class="sess">
+            <div class="when"><span class="no">6. cvičení</span> <span class="date">6. 11.</span></div>
+            <h3>Limity typu 1<sup>∞</sup>: Heineova věta a obecná mocnina</h3>
+            <div class="lk"><a href="materialy/6-cviceni-reseni.pdf">Řešené příklady (PDF)</a></div>
+          </li>
+          <li class="sess">
+            <div class="when"><span class="no">5. cvičení</span> <span class="date">30. 10.</span></div>
+            <h3>Binomická věta, odmocniny, celá část a dva policajti</h3>
+            <div class="lk"><a href="materialy/5-cviceni-priklady.pdf">Příklady (PDF)</a></div>
+          </li>
+          <li class="sess">
+            <div class="when"><span class="no">4. cvičení</span> <span class="date">21. 10. a 23. 10.</span></div>
+            <h3>Celá část, limity funkcí se sin, cos, arcsin</h3>
+            <div class="lk"><a href="materialy/4-cviceni-priklady.pdf">Příklady (PDF)</a></div>
+          </li>
+          <li class="sess">
+            <div class="when"><span class="no">3. cvičení</span> <span class="date">14. 10. a 16. 10.</span></div>
+            <h3>Limity posloupností: příklady</h3>
+            <div class="lk"><a href="materialy/3-cviceni-priklady.pdf">Příklady (PDF)</a> <a href="animace/binomicka-veta.html">Animace: binomická věta</a> <a href="materialy/3-cviceni-reseni.pdf">Řešení (PDF)</a></div>
+          </li>
+          <li class="sess">
+            <div class="when"><span class="no">2. cvičení</span> <span class="date">9. 10.</span></div>
+            <h3>Příklady na škálu: limity s odmocninami</h3>
+            <div class="lk"><a href="animace/priklad-26.html">Animace: příklad 26</a> <a href="materialy/skala-a-obecny-postup.pdf">Poznámky (PDF)</a></div>
+          </li>
+          <li class="sess">
+            <div class="when"><span class="no">1. cvičení</span> <span class="date">2. 10.</span></div>
+            <h3>Úvod: supremum a limita posloupnosti</h3>
+            <div class="lk"><a href="materialy/uvod-supremum-limita-posloupnosti.pdf">Poznámky (PDF)</a></div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="animace">
+    <div class="in">
+      <h2 data-words>Animace</h2>
+      <!-- Nová animace: zkopíruj řádek <li> … </li>, uprav název a odkaz. Soubor s animací patří do složky animace/. -->
+      <ul class="big">
+        <li><a href="animace/supremum.html"><span>Supremum množiny: která část definice selhala?</span><small>Otevřít</small></a></li>
+        <li><a href="animace/limita-posloupnosti.html"><span>Limita posloupnosti: definice pomocí ε a N</span><small>Otevřít</small></a></li>
+        <li><a href="animace/binomicka-veta.html"><span>Binomická věta v limitách: příklad 79</span><small>Otevřít</small></a></li>
+        <li><a href="animace/limita-slozene-funkce.html"><span>Věta 18: limita složené funkce</span><small>Otevřít</small></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="rady">
+    <div class="in">
+      <h2 data-words>Rady</h2>
+      <!-- Nová rada: zkopíruj blok <article class="note ln"> … </article>, odkaz může chybět. -->
+      <div class="notes">
+        <article class="note ln">
+          <h3>Udělejte si matematiku co nejjednodušší</h3>
+          <div><p>Hlavní je si udělat matematiku jednoduchou, dokud to jde :). Později narazíte na abstraktní pojmy, které se těžko chápou celé najednou, a pak se vám hodí mít pod nimi prostý obrázek nebo příklad, o který se můžete opřít. Podle toho jsou stavěná i moje cvičení: lehké protipříklady, aby se pojmy dobře zapamatovaly, a těžké příklady, abyste zvládli i náročnější zadání a dostali dobrou známku.</p></div>
+        </article>
+        <article class="note ln">
+          <h3>Tahák</h3>
+          <div><p>Užitečný tahák na jedné straně A4: vzorce a věty, které se při počítání limit hodí, a bude se postupně doplňovat.</p><a class="lnk" href="materialy/tahak.pdf">Otevřít (PDF)</a></div>
+        </article>
+        <article class="note ln">
+          <h3>Postup na limity funkcí</h3>
+          <div><p>Orientační postup krok za krokem: definiční obor, dosazení, úpravy, součin, známé limity a podmínky (P) a (S). Na konci vzorový příklad a užitečné vzorce.</p><a class="lnk" href="materialy/postup-na-limity.pdf">Otevřít (PDF)</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="odkazy">
+    <div class="in">
+      <h2 data-words>Odkazy</h2>
+      <!-- Nový odkaz: zkopíruj blok <article class="note ln"> … </article> a uprav href. -->
+      <div class="notes">
+        <article class="note ln">
+          <h3>Matematická analýza 1: sady příkladů a řešení</h3>
+          <div><p>Archiv cvičení od kolegyně Kuncové (MFF UK, zimní semestr 2024/25): příklady s řešeními, teoretické podklady a písemky. Je úžasná v tom, co dělá, a je to výborný zdroj, ze kterého se můžete učit na Matematiku I.</p><a class="lnk" href="https://www2.karlin.mff.cuni.cz/~kuncova/historie33.php" target="_blank" rel="noopener">Otevřít</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="in">
+    <span>© <span id="y"></span> Josef Hlahulek</span>
+    <a class="lnk" href="index.html">Zpět na úvod</a>
+  </div>
+</footer>
+<div id="cur" aria-hidden="true"><i></i></div>
+
+<script src="assets/calendar.js"></script>
+<script src="assets/motion.js"></script>
 </body>
 </html>

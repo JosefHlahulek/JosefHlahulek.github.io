@@ -4,7 +4,9 @@
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   [].forEach.call(document.querySelectorAll('[data-words]'), function (h) {
-    var i = 0; h.innerHTML = h.textContent.trim().split(/\s+/).map(function (w) { return '<span class="w" style="--i:' + (i++) + '">' + w + '</span>'; }).join(' ');
+    var i = 0, out = [];                                   // slovo z vnořeného <span class> si nechá jeho třídu (barvu)
+    [].forEach.call(h.childNodes, function (n) { n.textContent.split(/\s+/).forEach(function (w) { if (w) out.push('<span class="w' + (n.className ? ' ' + n.className : '') + '" style="--i:' + (i++) + '">' + w + '</span>'); }); });
+    h.innerHTML = out.join(' ');
   });
   function decode(e) {
     var s = e.textContent, t0 = 0, G = '0123456789+−=<>[]{}/', n = s.length; e.setAttribute('aria-label', s);
@@ -18,11 +20,11 @@
   if (!still) setTimeout(function () { [].forEach.call(document.querySelectorAll('[data-decode]'), decode); }, 900);
 
   var bar = document.getElementById('progress'), top = document.getElementById('top'), spot = document.getElementById('spot');
-  var links = [].slice.call(document.querySelectorAll('.menu a')), secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); }), cur = -2;
+  var links = [].slice.call(document.querySelectorAll('.menu a')), secs = links.map(function (a) { var h = a.getAttribute('href'); return h.charAt(0) === '#' ? document.querySelector(h) : null; }), cur = -2;
   function mark() {
-    var i = -1; secs.forEach(function (s, k) { if (s.getBoundingClientRect().top < innerHeight * .45) i = k; });
+    var i = -1; secs.forEach(function (s, k) { if (s && s.getBoundingClientRect().top < innerHeight * .45) i = k; });
     if (i === cur) return; cur = i; links.forEach(function (a, k) { a.classList.toggle('on', k === i); });
-    spot.style.opacity = i < 0 ? 0 : 1; if (i >= 0) { var a = links[i]; spot.style.transform = 'translateX(' + (a.offsetLeft + a.offsetWidth / 2) + 'px)'; }
+    if (!spot) return; spot.style.opacity = i < 0 ? 0 : 1; if (i >= 0) { var a = links[i]; spot.style.transform = 'translateX(' + (a.offsetLeft + a.offsetWidth / 2) + 'px)'; }
   }
   function tick() {
     var m = document.documentElement.scrollHeight - innerHeight; bar.style.transform = 'scaleX(' + (m > 0 ? scrollY / m : 0) + ')';

@@ -88,6 +88,7 @@ section { position: relative; padding: clamp(120px, 15vw, 220px) 0 0; }
 .club .txt { position: relative; z-index: 2; }
 .club p { max-width: 38ch; margin: 34px 0 0; }
 .club .sub { max-width: none; margin-top: 26px; }
+.club .btn { margin-top: 38px; text-transform: none; letter-spacing: .03em; }
 .club figure { margin: 0; }
 #circles { display: block; width: 100%; aspect-ratio: 1.08; }
 .eq { display: flex; align-items: center; justify-content: center; gap: 44px; margin-top: 4px; color: #9aa1b0; }

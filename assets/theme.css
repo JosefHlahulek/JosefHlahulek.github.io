@@ -168,7 +168,7 @@ section { position: relative; padding: clamp(120px, 15vw, 220px) 0 0; }
 .sc .aux { fill: none; stroke: #7e879a; stroke-width: 1.1; } .sc .ax { stroke: #3f475b; stroke-width: 1; } .sc .dash { stroke-dasharray: 2 5; stroke-linecap: round; }
 .sc .band { fill: rgba(170, 182, 210, .09); } .sc .band.gold { fill: rgba(216, 160, 46, .11); }
 .sc .pt { fill: #fff; } .sc .pt.q { fill: #6f788b; } .sc .pt.gold { fill: var(--now); } .sc .pt.ring, .sc .hole { fill: var(--ground); stroke: #fff; stroke-width: 1.5; } .sc .hole.gold { stroke: var(--now); }
-.sc .wash { fill: rgba(216, 160, 46, .26); } .sc .wash.layer { fill: rgba(216, 160, 46, .17); } .sc .frame { fill: none; stroke: #3f475b; } .sc .thick { stroke: #fff; stroke-width: 4.5; } .sc .thick.gold { stroke: var(--now); }
+.sc .wash { fill: rgba(216, 160, 46, .26); } .sc .wash.layer { fill: rgba(216, 160, 46, .17); } .sc .bar { fill: #c3c7d1; } .sc .bar.gold { fill: var(--now); } .sc .frame { fill: none; stroke: #3f475b; } .sc .thick { stroke: #fff; stroke-width: 4.5; } .sc .thick.gold { stroke: var(--now); }
 .sc text { fill: var(--soft); font-size: 13px; font-weight: 300; } .sc text.m { font-family: KaTeX_Math, KaTeX_Main, serif; font-style: italic; font-size: 19px; } .sc text .sb { font-family: KaTeX_Main, serif; font-style: normal; font-size: 70%; } .sc text.q { fill: #7e879a; font-size: 16px; } .sc text.gold { fill: var(--now); }
 .tell { min-height: 3.7em; margin-top: 12px; font-size: 15.5px; line-height: 1.85; color: var(--soft); } .tell .katex { font-size: 1.1em; }
 .ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 34px; margin-top: 12px; }

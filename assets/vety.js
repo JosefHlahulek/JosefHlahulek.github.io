@@ -78,8 +78,8 @@
       ['pointerup', 'pointercancel'].forEach(function (n) { svg.addEventListener(n, function () { held = false; }); });
     }
     if (o.drag) {
-      var hold = false, mv2 = function (e) { var b = svg.getBoundingClientRect(), x = (e.clientX - b.left) * W / b.width, y = (e.clientY - b.top) * H / b.height, i = 0; panels.forEach(function (q, k) { if (x > q.l - 10) i = k; }); var q = panels[i]; o.drag(q.x[0] + (x - q.l) / q.w * (q.x[1] - q.x[0]), q.y[1] - (y - q.t) / q.h * (q.y[1] - q.y[0]), v, i); draw(); };
-      svg.classList.add('gxy'); svg.addEventListener('pointerdown', function (e) { stop(); hold = true; svg.setPointerCapture(e.pointerId); mv2(e); }); svg.addEventListener('pointermove', function (e) { if (hold) mv2(e); });
+      var hold = false, mv2 = function (e, first) { var b = svg.getBoundingClientRect(), x = (e.clientX - b.left) * W / b.width, y = (e.clientY - b.top) * H / b.height, i = 0; panels.forEach(function (q, k) { if (x > q.l - 10) i = k; }); var q = panels[i]; o.drag(q.x[0] + (x - q.l) / q.w * (q.x[1] - q.x[0]), q.y[1] - (y - q.t) / q.h * (q.y[1] - q.y[0]), v, i, first); draw(); };
+      svg.classList.add('gxy'); svg.addEventListener('pointerdown', function (e) { stop(); hold = true; svg.setPointerCapture(e.pointerId); mv2(e, true); }); svg.addEventListener('pointermove', function (e) { if (hold) mv2(e); });
       ['pointerup', 'pointercancel'].forEach(function (n) { svg.addEventListener(n, function () { hold = false; }); });
     }
     layout(); draw();
@@ -581,6 +581,43 @@
       var i = v.f, f = [function (x) { return x / 2 + 2 + 3 * sin(x) / x; }, function (x) { return Math.sqrt(x * x + 4 * x); }, function (x) { return x / 2 + Math.log(x); }, function (x) { return 4 * x / (x + 2); }][i], k = [.5, 1, .5, 0][i], q = [2, 2, NaN, 4][i], x = v.x, X = Math.max(10, x * 1.15), Y = Math.max(i === 3 ? 6 : 7, f(X) * 1.12), y = f(x);
       g.range([-.03 * X, X], [-.09 * Y, Y]); g.axes('x', 'f(x)'); g.fn(f, i === 2 ? .3 : .02, X); if (!isNaN(q)) { g.fn(function (t) { return k * t + q; }, -.03 * X, X, 'gd'); g.seg(x, y, x, k * x + q, 'gd dash'); g.t(X * .62, k * X * .62 + q, 'y = kx + q', 'm gold', -10, -12, 'end'); } else { g.fn(function (t) { return k * t; }, 0, X, 'aux dash'); g.seg(x, k * x, x, y, 'aux'); g.t(X * .8, k * X * .8, 'y = kx', 'm q', 8, 22); } g.dot(x, y, 'pt', 5.5); g.t(x, 0, 'x', 'm', 0, 20, 'middle');
       g.say('$\\frac{f(x)}x=' + tx(y / x, 3) + '\\to k=' + tx(k, 1) + '$, $f(x)-kx=' + tx(y - k * x, 3) + (isNaN(q) ? '\\to+\\infty$. Číslo $k$ existuje, ale $q$ ne: asymptotu v $+\\infty$ funkce nemá.' : '\\to q=' + tx(q, 0) + '$. Vzdálenost grafu od přímky jde k nule.'));
+    } });
+
+  /* ==================== NEČÍSLOVANÉ VĚTY Z POZNÁMEK ==================== */
+  scene('v-cauchyner', { p: [{ eq: 1, cx: 0, min: 4.6, y: [-2.3, 2.3] }, { x: [0, 3], y: [0, 16.6] }], h: 360, hs: 250, v0: { ax: 1.7, ay: .6, bx: .5, by: 1.5, t: null, w: 'b' }, play: ['t', 0, 1, 7000, .004],
+    drag: function (x, y, v, i, first) { if (i) return; v.t = null; x = Math.max(-1.9, Math.min(1.9, Math.round(x * 20) / 20)); y = Math.max(-1.9, Math.min(1.9, Math.round(y * 20) / 20)); if (first) v.w = Math.pow(x - v.ax, 2) + Math.pow(y - v.ay, 2) < Math.pow(x - v.bx, 2) + Math.pow(y - v.by, 2) ? 'a' : 'b'; v[v.w + 'x'] = x; v[v.w + 'y'] = y; },
+    d: function (g, v) {
+      if (v.t !== null) { v.bx = 1.6 * cos(2 * PI * v.t + 1.25); v.by = 1.6 * sin(2 * PI * v.t + 1.25); }
+      var s = v.ax * v.bx + v.ay * v.by, A = v.ax * v.ax + v.ay * v.ay, B = v.bx * v.bx + v.by * v.by, L = s * s, R = A * B, eq = R - L < 5e-3, P, m = Math.max(1, R) * 1.18;
+      g.panel(0); P = g.lim(); g.seg(P.x[0], 0, P.x[1], 0, 'ax'); g.seg(0, -2.3, 0, 2.3, 'ax'); if (eq && A) { var k = 3 / Math.sqrt(A); g.poly([[-k * v.ax, -k * v.ay], [k * v.ax, k * v.ay]], 'gd dash'); }
+      g.seg(0, 0, v.ax, v.ay, 'fn'); g.seg(0, 0, v.bx, v.by, 'fn'); g.dot(v.ax, v.ay, 'pt', 5.5); g.dot(v.bx, v.by, 'pt', 5.5); g.t(v.ax, v.ay, '[a_1, a_2]', 'm', g.small() ? 0 : v.ax < 0 ? -9 : 9, v.ay < 0 ? 24 : -12, g.small() ? 'middle' : v.ax < 0 ? 'end' : 'start'); g.t(v.bx, v.by, '[b_1, b_2]', 'm', g.small() ? 0 : v.bx < 0 ? -9 : 9, v.by < 0 ? 24 : -12, g.small() ? 'middle' : v.bx < 0 ? 'end' : 'start');
+      g.panel(1); g.range([0, 3], [0, m]); g.seg(0, 0, 3, 0, 'ax'); g.box(.55, 0, 1.15, L, 'bar'); g.box(1.85, 0, 2.45, R, 'bar gold'); g.t(.85, L, cz(L), 'n', 0, -8, 'middle'); g.t(2.15, R, cz(R), 'n gold', 0, -8, 'middle'); g.t(.85, 0, g.small() ? 'levá' : 'levá strana', 'n', 0, 20, 'middle'); g.t(2.15, 0, g.small() ? 'pravá' : 'pravá strana', 'n gold', 0, 20, 'middle');
+      g.say('Pro $n=2$: $(a_1b_1+a_2b_2)^2=' + tx(L) + '$, $(a_1^2+a_2^2)(b_1^2+b_2^2)=' + tx(R) + '$. ' + (eq ? 'Oba body leží na jedné přímce s počátkem a nastala rovnost.' : 'Rovnost nastane, když oba body leží na jedné přímce s počátkem. Body lze táhnout.'));
+    } });
+
+  scene('v-slozint', { p: [{ x: [-.35, 4.4], y: [-.35, 3.6] }, { x: [-.35, 3.4], y: [-.35, 3.6] }], h: 380, c: [O('f', 1, [[1, '$f$ spojitá na $J$'], [0, '$f$ se skokem']]), S('x', 'x', [.3, 4, .02], 1.2, 2)], play: ['x', .3, 3.9, 6500], grab: ['x', 'x', 0],
+    d: function (g, v) {
+      var G = function (x) { return 1.6 + 1.1 * sin(1.35 * x - .5); }, F = v.f ? function (y) { return .7 + .75 * Math.pow(y - 1.2, 2) + .25 * y; } : function (y) { return y < 2 ? .5 + .45 * y : 2.2 + .5 * (y - 2); }, H = function (x) { return F(G(x)); }, a = .3, b = 4, r = ext(G, a, b), x = v.x, y = G(x), z = F(y), J = roots(function (t) { return G(t) - 2; }, a, b), q = [a].concat(v.f ? [] : J, [b]), i;
+      g.panel(0); g.axes('x', ''); g.fn(G, a, b); for (i = 0; i + 1 < q.length; i++) g.fn(H, q[i] + (i ? 1e-6 : 0), q[i + 1] - (i + 2 < q.length ? 1e-6 : 0), 'gd'); if (!v.f) J.forEach(function (t) { g.dot(t, .5 + .9, 'hole gold', 4); g.dot(t, 2.2, 'pt gold', 4); g.seg(t, 0, t, 2.2, 'aux dash'); });
+      g.seg(a, 0, b, 0, 'thick'); g.dot(a, 0, 'pt', 4); g.dot(b, 0, 'pt', 4); g.t(b, 0, 'I', 'm', 0, 21, 'middle'); g.t(b, G(b), 'g', 'm', 9, 4); g.t(b, H(b), 'f∘g', 'm gold', 6, abs(H(b) - G(b)) < .4 ? -14 : 4); g.seg(x, 0, x, Math.max(y, z), 'aux'); g.dot(x, y, 'pt', 5); g.dot(x, z, 'pt gold', 5.5);
+      g.panel(1); g.axes('y', 'f(y)'); if (v.f) g.fn(F, r.m, r.M); else { g.fn(F, r.m, 1.99999); g.fn(F, 2, r.M); g.dot(2, 1.4, 'hole', 4); g.dot(2, 2.2, 'pt', 4); } g.seg(r.m, 0, r.M, 0, 'thick'); g.dot(r.m, 0, 'pt', 4); g.dot(r.M, 0, 'pt', 4); g.t(r.M, 0, 'J', 'm', 0, 21, 'middle'); g.seg(y, 0, y, z, 'aux'); g.dot(y, 0, 'pt', 5); g.dot(y, z, 'pt gold', 5.5);
+      g.say('$g(x)=' + tx(y) + '$, $f(g(x))=' + tx(z) + '$. ' + (v.f ? 'Malá změna $x$ změní málo $g(x)$, a proto i $f(g(x))$. Zlatý graf nemá na $I$ žádný skok.' : '$f$ má skok v bodě $y=2$. Složená funkce proto skočí všude, kde $g$ projde hodnotou $2$.'));
+    } });
+
+  scene('v-lemmaokoli', { x: [-.4, 5.4], y: [-.5, 4.4], h: 380, c: [O('s', 1, [[1, '$f$ spojitá v $a$'], [0, '$f$ není spojitá v $a$']]), S('a', 'a', [.8, 4.4, .05], 3.4, 2, function (v) { return v.s; }), S('C', 'C', [.8, 4, .05], 2.4, 2)], play: ['C', 4, 2.1, 4200], grab: ['C', 'y'],
+    d: function (g, v) {
+      var h = function (x) { return 1.9 + 1.1 * sin(1.3 * x - .6) + .12 * x; }, a = v.s ? v.a : 2.6, f = v.s ? h : function (x) { return abs(x - a) < 1e-9 ? 1.1 : h(x); }, ok = f(a) < v.C - 1e-9, D = 0, i, lo = 0, hi = 5; if (ok) for (i = 1; i <= 4000; i++) { var t = 5 * i / 4000, L = a - t >= lo ? f(a - t) : -9, R = a + t <= hi ? f(a + t) : -9; if (L >= v.C || R >= v.C) break; D = t; }
+      var l = Math.max(lo, a - D), r = Math.min(hi, a + D); g.axes('x', 'f(x)'); if (D > .003) g.box(l, -.5, r, v.C, 'band gold'); g.hor(v.C, 'aux'); g.t(5.4, v.C, 'C', 'm', -3, -8, 'end'); g.fn(h, lo, hi); if (D > .003) { g.fn(h, l, r, 'gd'); if (a - D > lo) g.t(a - D, 0, 'a−δ', 'm q', -5, 20, 'end'); if (a + D < hi) g.t(a + D, 0, 'a+δ', 'm q', 5, 20); }
+      if (!v.s) g.dot(a, h(a), 'hole', 4.5); g.seg(a, 0, a, f(a), 'aux dash'); g.dot(a, f(a), ok ? 'pt gold' : 'pt', 5.5); g.t(a, 0, 'a', 'm', 0, 20, 'middle');
+      g.say(!ok ? '$f(a)=' + tx(f(a)) + '$ není menší než $C$, lemma nic neříká.' : D > .003 ? '$f(a)=' + tx(f(a)) + '\\lt C$ a nerovnost $f(x)\\lt C$ platí i na celém okolí bodu $a$, ' + (D > 4.99 ? 'zde dokonce na celém definičním oboru.' : 'zde s $\\delta=' + tx(D) + '$.') + (v.s ? '' : ' Bez spojitosti to ale zaručeno není, zkus menší $C$.') : '$f(a)=' + tx(f(a)) + '\\lt C$, ale v bodech blízkých $a$ je $f(x)\\ge C$. Bez spojitosti takové $\\delta$ existovat nemusí.');
+    } });
+
+  scene('v-heinespoj', { x: [-.4, 5.4], y: [-.5, 4.2], h: 390, c: [O('s', 1, [[1, '$f$ spojitá v $c$'], [0, '$f$ není spojitá v $c$']]), O('q', 1, [[0, '$x_n\\to c$ zleva'], [1, '$x_n\\to c$ zprava'], [2, 'střídavě z obou stran']]), S('n', 'n', [1, 40, 1], 40, 0)], play: ['n', 1, 40, 6000],
+    d: function (g, v) {
+      var c = 2.5, f = v.s ? function (x) { return 1.2 + .3 * x + .7 * sin(1.2 * x); } : function (x) { return x <= c ? .9 + .3 * x : 2.6 + .28 * (x - c); }, X = function (n) { return c + 2.1 / n * (v.q === 0 ? -1 : v.q === 1 ? 1 : n % 2 ? 1 : -1); }, fc = f(c), n;
+      g.axes('x', 'f(x)'); g.hor(fc, v.s || v.q === 0 ? 'gd' : 'aux'); g.t(5.4, fc, 'f(c)', v.s || v.q === 0 ? 'm gold' : 'm', -3, 20, 'end'); if (v.s) g.fn(f, 0, 5); else { g.fn(f, 0, c); g.fn(f, c + 1e-6, 5); g.dot(c, 2.6, 'hole', 4.5); }
+      for (n = 1; n <= v.n; n++) { g.dot(X(n), 0, 'pt q', 3); g.dot(X(n), f(X(n)), 'pt gold', 4); } g.seg(X(v.n), 0, X(v.n), f(X(v.n)), 'aux'); g.seg(c, 0, c, fc, 'aux dash'); g.dot(c, fc, 'pt', 5.5); g.t(c, 0, 'c', 'm', 0, 22, 'middle');
+      g.say('$x_{' + v.n + '}=' + tx(X(v.n)) + '$, $f(x_{' + v.n + '})=' + tx(f(X(v.n))) + '$, $f(c)=' + tx(fc) + '$. ' + (v.s ? 'Ať jde $x_n$ k $c$ jakkoli, hodnoty $f(x_n)$ jdou k $f(c)$.' : v.q === 0 ? 'Pro tuto posloupnost $f(x_n)\\to f(c)$. Musí to ale platit pro každou posloupnost, zkus přijít zprava.' : v.q === 1 ? 'Zde $f(x_n)\\to2{,}60\\neq f(c)$. Stačí jedna taková posloupnost a $f$ v $c$ spojitá není.' : 'Hodnoty $f(x_n)$ se střídají u $2{,}60$ a u $f(c)$ a limitu nemají, $f$ v $c$ spojitá není.'));
     } });
 
 })();

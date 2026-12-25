@@ -33,123 +33,406 @@
      Vzorce piš mezi dolary, znaménka menší a větší jako \lt a \gt. -->
 <main>
   <div class="in book">
-    <nav class="toc" aria-label="Obsah"><ol><li><a href="#posloupnosti">Limita posloupnosti</a><ul><li><a href="#v-jednoznacnost-veta">Jednoznačnost limity</a></li><li><a href="#v-omezenost-veta">Omezenost konvergentní posloupnosti</a></li><li><a href="#v-aritmetika-veta">Aritmetika limit</a></li><li><a href="#v-usporadani-veta">Limita a uspořádání</a></li><li><a href="#v-policajti-veta">Věta o dvou policajtech</a></li><li><a href="#v-monotonni-veta">Limita monotónní posloupnosti</a></li><li><a href="#v-podposloupnost-veta">Limita podposloupnosti</a></li><li><a href="#v-bw-veta">Bolzanova–Weierstrassova věta</a></li></ul></li><li><a href="#funkce">Limita a spojitost funkce</a><ul><li><a href="#v-heine-veta">Heineova věta</a></li><li><a href="#v-slozena-veta">Limita složené funkce</a></li><li><a href="#v-mezihodnota-veta">Nabývání mezihodnot (Bolzanova věta)</a></li><li><a href="#v-weierstrass-veta">Weierstrassova věta o extrémech</a></li></ul></li><li><a href="#derivace">Derivace</a><ul><li><a href="#v-derspoj-veta">Derivace a spojitost</a></li><li><a href="#v-fermat-veta">Nutná podmínka lokálního extrému</a></li><li><a href="#v-rolle-veta">Rolleova věta</a></li><li><a href="#v-lagrange-veta">Lagrangeova věta o střední hodnotě</a></li><li><a href="#v-cauchy-veta">Cauchyova věta o střední hodnotě</a></li><li><a href="#v-lhospital-veta">L’Hospitalovo pravidlo</a></li><li><a href="#v-monotonie-veta">Znaménko derivace a monotonie</a></li><li><a href="#v-konvexita-veta">Druhá derivace a konvexita</a></li><li><a href="#v-taylor-veta">Taylorův polynom</a></li></ul></li></ol></nav>
+    <nav class="toc" aria-label="Obsah"><ol><li><a href="#uvod">I.4 Metody důkazů</a><ul><li><a href="#v-morgan-veta"><i>1</i><span>de Morganova pravidla</span></a></li></ul></li><li><a href="#realna-cisla">II.2 Definice množiny reálných čísel</a><ul><li><a href="#v-algebra-veta"><i></i><span>základní věta algebry</span></a></li><li><a href="#v-operace-veta"><i>2</i><span>počítání v $\mathbb R$</span></a></li></ul></li><li><a href="#infimum">II.3 Důsledky axiomu infima</a><ul><li><a href="#v-supremum-veta"><i>3</i><span>o supremu</span></a></li><li><a href="#v-interval-veta"><i>4</i><span>kdy je množina interval</span></a></li><li><a href="#v-celacast-veta"><i>5</i><span>existence celé části</span></a></li><li><a href="#v-archimedes-veta"><i>6</i><span>Archimédova vlastnost</span></a></li><li><a href="#v-odmocnina-veta"><i>7</i><span>o $n$-té odmocnině</span></a></li><li><a href="#v-hustota-veta"><i>8</i><span>o hustotě $\mathbb Q$ a $\mathbb R\setminus\mathbb Q$</span></a></li></ul></li><li><a href="#konvergence">III.2 Konvergence posloupnosti</a><ul><li><a href="#v-jednoznacnost-veta"><i>9</i><span>jednoznačnost limity</span></a></li><li><a href="#v-omezenost-veta"><i>10</i><span>omezenost konvergentní posloupnosti</span></a></li><li><a href="#v-podposloupnost-veta"><i>11</i><span>limita vybrané posloupnosti</span></a></li><li><a href="#v-aritmetika-veta"><i>12</i><span>aritmetika limit</span></a></li><li><a href="#v-omeznul-veta"><i>13</i><span>nulová krát omezená posloupnost</span></a></li><li><a href="#v-usporadani-veta"><i>14</i><span>limita a uspořádání</span></a></li><li><a href="#v-policajti-veta"><i>15</i><span>o dvou policajtech</span></a></li></ul></li><li><a href="#nevlastni">III.3 Nevlastní limita posloupnosti</a><ul><li><a href="#v-neomezenost-veta"><i>10’</i><span>omezenost a nevlastní limita</span></a></li><li><a href="#v-aritmetika2-veta"><i>12’</i><span>aritmetika limit v $\mathbb R^*$</span></a></li><li><a href="#v-ksnule-veta"><i>16</i><span>podíl s limitou $+\infty$</span></a></li><li><a href="#v-policajt-veta"><i>15’</i><span>o jednom policajtovi</span></a></li><li><a href="#v-supposl-veta"><i>17</i><span>supremum jako limita</span></a></li></ul></li><li><a href="#hlubsi-posloupnosti">III.4 Hlubší věty o limitě posloupnosti</a><ul><li><a href="#v-monotonni-veta"><i>18</i><span>o limitě monotónní posloupnosti</span></a></li><li><a href="#v-bw-veta"><i>19</i><span>Bolzano-Weierstraß</span></a></li></ul></li><li><a href="#limita-funkce">IV.2 Limita funkce</a><ul><li><a href="#v-fjednoznacnost-veta"><i>20</i><span>jednoznačnost limity</span></a></li><li><a href="#v-fomezenost-veta"><i>21</i><span>omezenost v okolí bodu</span></a></li><li><a href="#v-faritmetika-veta"><i>22</i><span>aritmetika limit</span></a></li><li><a href="#v-fksnule-veta"><i>23</i><span>podíl s limitou $+\infty$</span></a></li><li><a href="#v-fusporadani-veta"><i>24</i><span>limita a uspořádání</span></a></li><li><a href="#v-fomeznul-veta"><i></i><span>důsledek: nulová krát omezená funkce</span></a></li><li><a href="#v-slozena-veta"><i>25</i><span>limita složené funkce</span></a></li><li><a href="#v-slozjedn-veta"><i>26</i><span>jednostranná limita složené funkce</span></a></li><li><a href="#v-heine-veta"><i>27</i><span>Heine – polovina</span></a></li><li><a href="#v-fmonotonni-veta"><i>28</i><span>limita monotónní funkce</span></a></li></ul></li><li><a href="#spojitost">IV.3 Funkce spojité na intervalu</a><ul><li><a href="#v-mezihodnota-veta"><i>29</i><span>Bolzano, o nabývání mezihodnot</span></a></li><li><a href="#v-finterval-veta"><i>30</i><span>zobrazení intervalu spojitou funkcí</span></a></li><li><a href="#v-weierstrass-veta"><i>31</i><span>o nabývání extrémů</span></a></li><li><a href="#v-fomezena-veta"><i>32</i><span>omezenost spojité funkce</span></a></li><li><a href="#v-finverzni-veta"><i>33</i><span>spojitost inverzní funkce</span></a></li></ul></li><li><a href="#elementarni">IV.4 Zavedení elementárních funkcí</a><ul><li><a href="#v-logaritmus-veta"><i>34</i><span>zavedení logaritmu</span></a></li><li><a href="#v-sinus-veta"><i>35</i><span>zavedení funkce sinus a čísla $\pi$</span></a></li></ul></li><li><a href="#derivace">IV.5 Derivace funkce</a><ul><li><a href="#v-derspoj-veta"><i>36</i><span>derivace a spojitost</span></a></li><li><a href="#v-ardiv-veta"><i>37</i><span>aritmetika derivací</span></a></li><li><a href="#v-dersloz-veta"><i>38</i><span>derivace složené funkce</span></a></li><li><a href="#v-derinv-veta"><i>39</i><span>derivace inverzní funkce</span></a></li><li><a href="#v-fermat-veta"><i>40</i><span>nutná podmínka lokálního extrému</span></a></li></ul></li><li><a href="#hlubsi-derivace">IV.6 Hlubší věty o derivaci funkce</a><ul><li><a href="#v-rolle-veta"><i>41</i><span>Rolle</span></a></li><li><a href="#v-lagrange-veta"><i>42</i><span>Lagrange, o střední hodnotě</span></a></li><li><a href="#v-monotonie-veta"><i>43</i><span>znaménko derivace a monotonie</span></a></li><li><a href="#v-jednostr-veta"><i>44</i><span>výpočet jednostranné derivace</span></a></li><li><a href="#v-lhospital-veta"><i>45</i><span>l’Hospitalovo pravidlo</span></a></li></ul></li><li><a href="#konvexni">IV.7 Konvexní a konkávní funkce</a><ul><li><a href="#v-lemma-veta"><i>46</i><span>konvexita a směrnice</span></a></li><li><a href="#v-konvexita-veta"><i>47</i><span>druhá derivace a konvexita</span></a></li><li><a href="#v-inflexe-veta"><i>48</i><span>nutná podmínka pro inflexi</span></a></li><li><a href="#v-inflexe2-veta"><i>49</i><span>postačující podmínka pro inflexi</span></a></li></ul></li><li><a href="#prubeh">IV.8 Průběh funkce</a><ul><li><a href="#v-asymptota-veta"><i>50</i><span>asymptota</span></a></li></ul></li></ol></nav>
     <div class="text">
-      <section id="posloupnosti">
-        <h2 data-words>Limita posloupnosti</h2>
+      <section id="uvod">
+        <p class="big-ch">I. Úvod</p>
+        <h2 data-words>I.4 Metody důkazů</h2>
+        <article class="thm" id="v-morgan-veta">
+          <h3>Tvrzení 1 <span>(de Morganova pravidla)</span></h3>
+          <p>Mějme neprázdné množiny $S$ a $I$ a dále $A_\alpha\subset S$, $\alpha\in I$ a $B\subset S$. Pak platí</p>
+          <p class="eqn"><span>$\displaystyle B\setminus\bigcup_{\alpha\in I}A_\alpha=\bigcap_{\alpha\in I}(B\setminus A_\alpha)$</span> &ensp;a&ensp; <span>$\displaystyle B\setminus\bigcap_{\alpha\in I}A_\alpha=\bigcup_{\alpha\in I}(B\setminus A_\alpha)$.</span></p>
+          <figure class="sc" id="v-morgan"></figure>
+        </article>
+      </section>
+      <section id="realna-cisla">
+        <p class="big-ch">II. Množina reálných čísel</p>
+        <h2 data-words>II.2 Definice množiny reálných čísel</h2>
+        <article class="thm" id="v-algebra-veta">
+          <h3>Věta <span>(základní věta algebry)</span></h3>
+          <p>Nechť $n\in\mathbb N$, $a_0,\dots,a_n\in\mathbb C$, $a_n\neq0$. Pak rovnice</p>
+          <p class="eqn">$a_nz^n+a_{n-1}z^{n-1}+a_{n-2}z^{n-2}+\dots+a_1z+a_0=0$</p>
+          <p>má alespoň jedno řešení $z\in\mathbb C$.</p>
+          <figure class="sc" id="v-algebra"></figure>
+        </article>
+        <article class="thm" id="v-operace-veta">
+          <h3>Tvrzení 2</h3>
+          <p>Platí:</p>
+          <p class="it"><i>(i)</i>$\forall x\in\mathbb R:\ x\cdot0=0\cdot x=0$,</p>
+          <p class="it"><i>(ii)</i>$\forall x\in\mathbb R:\ -x=(-1)\cdot x$,</p>
+          <p class="it"><i>(iii)</i>$\forall x,y\in\mathbb R:\ xy=0\Rightarrow(x=0\vee y=0)$,</p>
+          <p class="it"><i>(iv)</i>$\forall x\in\mathbb R,\ x\neq0\ \forall n\in\mathbb N:\ x^{-n}=(x^{-1})^n$,</p>
+          <p class="it"><i>(v)</i>$\forall x,y\in\mathbb R:\ (x\gt0\wedge y\gt0)\Rightarrow xy\gt0$,</p>
+          <p class="it"><i>(vi)</i>$\forall x\in\mathbb R,\ x\ge0\ \forall y\in\mathbb R,\ y\ge0\ \forall n\in\mathbb N:\ x\lt y\Leftrightarrow x^n\lt y^n$.</p>
+          <figure class="sc" id="v-operace"></figure>
+        </article>
+      </section>
+      <section id="infimum">
+        <h2 data-words>II.3 Důsledky axiomu infima</h2>
+        <article class="thm" id="v-supremum-veta">
+          <h3>Tvrzení 3 <span>(o supremu)</span></h3>
+          <p>Nechť $M\subset\mathbb R$ je neprázdná shora omezená množina. Pak existuje právě jedno supremum množiny $M$.</p>
+          <figure class="sc" id="v-supremum"></figure>
+        </article>
+        <article class="thm" id="v-interval-veta">
+          <h3>Lemma 4</h3>
+          <p>Nechť $M\subset\mathbb R$ a platí</p>
+          <p class="eqn">$\forall x,y\in M\ \forall z\in\mathbb R,\ x\lt z\lt y:\ z\in M$.</p>
+          <p>Pak $M$ je interval.</p>
+          <figure class="sc" id="v-interval"></figure>
+        </article>
+        <article class="thm" id="v-celacast-veta">
+          <h3>Věta 5 <span>(existence celé části)</span></h3>
+          <p>Pro každé $r\in\mathbb R$ existuje celá část čísla $r$, tj. číslo $k\in\mathbb Z$ takové, že $k\le r\lt k+1$. Celá část čísla $r$ je určena jednoznačně a značíme ji $[r]$.</p>
+          <figure class="sc" id="v-celacast"></figure>
+        </article>
+        <article class="thm" id="v-archimedes-veta">
+          <h3>Věta 6 <span>(Archimédova vlastnost)</span></h3>
+          <p>Ke každému $x\in\mathbb R$ existuje $n\in\mathbb N$ splňující $x\lt n$.</p>
+          <figure class="sc" id="v-archimedes"></figure>
+        </article>
+        <article class="thm" id="v-odmocnina-veta">
+          <h3>Věta 7 <span>(o n-té odmocnině)</span></h3>
+          <p>Ke každému $x\in\langle0,+\infty)$ a ke každému $n\in\mathbb N$ existuje jediné $y\in\langle0,+\infty)$ splňující $y^n=x$.</p>
+          <figure class="sc" id="v-odmocnina"></figure>
+        </article>
+        <article class="thm" id="v-hustota-veta">
+          <h3>Věta 8 <span>(o hustotě $\mathbb Q$ a $\mathbb R\setminus\mathbb Q$)</span></h3>
+          <p>Buďte $a,b\in\mathbb R$, $a\lt b$. Potom existuje $r\in\mathbb Q$ splňující $a\lt r\lt b$ a $s\in\mathbb R\setminus\mathbb Q$ splňující $a\lt s\lt b$.</p>
+          <figure class="sc" id="v-hustota"></figure>
+        </article>
+      </section>
+      <section id="konvergence">
+        <p class="big-ch">III. Limita posloupnosti</p>
+        <h2 data-words>III.2 Konvergence posloupnosti</h2>
         <article class="thm" id="v-jednoznacnost-veta">
-          <h3>Jednoznačnost limity</h3>
-          <p><b>Věta.</b> Každá posloupnost $(a_n)$ má nejvýše jednu limitu $A\in\mathbb R^*$, kde $\mathbb R^*=\mathbb R\cup\{-\infty,+\infty\}$.</p>
+          <h3>Věta 9 <span>(jednoznačnost limity)</span></h3>
+          <p>Každá posloupnost má nejvýše jednu limitu.</p>
           <figure class="sc" id="v-jednoznacnost"></figure>
         </article>
         <article class="thm" id="v-omezenost-veta">
-          <h3>Omezenost konvergentní posloupnosti</h3>
-          <p><b>Věta.</b> Má-li posloupnost $(a_n)$ vlastní limitu, je omezená: existuje $K\gt0$ tak, že $|a_n|\le K$ pro všechna $n\in\mathbb N$.</p>
+          <h3>Věta 10</h3>
+          <p>Každá konvergentní posloupnost je omezená.</p>
           <figure class="sc" id="v-omezenost"></figure>
         </article>
+        <article class="thm" id="v-podposloupnost-veta">
+          <h3>Věta 11 <span>(limita vybrané posloupnosti)</span></h3>
+          <p>Nechť $\{b_k\}_{k=1}^\infty$ je vybraná posloupnost z posloupnosti $\{a_n\}_{n=1}^\infty$. Jestliže platí $\lim_{n\to\infty}a_n=A\in\mathbb R$, pak také $\lim_{k\to\infty}b_k=A$.</p>
+          <figure class="sc" id="v-podposloupnost"></figure>
+        </article>
         <article class="thm" id="v-aritmetika-veta">
-          <h3>Aritmetika limit</h3>
-          <p><b>Věta.</b> Nechť $\lim a_n=A\in\mathbb R^*$ a $\lim b_n=B\in\mathbb R^*$. Potom $\lim(a_n+b_n)=A+B$, $\lim a_nb_n=AB$ a, je-li $b_n\neq0$ pro všechna $n$, také $\lim\dfrac{a_n}{b_n}=\dfrac AB$, a to vždy, když má pravá strana smysl.</p>
+          <h3>Věta 12 <span>(aritmetika limit)</span></h3>
+          <p>Nechť $\lim a_n=A\in\mathbb R$ a $\lim b_n=B\in\mathbb R$. Potom platí:</p>
+          <p class="it"><i>(i)</i>$\lim(a_n+b_n)=A+B$,</p>
+          <p class="it"><i>(ii)</i>$\lim(a_n\cdot b_n)=A\cdot B$,</p>
+          <p class="it"><i>(iii)</i>je-li $B\neq0$ a $b_n\neq0$ pro všechna $n\in\mathbb N$, je $\lim(a_n/b_n)=A/B$.</p>
           <figure class="sc" id="v-aritmetika"></figure>
         </article>
+        <article class="thm" id="v-omeznul-veta">
+          <h3>Věta 13</h3>
+          <p>Nechť $\lim a_n=0$ a nechť posloupnost $\{b_n\}$ je omezená. Potom $\lim a_nb_n=0$.</p>
+          <figure class="sc" id="v-omeznul"></figure>
+        </article>
         <article class="thm" id="v-usporadani-veta">
-          <h3>Limita a uspořádání</h3>
-          <p><b>Věta.</b> Nechť $\lim a_n=A\in\mathbb R^*$ a $\lim b_n=B\in\mathbb R^*$.<br>(a) Je-li $A\lt B$, existuje $n_0$ tak, že $a_n\lt b_n$ pro všechna $n\ge n_0$.<br>(b) Existuje-li $n_0$ tak, že $a_n\le b_n$ pro všechna $n\ge n_0$, je $A\le B$.</p>
+          <h3>Věta 14 <span>(limita a uspořádání)</span></h3>
+          <p>Nechť $\lim a_n=A\in\mathbb R$ a $\lim b_n=B\in\mathbb R$.</p>
+          <p class="it"><i>(i)</i>Nechť existuje $n_0\in\mathbb N$ takové, že pro každé přirozené $n\ge n_0$ je $a_n\ge b_n$. Potom $A\ge B$.</p>
+          <p class="it"><i>(ii)</i>Nechť $A\lt B$. Potom existuje $n_0\in\mathbb N$ takové, že pro každé přirozené $n\ge n_0$ je $a_n\lt b_n$.</p>
           <figure class="sc" id="v-usporadani"></figure>
         </article>
         <article class="thm" id="v-policajti-veta">
-          <h3>Věta o dvou policajtech</h3>
-          <p><b>Věta.</b> Nechť existuje $n_0$ tak, že $a_n\le c_n\le b_n$ pro všechna $n\ge n_0$, a nechť $\lim a_n=\lim b_n=A\in\mathbb R$. Potom $\lim c_n=A$.</p>
+          <h3>Věta 15 <span>(o dvou policajtech)</span></h3>
+          <p>Buďte $\{a_n\}$, $\{b_n\}$ dvě konvergentní posloupnosti a $\{c_n\}$ taková posloupnost, že platí:</p>
+          <p class="it"><i>(i)</i>$\exists n_0\in\mathbb N\ \forall n\in\mathbb N,\ n\ge n_0:\ a_n\le c_n\le b_n$,</p>
+          <p class="it"><i>(ii)</i>$\lim a_n=\lim b_n$.</p>
+          <p>Potom existuje $\lim c_n$ a platí $\lim c_n=\lim a_n$.</p>
           <figure class="sc" id="v-policajti"></figure>
         </article>
+      </section>
+      <section id="nevlastni">
+        <h2 data-words>III.3 Nevlastní limita posloupnosti</h2>
+        <article class="thm" id="v-neomezenost-veta">
+          <h3>Věta 10’</h3>
+          <p>Nechť $\lim a_n=+\infty$. Pak posloupnost $\{a_n\}$ není shora omezená, je však zdola omezená.</p>
+          <p>Nechť $\lim a_n=-\infty$. Pak posloupnost $\{a_n\}$ není zdola omezená, je však shora omezená.</p>
+          <figure class="sc" id="v-neomezenost"></figure>
+        </article>
+        <article class="thm" id="v-aritmetika2-veta">
+          <h3>Věta 12’ <span>(aritmetika limit)</span></h3>
+          <p>Nechť $\lim a_n=A\in\mathbb R^*$ a $\lim b_n=B\in\mathbb R^*$. Potom platí:</p>
+          <p class="it"><i>(i)</i>$\lim(a_n\pm b_n)=A\pm B$, pokud je pravá strana definována,</p>
+          <p class="it"><i>(ii)</i>$\lim(a_n\cdot b_n)=A\cdot B$, pokud je pravá strana definována,</p>
+          <p class="it"><i>(iii)</i>$\lim a_n/b_n=A/B$, pokud je pravá strana definována.</p>
+          <figure class="sc" id="v-aritmetika2"></figure>
+        </article>
+        <article class="thm" id="v-ksnule-veta">
+          <h3>Věta 16</h3>
+          <p>Nechť $\lim a_n=A\in\mathbb R^*$, $A\gt0$, $\lim b_n=0$ a existuje $n_0\in\mathbb N$ takové, že pro každé $n\in\mathbb N$, $n\ge n_0$, platí $b_n\gt0$. Pak $\lim a_n/b_n=+\infty$.</p>
+          <figure class="sc" id="v-ksnule"></figure>
+        </article>
+        <article class="thm" id="v-policajt-veta">
+          <h3>Věta 15’ <span>(o jednom policajtovi)</span></h3>
+          <p>Buďte $\{a_n\}$ a $\{b_n\}$ dvě posloupnosti.</p>
+          <p class="it"><i>•</i>Jestliže $\lim a_n=+\infty$ a existuje $n_0\in\mathbb N$ takové, že pro každé $n\in\mathbb N$, $n\ge n_0$, platí $b_n\ge a_n$, pak $\lim b_n=+\infty$.</p>
+          <p class="it"><i>•</i>Jestliže $\lim a_n=-\infty$ a existuje $n_0\in\mathbb N$ takové, že pro každé $n\in\mathbb N$, $n\ge n_0$, platí $b_n\le a_n$, pak $\lim b_n=-\infty$.</p>
+          <figure class="sc" id="v-policajt"></figure>
+        </article>
+        <article class="thm" id="v-supposl-veta">
+          <h3>Lemma 17</h3>
+          <p>Nechť $M\subset\mathbb R$ je neprázdná množina, $G\in\mathbb R^*$. Pak následující tvrzení jsou ekvivalentní:</p>
+          <p class="it"><i>(i)</i>$G=\sup M$.</p>
+          <p class="it"><i>(ii)</i>Číslo $G$ je horní závorou $M$ a existuje posloupnost $\{x_n\}_{n=1}^\infty$ bodů z $M$, pro kterou $\lim x_n=G$.</p>
+          <figure class="sc" id="v-supposl"></figure>
+        </article>
+      </section>
+      <section id="hlubsi-posloupnosti">
+        <h2 data-words>III.4 Hlubší věty o limitě posloupnosti</h2>
         <article class="thm" id="v-monotonni-veta">
-          <h3>Limita monotónní posloupnosti</h3>
-          <p><b>Věta.</b> Každá monotónní posloupnost má limitu v $\mathbb R^*$. Je-li $(a_n)$ neklesající, je $\lim a_n=\sup\{a_n;\,n\in\mathbb N\}$. Je-li nerostoucí, je $\lim a_n=\inf\{a_n;\,n\in\mathbb N\}$.</p>
+          <h3>Věta 18 <span>(o limitě monotónní posloupnosti)</span></h3>
+          <p>Každá monotónní posloupnost má limitu. Je-li $\{a_n\}$ neklesající, pak $\lim a_n=\sup\{a_n;\ n\in\mathbb N\}$. Je-li $\{a_n\}$ nerostoucí, pak $\lim a_n=\inf\{a_n;\ n\in\mathbb N\}$.</p>
           <figure class="sc" id="v-monotonni"></figure>
         </article>
-        <article class="thm" id="v-podposloupnost-veta">
-          <h3>Limita podposloupnosti</h3>
-          <p><b>Věta.</b> Nechť $\lim a_n=A\in\mathbb R^*$ a nechť $n_1\lt n_2\lt\dots$ jsou přirozená čísla. Potom podposloupnost $(a_{n_k})$ má také limitu $A$, tedy $\lim\limits_{k\to\infty}a_{n_k}=A$.</p>
-          <figure class="sc" id="v-podposloupnost"></figure>
-        </article>
         <article class="thm" id="v-bw-veta">
-          <h3>Bolzanova–Weierstrassova věta</h3>
-          <p><b>Věta.</b> Z každé omezené posloupnosti lze vybrat konvergentní podposloupnost.</p>
+          <h3>Věta 19 <span>(Bolzano-Weierstraß)</span></h3>
+          <p>Z každé omezené posloupnosti lze vybrat konvergentní podposloupnost.</p>
           <figure class="sc" id="v-bw"></figure>
         </article>
       </section>
-
-      <section id="funkce">
-        <h2 data-words>Limita a spojitost funkce</h2>
-        <article class="thm" id="v-heine-veta">
-          <h3>Heineova věta</h3>
-          <p><b>Věta.</b> Nechť $f$ je definovaná na nějakém prstencovém okolí bodu $a\in\mathbb R^*$ a $A\in\mathbb R^*$. Potom $\lim\limits_{x\to a}f(x)=A$ právě tehdy, když pro každou posloupnost $(x_n)$ s vlastnostmi $x_n\in D(f)$, $x_n\neq a$ pro všechna $n$ a $\lim x_n=a$ platí $\lim f(x_n)=A$.</p>
-          <figure class="sc" id="v-heine"></figure>
+      <section id="limita-funkce">
+        <p class="big-ch">IV. Funkce jedné proměnné</p>
+        <h2 data-words>IV.2 Limita funkce</h2>
+        <article class="thm" id="v-fjednoznacnost-veta">
+          <h3>Věta 20 <span>(jednoznačnost limity)</span></h3>
+          <p>Funkce $f$ má v libovolném bodě nejvýše jednu limitu $A\in\mathbb R$.</p>
+          <figure class="sc" id="v-fjednoznacnost"></figure>
+        </article>
+        <article class="thm" id="v-fomezenost-veta">
+          <h3>Věta 21</h3>
+          <p>Nechť funkce $f$ má vlastní limitu v bodě $c\in\mathbb R^*$. Pak existuje $\delta\gt0$, že $f$ je na $P(c,\delta)$ omezená.</p>
+          <figure class="sc" id="v-fomezenost"></figure>
+        </article>
+        <article class="thm" id="v-faritmetika-veta">
+          <h3>Věta 22 <span>(aritmetika limit)</span></h3>
+          <p>Nechť $c\in\mathbb R^*$. Nechť $\lim_{x\to c}f(x)=A\in\mathbb R^*$ a $\lim_{x\to c}g(x)=B\in\mathbb R^*$. Potom platí:</p>
+          <p class="it"><i>(i)</i>$\lim_{x\to c}(f(x)+g(x))=A+B$, pokud je výraz $A+B$ definován,</p>
+          <p class="it"><i>(ii)</i>$\lim_{x\to c}f(x)g(x)=AB$, pokud je výraz $AB$ definován,</p>
+          <p class="it"><i>(iii)</i>$\lim_{x\to c}f(x)/g(x)=A/B$, pokud je výraz $A/B$ definován.</p>
+          <p class="cor"><b>Důsledek.</b> Nechť funkce $f$ a $g$ jsou spojité v bodě $c\in\mathbb R$. Pak také funkce $f+g$ a $fg$ jsou spojité v bodě $c$. Pokud navíc $g(c)\neq0$, pak také funkce $f/g$ je spojitá v bodě $c$.</p>
+          <figure class="sc" id="v-faritmetika"></figure>
+        </article>
+        <article class="thm" id="v-fksnule-veta">
+          <h3>Věta 23</h3>
+          <p>Nechť $c\in\mathbb R^*$. Nechť $\lim_{x\to c}g(x)=0$, $\lim_{x\to c}f(x)=A\in\mathbb R^*$ a $A\gt0$. Jestliže existuje $\eta\gt0$ takové, že funkce $g$ je kladná na $P(c,\eta)$, pak $\lim_{x\to c}(f(x)/g(x))=+\infty$.</p>
+          <figure class="sc" id="v-fksnule"></figure>
+        </article>
+        <article class="thm" id="v-fusporadani-veta">
+          <h3>Věta 24 <span>(limita a uspořádání)</span></h3>
+          <p>Nechť $c\in\mathbb R^*$ a existuje $\lim_{x\to c}f(x)$ a $\lim_{x\to c}g(x)$.</p>
+          <p class="it"><i>(i)</i>Jestliže $\lim_{x\to c}f(x)\gt\lim_{x\to c}g(x)$, pak existuje $\delta\gt0$ takové, že platí $\forall x\in P(c,\delta):\ f(x)\gt g(x)$.</p>
+          <p class="it"><i>(ii)</i>Jestliže existuje $\delta\gt0$ takové, že $\forall x\in P(c,\delta):\ f(x)\le g(x)$, potom platí $\lim_{x\to c}f(x)\le\lim_{x\to c}g(x)$.</p>
+          <p class="it"><i>(iii)</i>(o dvou policajtech) Nechť existuje $\eta\gt0$ takové, že platí $\forall x\in P(c,\eta):\ f(x)\le h(x)\le g(x)$. Je-li navíc $\lim_{x\to c}f(x)=\lim_{x\to c}g(x)=A\in\mathbb R^*$, potom existuje rovněž $\lim_{x\to c}h(x)$ a rovná se $A$.</p>
+          <figure class="sc" id="v-fusporadani"></figure>
+        </article>
+        <article class="thm" id="v-fomeznul-veta">
+          <h3>Důsledek</h3>
+          <p>Nechť $c\in\mathbb R^*$, $\lim_{x\to c}f(x)=0$ a nechť existuje $\eta\gt0$ takové, že $g$ je omezená na $P(c,\eta)$. Potom $\lim_{x\to c}(f(x)g(x))=0$.</p>
+          <figure class="sc" id="v-fomeznul"></figure>
         </article>
         <article class="thm" id="v-slozena-veta">
-          <h3>Limita složené funkce</h3>
-          <p><b>Věta.</b> Nechť $\lim\limits_{x\to a}g(x)=A$ a $\lim\limits_{y\to A}f(y)=B$. Platí-li aspoň jedna z podmínek<br>(S) $f$ je spojitá v $A$,<br>(P) $\exists\,\eta\gt0\ \forall x\in P(a,\eta):\ g(x)\neq A$,<br>potom $\lim\limits_{x\to a}f(g(x))=B$. Zde $P(a,\eta)$ je prstencové okolí bodu $a$.</p>
+          <h3>Věta 25 <span>(limita složené funkce)</span></h3>
+          <p>Nechť $c,A,B\in\mathbb R^*$, $\lim_{x\to c}g(x)=A$, $\lim_{y\to A}f(y)=B$ a je splněna alespoň jedna z následujících podmínek:</p>
+          <p class="it"><i>(P)</i>$\exists\eta\in\mathbb R,\ \eta\gt0\ \forall x\in P(c,\eta):\ g(x)\neq A$,</p>
+          <p class="it"><i>(S)</i>funkce $f$ je spojitá v bodě $A$.</p>
+          <p>Potom $\lim_{x\to c}f(g(x))=B$.</p>
+          <p class="cor"><b>Důsledek.</b> Nechť funkce $g$ je spojitá v bodě $c\in\mathbb R$ a funkce $f$ je spojitá v bodě $g(c)$. Potom je funkce $f\circ g$ spojitá v bodě $c$.</p>
           <figure class="sc" id="v-slozena"></figure>
           <p class="more"><a class="txtlink" href="animace/limita-slozene-funkce.html">Podrobná krokovaná animace k této větě</a></p>
         </article>
-        <article class="thm" id="v-mezihodnota-veta">
-          <h3>Nabývání mezihodnot (Bolzanova věta)</h3>
-          <p><b>Věta.</b> Nechť $f$ je spojitá na intervalu $[a,b]$ a číslo $d$ leží mezi $f(a)$ a $f(b)$. Potom existuje $c\in[a,b]$ tak, že $f(c)=d$.</p>
-          <figure class="sc" id="v-mezihodnota"></figure>
+        <article class="thm" id="v-slozjedn-veta">
+          <h3>Věta 26 <span>(jednostranná limita složené funkce)</span></h3>
+          <p>Nechť $c,A,B\in\mathbb R^*$, $\lim_{x\to c-}g(x)=A$, $\lim_{y\to A+}f(y)=B$ a je splněna alespoň jedna z následujících podmínek:</p>
+          <p class="it"><i>(P)</i>$\exists\eta\in\mathbb R,\ \eta\gt0\ \forall x\in P^-(c,\eta):\ g(x)\gt A$,</p>
+          <p class="it"><i>(S)</i>funkce $f$ je spojitá v bodě $A$ zprava a $\exists\eta\in\mathbb R,\ \eta\gt0\ \forall x\in P^-(c,\eta):\ g(x)\ge A$.</p>
+          <p>Potom $\lim_{x\to c-}f(g(x))=B$.</p>
+          <figure class="sc" id="v-slozjedn"></figure>
         </article>
-        <article class="thm" id="v-weierstrass-veta">
-          <h3>Weierstrassova věta o extrémech</h3>
-          <p><b>Věta.</b> Nechť $f$ je spojitá na uzavřeném omezeném intervalu $[a,b]$. Potom $f$ nabývá na $[a,b]$ svého maxima i minima.</p>
-          <figure class="sc" id="v-weierstrass"></figure>
+        <article class="thm" id="v-heine-veta">
+          <h3>Věta 27 <span>(Heine – polovina)</span></h3>
+          <p>Nechť $c\in\mathbb R^*$, $A\in\mathbb R^*$ a pro funkci $f$ platí $\lim_{x\to c}f(x)=A$. Jestliže posloupnost $\{x_n\}$ splňuje $x_n\in D_f$, $x_n\neq c$ pro všechna $n\in\mathbb N$ a $\lim_{n\to\infty}x_n=c$, pak platí $\lim_{n\to\infty}f(x_n)=A$.</p>
+          <figure class="sc" id="v-heine"></figure>
+        </article>
+        <article class="thm" id="v-fmonotonni-veta">
+          <h3>Věta 28 <span>(limita monotónní funkce)</span></h3>
+          <p>Nechť $a,b\in\mathbb R^*$, $a\lt b$. Budiž funkce $f$ monotónní na intervalu $(a,b)$. Potom existují $\lim_{x\to a+}f(x)$ a $\lim_{x\to b-}f(x)$, přičemž platí:</p>
+          <p class="it"><i>•</i>Je-li $f$ na $(a,b)$ neklesající, pak $\lim_{x\to a+}f(x)=\inf f((a,b))$ a $\lim_{x\to b-}f(x)=\sup f((a,b))$.</p>
+          <p class="it"><i>•</i>Je-li $f$ na $(a,b)$ nerostoucí, pak $\lim_{x\to a+}f(x)=\sup f((a,b))$ a $\lim_{x\to b-}f(x)=\inf f((a,b))$.</p>
+          <figure class="sc" id="v-fmonotonni"></figure>
         </article>
       </section>
-
+      <section id="spojitost">
+        <h2 data-words>IV.3 Funkce spojité na intervalu</h2>
+        <article class="thm" id="v-mezihodnota-veta">
+          <h3>Věta 29 <span>(Bolzano, o nabývání mezihodnot)</span></h3>
+          <p>Budiž funkce $f$ spojitá na intervalu $\langle a,b\rangle$ a předpokládejme, že $f(a)\lt f(b)$. Potom pro každé $C\in(f(a),f(b))$ existuje $\xi\in(a,b)$ takové, že platí $f(\xi)=C$.</p>
+          <figure class="sc" id="v-mezihodnota"></figure>
+        </article>
+        <article class="thm" id="v-finterval-veta">
+          <h3>Věta 30 <span>(zobrazení intervalu spojitou funkcí)</span></h3>
+          <p>Nechť $J$ je interval a funkce $f\colon J\to\mathbb R$ je spojitá na $J$. Potom je $f(J)$ interval.</p>
+          <figure class="sc" id="v-finterval"></figure>
+        </article>
+        <article class="thm" id="v-weierstrass-veta">
+          <h3>Věta 31 <span>(o nabývání extrémů)</span></h3>
+          <p>Nechť $f$ je spojitá funkce na intervalu $\langle a,b\rangle$. Potom funkce $f$ nabývá na $\langle a,b\rangle$ své největší hodnoty (maxima) a své nejmenší hodnoty (minima).</p>
+          <figure class="sc" id="v-weierstrass"></figure>
+        </article>
+        <article class="thm" id="v-fomezena-veta">
+          <h3>Důsledek 32 <span>(omezenost spojité funkce)</span></h3>
+          <p>Budiž $f$ spojitá funkce na intervalu $\langle a,b\rangle$. Potom je $f$ na $\langle a,b\rangle$ omezená.</p>
+          <figure class="sc" id="v-fomezena"></figure>
+        </article>
+        <article class="thm" id="v-finverzni-veta">
+          <h3>Věta 33 <span>(spojitost inverzní funkce)</span></h3>
+          <p>Budiž $f$ spojitá a rostoucí (klesající) funkce na intervalu $J$. Potom funkce $f^{-1}$ je spojitá a rostoucí (klesající) na intervalu $f(J)$.</p>
+          <figure class="sc" id="v-finverzni"></figure>
+        </article>
+      </section>
+      <section id="elementarni">
+        <h2 data-words>IV.4 Zavedení elementárních funkcí</h2>
+        <article class="thm" id="v-logaritmus-veta">
+          <h3>Věta 34 <span>(zavedení logaritmu)</span></h3>
+          <p>Existuje jediná funkce (značíme ji $\log$ a nazýváme ji přirozeným logaritmem), která má tyto vlastnosti:</p>
+          <p class="it"><i>(L1)</i>$D_{\log}=(0,+\infty)$,</p>
+          <p class="it"><i>(L2)</i>funkce $\log$ je na $(0,+\infty)$ rostoucí,</p>
+          <p class="it"><i>(L3)</i>$\forall x,y\in(0,+\infty):\ \log xy=\log x+\log y$,</p>
+          <p class="it"><i>(L4)</i>$\lim\limits_{x\to1}\dfrac{\log x}{x-1}=1$.</p>
+          <figure class="sc" id="v-logaritmus"></figure>
+        </article>
+        <article class="thm" id="v-sinus-veta">
+          <h3>Věta 35 <span>(zavedení funkce sinus a čísla $\pi$)</span></h3>
+          <p>Existuje jediné kladné reálné číslo (budeme ho značit $\pi$) a jediná funkce sinus (budeme ji značit $\sin$), které mají následující vlastnosti:</p>
+          <p class="it"><i>(S1)</i>$D_{\sin}=\mathbb R$,</p>
+          <p class="it"><i>(S2)</i>$\sin$ je rostoucí na $\langle-\pi/2,\pi/2\rangle$,</p>
+          <p class="it"><i>(S3)</i>$\sin0=0$,</p>
+          <p class="it"><i>(S4)</i>$\forall x,y\in\mathbb R:\ \sin(x+y)=\sin x\cdot\sin(\frac\pi2-y)+\sin(\frac\pi2-x)\cdot\sin y$,</p>
+          <p class="it"><i>(S5)</i>$\lim\limits_{x\to0}\dfrac{\sin x}x=1$.</p>
+          <figure class="sc" id="v-sinus"></figure>
+        </article>
+      </section>
       <section id="derivace">
-        <h2 data-words>Derivace</h2>
+        <h2 data-words>IV.5 Derivace funkce</h2>
         <article class="thm" id="v-derspoj-veta">
-          <h3>Derivace a spojitost</h3>
-          <p><b>Věta.</b> Má-li funkce $f$ v bodě $a\in\mathbb R$ vlastní derivaci, je v bodě $a$ spojitá.</p>
+          <h3>Věta 36</h3>
+          <p>Nechť funkce $f$ má v bodě $a\in\mathbb R$ vlastní derivaci. Potom je funkce $f$ v bodě $a$ spojitá.</p>
           <figure class="sc" id="v-derspoj"></figure>
         </article>
+        <article class="thm" id="v-ardiv-veta">
+          <h3>Věta 37 <span>(aritmetika derivací)</span></h3>
+          <p>Předpokládejme, že funkce $f$ a $g$ mají v bodě $a\in\mathbb R$ vlastní derivace a $\alpha\in\mathbb R$. Potom platí</p>
+          <p class="it"><i>(i)</i>$(f+g)'(a)=f'(a)+g'(a)$,</p>
+          <p class="it"><i>(ii)</i>$(\alpha f)'(a)=\alpha\cdot f'(a)$,</p>
+          <p class="it"><i>(iii)</i>$(fg)'(a)=f'(a)g(a)+f(a)g'(a)$,</p>
+          <p class="it"><i>(iv)</i>je-li $g(a)\neq0$, pak $\left(\dfrac fg\right)'(a)=\dfrac{f'(a)g(a)-f(a)g'(a)}{g^2(a)}$.</p>
+          <figure class="sc" id="v-ardiv"></figure>
+        </article>
+        <article class="thm" id="v-dersloz-veta">
+          <h3>Věta 38 <span>(derivace složené funkce)</span></h3>
+          <p>Nechť funkce $f$ má vlastní derivaci v bodě $y_0\in\mathbb R$, funkce $g$ má vlastní derivaci v bodě $x_0\in\mathbb R$ a $y_0=g(x_0)$. Pak</p>
+          <p class="eqn">$(f\circ g)'(x_0)=f'(y_0)\cdot g'(x_0)$.</p>
+          <figure class="sc" id="v-dersloz"></figure>
+        </article>
+        <article class="thm" id="v-derinv-veta">
+          <h3>Věta 39 <span>(derivace inverzní funkce)</span></h3>
+          <p>Nechť funkce $f$ je na intervalu $(a,b)$ spojitá a ryze monotónní a má v bodě $x_0\in(a,b)$ derivaci $f'(x_0)$ vlastní a různou od nuly. Potom má funkce $f^{-1}$ derivaci v bodě $y_0=f(x_0)$ a platí rovnost</p>
+          <p class="eqn">$(f^{-1})'(y_0)=\dfrac1{f'(x_0)}=\dfrac1{f'(f^{-1}(y_0))}$.</p>
+          <figure class="sc" id="v-derinv"></figure>
+        </article>
         <article class="thm" id="v-fermat-veta">
-          <h3>Nutná podmínka lokálního extrému</h3>
-          <p><b>Věta.</b> Má-li funkce $f$ v bodě $a\in\mathbb R$ lokální extrém, potom $f'(a)$ neexistuje, nebo $f'(a)=0$.</p>
+          <h3>Věta 40 <span>(nutná podmínka lokálního extrému)</span></h3>
+          <p>Nechť funkce $f$ má v bodě $x_0\in\mathbb R$ lokální extrém. Jestliže existuje $f'(x_0)$, potom je $f'(x_0)=0$.</p>
           <figure class="sc" id="v-fermat"></figure>
         </article>
+      </section>
+      <section id="hlubsi-derivace">
+        <h2 data-words>IV.6 Hlubší věty o derivaci funkce</h2>
         <article class="thm" id="v-rolle-veta">
-          <h3>Rolleova věta</h3>
-          <p><b>Věta.</b> Nechť $f$ je spojitá na $[a,b]$, má derivaci v každém bodě $(a,b)$ a $f(a)=f(b)$. Potom existuje $\xi\in(a,b)$ tak, že $f'(\xi)=0$.</p>
+          <h3>Věta 41 <span>(Rolle)</span></h3>
+          <p>Nechť $a,b\in\mathbb R$, $a\lt b$ a funkce $f$ má následující vlastnosti:</p>
+          <p class="it"><i>(i)</i>je spojitá na intervalu $\langle a,b\rangle$,</p>
+          <p class="it"><i>(ii)</i>má derivaci (vlastní či nevlastní) v každém bodě otevřeného intervalu $(a,b)$,</p>
+          <p class="it"><i>(iii)</i>platí, že $f(a)=f(b)$.</p>
+          <p>Potom existuje $\xi\in(a,b)$ splňující $f'(\xi)=0$.</p>
           <figure class="sc" id="v-rolle"></figure>
         </article>
         <article class="thm" id="v-lagrange-veta">
-          <h3>Lagrangeova věta o střední hodnotě</h3>
-          <p><b>Věta.</b> Nechť $f$ je spojitá na $[a,b]$ a má derivaci v každém bodě $(a,b)$. Potom existuje $\xi\in(a,b)$ tak, že $f'(\xi)=\dfrac{f(b)-f(a)}{b-a}$.</p>
+          <h3>Věta 42 <span>(Lagrange, o střední hodnotě)</span></h3>
+          <p>Nechť $a,b\in\mathbb R$, $a\lt b$, funkce $f$ je spojitá na intervalu $\langle a,b\rangle$ a má derivaci (vlastní či nevlastní) v každém bodě intervalu $(a,b)$. Potom existuje $\xi\in(a,b)$ takové, že platí</p>
+          <p class="eqn">$f'(\xi)=\dfrac{f(b)-f(a)}{b-a}$.</p>
           <figure class="sc" id="v-lagrange"></figure>
         </article>
-        <article class="thm" id="v-cauchy-veta">
-          <h3>Cauchyova věta o střední hodnotě</h3>
-          <p><b>Věta.</b> Nechť $f$ a $g$ jsou spojité na $[a,b]$, $f$ má v každém bodě $(a,b)$ derivaci a $g$ tam má vlastní nenulovou derivaci. Potom existuje $\xi\in(a,b)$ tak, že $\dfrac{f(b)-f(a)}{g(b)-g(a)}=\dfrac{f'(\xi)}{g'(\xi)}$.</p>
-          <figure class="sc" id="v-cauchy"></figure>
-        </article>
-        <article class="thm" id="v-lhospital-veta">
-          <h3>L’Hospitalovo pravidlo</h3>
-          <p><b>Věta.</b> Nechť $a\in\mathbb R^*$, funkce $f$, $g$ mají na nějakém prstencovém okolí bodu $a$ vlastní derivace, $g'\neq0$ na tomto okolí a existuje $\lim\limits_{x\to a}\dfrac{f'(x)}{g'(x)}=A\in\mathbb R^*$. Je-li $\lim\limits_{x\to a}f(x)=\lim\limits_{x\to a}g(x)=0$, nebo $\lim\limits_{x\to a}|g(x)|=+\infty$, potom $\lim\limits_{x\to a}\dfrac{f(x)}{g(x)}=A$.</p>
-          <figure class="sc" id="v-lhospital"></figure>
-        </article>
         <article class="thm" id="v-monotonie-veta">
-          <h3>Znaménko derivace a monotonie</h3>
-          <p><b>Věta.</b> Nechť $f$ je spojitá na intervalu $I$ a má derivaci v každém jeho vnitřním bodě. Je-li $f'(x)\gt0$ ve všech vnitřních bodech, je $f$ na $I$ rostoucí. Je-li tam $f'(x)\lt0$, je $f$ na $I$ klesající.</p>
+          <h3>Věta 43 <span>(vztah znaménka derivace a monotonie funkce)</span></h3>
+          <p>Nechť $J\subset\mathbb R$ je nedegenerovaný interval. Nechť $f$ je spojitá na $J$ a v každém vnitřním bodě $J$ (množinu vnitřních bodů intervalu $J$ označme jako $\operatorname{Int}J$) má derivaci.</p>
+          <p class="it"><i>(i)</i>Je-li $f'(x)\gt0$ pro všechna $x\in\operatorname{Int}J$, pak $f$ je rostoucí na $J$.</p>
+          <p class="it"><i>(ii)</i>Je-li $f'(x)\lt0$ pro všechna $x\in\operatorname{Int}J$, pak $f$ je klesající na $J$.</p>
+          <p class="it"><i>(iii)</i>Je-li $f'(x)\ge0$ pro všechna $x\in\operatorname{Int}J$, pak $f$ je neklesající na $J$.</p>
+          <p class="it"><i>(iv)</i>Je-li $f'(x)\le0$ pro všechna $x\in\operatorname{Int}J$, pak $f$ je nerostoucí na $J$.</p>
           <figure class="sc" id="v-monotonie"></figure>
         </article>
+        <article class="thm" id="v-jednostr-veta">
+          <h3>Věta 44 <span>(výpočet jednostranné derivace)</span></h3>
+          <p>Nechť $f$ je spojitá zprava v bodě $a\in\mathbb R$ a existuje $\lim_{x\to a+}f'(x)$. Potom existuje $f'_+(a)$ a platí rovnost</p>
+          <p class="eqn">$f'_+(a)=\lim\limits_{x\to a+}f'(x)$.</p>
+          <figure class="sc" id="v-jednostr"></figure>
+        </article>
+        <article class="thm" id="v-lhospital-veta">
+          <h3>Věta 45 <span>(l’Hospitalovo pravidlo)</span></h3>
+          <p>Nechť funkce $f$ a $g$ mají na jistém prstencovém okolí bodu $a\in\mathbb R^*$ vlastní derivace a existuje $\lim\limits_{x\to a}\dfrac{f'(x)}{g'(x)}$. Nechť platí jedna z následujících podmínek:</p>
+          <p class="it"><i>(i)</i>$\lim_{x\to a}f(x)=\lim_{x\to a}g(x)=0$,</p>
+          <p class="it"><i>(ii)</i>$\lim_{x\to a}|g(x)|=+\infty$.</p>
+          <p>Potom existuje i $\lim\limits_{x\to a}\dfrac{f(x)}{g(x)}$ a platí</p>
+          <p class="eqn">$\lim\limits_{x\to a}\dfrac{f(x)}{g(x)}=\lim\limits_{x\to a}\dfrac{f'(x)}{g'(x)}$.</p>
+          <figure class="sc" id="v-lhospital"></figure>
+        </article>
+      </section>
+      <section id="konvexni">
+        <h2 data-words>IV.7 Konvexní a konkávní funkce</h2>
+        <article class="thm" id="v-lemma-veta">
+          <h3>Lemma 46</h3>
+          <p>Funkce $f$ je na intervalu $I$ konvexní, právě když pro každé tři body $x_1,x_2,x_3\in I$, $x_1\lt x_2\lt x_3$, platí</p>
+          <p class="eqn">$\dfrac{f(x_2)-f(x_1)}{x_2-x_1}\le\dfrac{f(x_3)-f(x_2)}{x_3-x_2}$.</p>
+          <figure class="sc" id="v-lemma"></figure>
+        </article>
         <article class="thm" id="v-konvexita-veta">
-          <h3>Druhá derivace a konvexita</h3>
-          <p><b>Věta.</b> Nechť $f$ má na otevřeném intervalu $I$ vlastní druhou derivaci. Je-li $f''(x)\gt0$ pro všechna $x\in I$, je $f$ na $I$ ryze konvexní. Je-li $f''(x)\lt0$ pro všechna $x\in I$, je $f$ na $I$ ryze konkávní.</p>
+          <h3>Věta 47 <span>(druhá derivace a konvexita)</span></h3>
+          <p>Nechť $a,b\in\mathbb R^*$, $a\lt b$ a $f$ má na intervalu $(a,b)$ vlastní druhou derivaci.</p>
+          <p class="it"><i>(i)</i>Jestliže $f''(x)\gt0$ pro každé $x\in(a,b)$, pak $f$ je ryze konvexní na $(a,b)$.</p>
+          <p class="it"><i>(ii)</i>Jestliže $f''(x)\lt0$ pro každé $x\in(a,b)$, pak $f$ je ryze konkávní na $(a,b)$.</p>
+          <p class="it"><i>(iii)</i>Jestliže $f''(x)\ge0$ pro každé $x\in(a,b)$, pak $f$ je konvexní na $(a,b)$.</p>
+          <p class="it"><i>(iv)</i>Jestliže $f''(x)\le0$ pro každé $x\in(a,b)$, pak $f$ je konkávní na $(a,b)$.</p>
           <figure class="sc" id="v-konvexita"></figure>
         </article>
-        <article class="thm" id="v-taylor-veta">
-          <h3>Taylorův polynom</h3>
-          <p><b>Věta.</b> Nechť $n\in\mathbb N$ a $f$ má v bodě $a\in\mathbb R$ vlastní $n$-tou derivaci. Potom $T_n(x)=\sum\limits_{k=0}^n\dfrac{f^{(k)}(a)}{k!}(x-a)^k$ je jediný polynom stupně nejvýše $n$, pro který $\lim\limits_{x\to a}\dfrac{f(x)-T_n(x)}{(x-a)^n}=0$.</p>
-          <figure class="sc" id="v-taylor"></figure>
+        <article class="thm" id="v-inflexe-veta">
+          <h3>Věta 48 <span>(nutná podmínka pro inflexi)</span></h3>
+          <p>Nechť $a\in\mathbb R$ je inflexním bodem funkce $f$. Potom $f''(a)$ neexistuje nebo je rovna nule.</p>
+          <figure class="sc" id="v-inflexe"></figure>
+        </article>
+        <article class="thm" id="v-inflexe2-veta">
+          <h3>Věta 49 <span>(postačující podmínka pro inflexi)</span></h3>
+          <p>Nechť funkce $f$ má spojitou první derivaci na intervalu $(a,b)$ a $z\in(a,b)$. Nechť platí:</p>
+          <p class="it"><i>•</i>$\forall x\in(a,z):\ f''(x)\gt0$,</p>
+          <p class="it"><i>•</i>$\forall x\in(z,b):\ f''(x)\lt0$.</p>
+          <p>Potom $z$ je inflexním bodem funkce $f$.</p>
+          <figure class="sc" id="v-inflexe2"></figure>
+        </article>
+      </section>
+      <section id="prubeh">
+        <h2 data-words>IV.8 Průběh funkce</h2>
+        <article class="thm" id="v-asymptota-veta">
+          <h3>Tvrzení 50</h3>
+          <p>Funkce $f$ má asymptotu v $+\infty$ popsanou afinní funkcí $x\mapsto kx+q$, právě tehdy, když</p>
+          <p class="eqn"><span>$\lim\limits_{x\to+\infty}\dfrac{f(x)}x=k\in\mathbb R$</span> &ensp;a&ensp; <span>$\lim\limits_{x\to+\infty}(f(x)-kx)=q\in\mathbb R$.</span></p>
+          <figure class="sc" id="v-asymptota"></figure>
         </article>
       </section>
     </div>

@@ -191,12 +191,24 @@ footer .in { display: flex; justify-content: space-between; gap: 18px; padding-t
 .js .ln { opacity: 0; transition: opacity 1.3s ease; transition-delay: var(--d, 0ms); }
 .js .ln.seen { opacity: 1; }
 
+/* v úzkém okně je obsah schovaný ve spodní liště, která je vidět pořád */
+.where { display: none; }
+@media (max-width: 900px) {
+  .book { display: block; }
+  .js .where { position: fixed; z-index: 45; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: center; gap: 20px; width: 100%; height: calc(50px + env(safe-area-inset-bottom)); padding: 0 var(--edge) env(safe-area-inset-bottom); border: 0; border-top: 1px solid var(--hair); background: rgba(13, 16, 24, .97); color: var(--white); font: inherit; font-size: 14.5px; text-align: left; cursor: pointer; }
+  .where span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } .where b { flex: none; font-weight: 400; color: var(--now); }
+  .toc { margin-top: 70px; font-size: 15px; }
+  .js .toc { position: fixed; z-index: 44; top: auto; left: 0; right: 0; bottom: calc(50px + env(safe-area-inset-bottom)); max-height: min(68vh, 620px); margin: 0; padding: 24px var(--edge) 14px; border-top: 1px solid var(--hair); background: var(--ground); overscroll-behavior: contain; visibility: hidden; transform: translateY(24px); opacity: 0; transition: opacity .25s, transform .25s, visibility 0s .25s; }
+  .js .toc.show { visibility: visible; transform: none; opacity: 1; transition: opacity .25s, transform .25s; }
+  .toc > ol > li { margin-bottom: 0; } .toc > ol > li > a { display: block; padding: 9px 0; } .toc ul { padding: 2px 0 10px; } .toc ul a { padding: 8px 0; color: var(--soft); }
+  .js body:has(.where) footer .in { padding-bottom: 92px; }
+}
 @media (max-width: 1060px) {
   .thesis, .club .in, .year { grid-template-columns: minmax(0, 1fr); }
   .thesis h2 { width: auto; }
   #circles { max-width: 720px; margin: 0 auto; }
   .light { width: 220px; opacity: .45; }
-  .book { grid-template-columns: minmax(0, 860px); } .toc { position: static; max-height: none; margin-top: 70px; columns: 2; } .toc li.open ul { display: none; } .toc > ol > li.open > a { color: var(--soft); } .toc > ol > li { break-inside: avoid; }
+  .book { grid-template-columns: 200px minmax(0, 1fr); gap: 0 clamp(36px, 5vw, 60px); }
 }
 @media (max-width: 760px) {
   body { font-size: 16px; }
@@ -214,7 +226,6 @@ footer .in { display: flex; justify-content: space-between; gap: 18px; padding-t
   .teach .top .in { grid-template-columns: 1fr; height: 92px; align-content: center; row-gap: 0; }
   .teach .menu a { padding: 4px 0; }
   .note { grid-template-columns: minmax(0, 1fr); }
-  .toc { columns: 1; }
   .thm p { line-height: 1.9; }
   .ctl label { flex-basis: 100%; max-width: none; }
   .big a { flex-direction: column; gap: 2px; padding: 18px 0 20px; }

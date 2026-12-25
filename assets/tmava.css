@@ -1,0 +1,59 @@
+/* Tmavý vzhled pro skripta a animace k numerické matematice a lineární algebře.
+   Načítá se až za site.css: mění jen barvy, písmo a ovládací prvky, rozložení zůstává.
+   Bílá = zadání, šedá = pomocné, zlatá = výsledek. */
+@font-face { font-family: "Lexend"; src: url("fonts/lexend-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: "Lexend"; src: url("fonts/lexend-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap;
+  unicode-range: U+0000-00FF, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+@font-face { font-family: "Newsreader"; src: url("fonts/newsreader-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: "Newsreader"; src: url("fonts/newsreader-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap;
+  unicode-range: U+0000-00FF, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+
+:root {
+  --bg: #0d1018; --ink: #f1f3f7; --muted: #9aa2b3; --line: #232838; --accent: #d8a02e;
+  --sans: "Lexend", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+html { background: var(--bg); }
+body { font-weight: 300; }
+b, strong { color: #fff; }
+.notes, .sty, .setup { font-weight: 400; } body .notes, body .sty { color: #dfe2e9; }
+
+/* hlavička stejná jako na ostatních stránkách */
+nav { background: linear-gradient(var(--bg) 62%, rgba(13, 16, 24, 0)); }
+nav .wrap { height: 84px; max-width: none; padding: 0 clamp(24px, 3vw, 44px); }
+.logo { font-family: var(--sans); font-weight: 600; font-size: 17px; letter-spacing: .06em; color: #fff; }
+nav ul { gap: 34px; font-size: 13px; font-weight: 300; letter-spacing: .06em; text-transform: uppercase; color: #fff; }
+nav ul a { position: relative; display: block; padding: 10px 0; }
+nav ul a:hover { color: var(--accent); }
+nav ul a.cur::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--accent); }
+body .top a { transition: color .3s; } body .top a:hover { color: var(--accent); }
+
+/* nadpisy */
+body h1, body h1.sm { font-family: var(--sans); font-weight: 600; letter-spacing: .012em; line-height: 1.2; color: #fff; font-size: clamp(32px, 4.2vw, 58px); }
+h1 em { font-style: normal; color: inherit; }
+body .panel h2, body .sec2 h2, body .notes h3 { font-family: var(--sans); font-weight: 600; font-size: 20px; line-height: 1.4; color: #fff; }
+
+/* ovládání: tenká linka se zlatou tečkou */
+body input[type=range] { -webkit-appearance: none; appearance: none; height: 26px; margin: 0; background: transparent; cursor: pointer; }
+input[type=range]::-webkit-slider-runnable-track { height: 1px; background: linear-gradient(to right, var(--accent) var(--p, 0%), #465069 var(--p, 0%)); }
+input[type=range]::-moz-range-track { height: 1px; background: linear-gradient(to right, var(--accent) var(--p, 0%), #465069 var(--p, 0%)); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 13px; height: 13px; margin-top: -6px; border-radius: 50%; background: var(--accent); }
+input[type=range]::-moz-range-thumb { width: 13px; height: 13px; border: 0; border-radius: 50%; background: var(--accent); }
+:focus-visible { outline: 1px solid var(--accent); outline-offset: 5px; }
+body .link { border-color: var(--accent); font-weight: 300; }
+body select, body select option { background: var(--bg); color: var(--ink); }
+body .mat { border-color: #8a92a5; border-width: 0 1.5px; }
+body .mat input { font-weight: 400; } body .mat input:not(.bad) { border-bottom-color: #343b4f; } body .mat input:focus { border-color: var(--accent); }
+.item { transition: color .3s; }
+@media (max-width: 860px) {
+  nav .wrap { height: 92px; flex-direction: column; justify-content: center; align-items: flex-start; gap: 4px; padding: 0 22px; }
+  .logo { font-size: 14.5px; letter-spacing: .02em; }
+  nav ul { gap: 0 14px; font-size: 11px; letter-spacing: .02em; flex-wrap: wrap; } nav ul a { padding: 3px 0; } nav ul a.cur { color: var(--accent); } nav ul a.cur::after { display: none; }
+}
+/* na telefonu se široký vzorec posouvá ve svém řádku, ne celá stránka */
+@media (max-width: 860px) {
+  .katex-display, .cb .ro > div { position: relative; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+  body table.cmp { position: relative; display: block; overflow-x: auto; }
+}

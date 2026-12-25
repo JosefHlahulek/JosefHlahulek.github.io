@@ -5,55 +5,49 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lineární algebra · Josef Hlahulek</title>
 <meta name="description" content="Interaktivní animace: soustava dvou rovnic jako kombinace sloupců matice a natažení roviny maticí.">
-<meta name="theme-color" content="#f6f5f1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
-<style>
-  nav ul a.cur { color: var(--ink); }
-</style>
+<meta name="theme-color" content="#0d1018">
+<link rel="preload" href="assets/fonts/lexend-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/theme.css">
+<script>document.documentElement.className = 'js';</script>
 </head>
-<body>
-<div class="page">
-  <nav>
-    <div class="wrap">
-      <a class="logo" href="index.html">Josef Hlahulek</a>
-      <ul>
-        <li><a href="numericka-matematika.html">Numerická matematika</a></li>
-        <li><a class="cur" href="linearni-algebra.html">Lineární algebra</a></li>
-        <li><a href="index.html">Úvod</a></li>
-      </ul>
-    </div>
+<body class="teach">
+<div class="top" id="top">
+  <nav class="in" aria-label="Hlavní">
+    <a class="name" href="index.html">Josef Hlahulek</a>
+    <ul class="menu">
+      <li><a href="numericka-matematika.html">Numerická matematika</a></li>
+      <li><a class="cur" aria-current="page" href="linearni-algebra.html">Lineární algebra</a></li>
+      <li><a href="index.html">Úvod</a></li>
+    </ul>
   </nav>
-
-  <header class="hero short" id="top">
-    <div class="wrap">
-      <h1 class="sm rv">Lineární <em>algebra</em></h1>
-      <p class="lead rv">Animace k lineární algebře.</p>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <div class="tlayout" style="grid-template-columns:1fr">
-      <div class="tmain">
-        <section id="animace">
-          <h2 class="sec rv">Animace</h2>
-
-          <!-- Nová animace: zkopíruj blok <article class="item rv"> … </article>, uprav název a odkaz.
-               Soubor s animací patří do složky animace/. -->
-          <article class="item rv">
-            <div>
-              <h3>Soustava rovnic jako sloupce matice a natažení roviny</h3>
-            </div>
-            <a class="go" href="animace/linearni-sloupce-matice.html">Otevřít</a>
-          </article>
-        </section>
-      </div>
-    </div>
-  </main>
 </div>
 
-<script src="assets/site.js"></script>
+<header class="head">
+  <div class="in">
+    <h1 data-words>Lineární algebra</h1>
+    <p class="sub ln">Animace k lineární algebře</p>
+  </div>
+</header>
+
+<main>
+  <section id="animace">
+    <div class="in">
+      <h2 data-words>Animace</h2>
+      <!-- Nová animace: zkopíruj řádek <li> … </li>, uprav název a odkaz. Soubor s animací patří do složky animace/. -->
+      <ul class="big">
+        <li><a href="animace/linearni-sloupce-matice.html"><span>Soustava rovnic jako sloupce matice a natažení roviny</span><small>Otevřít</small></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="in">
+    <span>© <span id="y"></span> Josef Hlahulek</span>
+    <a class="txtlink" href="cviceni.html">Matematická analýza</a>
+  </div>
+</footer>
+
+<script src="assets/motion.js"></script>
 </body>
 </html>

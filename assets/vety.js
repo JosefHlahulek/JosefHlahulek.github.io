@@ -4,7 +4,10 @@
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function cz(x, d) { var s = (+x).toFixed(d === undefined ? 2 : d); if (/^-0(\.0+)?$/.test(s)) s = s.slice(1); return s.replace('-', '−').replace('.', ','); }
   function tx(x, d) { return cz(x, d).replace('−', '-').replace(',', '{,}'); }
-  function lab(s) { return String(s).replace(/([_^])(?:\{([^}]+)\}|([A-Za-z0-9]))/g, function (m, k, a, b) { var d = k === '_' ? 4 : -7; return '<tspan class="sb" dy="' + d + '">' + (a || b) + '</tspan><tspan dy="' + -d + '">\u200b</tspan>'; }); }
+/* popisky: v matematických jsou písmena kurzívou, číslice, závorky a názvy funkcí stojatě */
+  var ST = /(arccotg|arcsin|arccos|arctg|cotg|tg|sin|cos|log|exp|inf|sup|min|max|lim|[^A-Za-zα-ω′\s\u200b]+)/g;
+  function up(s, m) { return m ? s.replace(ST, function (q) { return '<tspan class="u">' + q.replace('&', '&amp;') + '</tspan>'; }) : s; }
+  function lab(s, m) { var o = '', r = /([_^])(?:\{([^}]+)\}|([A-Za-z0-9]))/g, i = 0, q; s = String(s); while ((q = r.exec(s))) { var d = q[1] === '_' ? 4 : -7; o += up(s.slice(i, q.index), m) + '<tspan class="sb" dy="' + d + '">' + up(q[2] || q[3], m) + '</tspan><tspan dy="' + -d + '">\u200b</tspan>'; i = q.index + q[0].length; } return o + up(s.slice(i), m); }
   /* $…$ na vzorec; interpunkce za krátkým vzorcem se od něj neodtrhne na nový řádek */
   function math(s) { return s.replace(/\$([^$]+)\$([.,;:)]*)/g, function (m, t, p) { if (t.length > 39 && /^[.,;]$/.test(p)) return katex.renderToString(t + p); var h = katex.renderToString(t); return t.length < (p ? 40 : 30) ? '<span class="nb">' + h + p + '</span>' : h + p; }); }
   function roots(f, a, b, n) {
@@ -13,6 +16,25 @@
     if (f(b) === 0) r.push(b);
     return r;
   }
+
+  /* vzorce a obrázky se kreslí postupně: nejdřív to, co je blízko obrazovky, zbytek ve volných chvílích */
+  var fronta = [], sirka = 0, pri = [];
+  function odloz(el, f) { fronta.push({ el: el, f: f }); }
+  function hotovo(q) { if (q.f) { var f = q.f; q.f = null; f(); } }
+  function vse() { fronta.forEach(hotovo); }
+  function mer(box) { return sirka || (sirka = box.clientWidth); }
+  addEventListener('resize', function () { var b = document.querySelector('.sc'); if (!b || b.clientWidth === sirka) return; sirka = b.clientWidth; pri.forEach(function (f) { f(); }); });
+  document.addEventListener('DOMContentLoaded', function () {
+    fronta.sort(function (a, b) { return a.el.compareDocumentPosition(b.el) & 2 ? 1 : -1; });
+    if (location.hash.length > 1 || !window.IntersectionObserver) { vse(); return; }
+    fronta.slice(0, 2).forEach(hotovo);
+    var io = new IntersectionObserver(function (e) { e.forEach(function (x) { if (x.isIntersecting) { io.unobserve(x.target); fronta.forEach(function (q) { if (q.el === x.target) hotovo(q); }); } }); }, { rootMargin: '900px 0px' });
+    fronta.forEach(function (q) { if (q.f) io.observe(q.el); });
+    var i = 0, volno = window.requestIdleCallback ? function (f) { requestIdleCallback(f, { timeout: 300 }); } : function (f) { setTimeout(f, 20); };
+    (function dal() { var t = performance.now(); while (i < fronta.length && performance.now() - t < 14) hotovo(fronta[i++]); if (i < fronta.length) volno(dal); else io.disconnect(); })();
+    document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="#"]'); if (a) vse(); }, true);
+    addEventListener('beforeprint', vse); addEventListener('hashchange', vse);
+  });
 
   function scene(id, o) {
     var box = document.getElementById(id); if (!box) return;
@@ -23,13 +45,13 @@
       v[c.k] = c.v;
       if (c.o) {
         var w = document.createElement('div'); w.className = 'pick'; w.setAttribute('role', 'group');
-        c.o.forEach(function (q) { var b = document.createElement('button'); b.type = 'button'; b.innerHTML = math(q[1]); b.onclick = function () { stop(); set(c.k, q[0]); }; w.appendChild(b); q.b = b; });
-        row.appendChild(w); ctl[c.k] = { c: c, up: function () { c.o.forEach(function (q) { q.b.className = q[0] === v[c.k] ? 'on' : ''; q.b.setAttribute('aria-pressed', q[0] === v[c.k]); }); } };
+        c.o.forEach(function (q) { var b = document.createElement('button'); b.type = 'button'; b.onclick = function () { stop(); set(c.k, q[0]); }; w.appendChild(b); q.b = b; });
+        row.appendChild(w); ctl[c.k] = { c: c, up: function () { c.o.forEach(function (q) { q.b.className = q[0] === v[c.k] ? 'on' : ''; q.b.setAttribute('aria-pressed', q[0] === v[c.k]); }); if (c.when) w.style.display = c.when(v) ? '' : 'none'; } };
       } else {
         var l = document.createElement('label'), s = document.createElement('span'), i = document.createElement('input');
         i.type = 'range'; i.min = c.r[0]; i.max = c.r[1]; i.step = c.r[2]; l.appendChild(s); l.appendChild(i); row.appendChild(l);
         i.addEventListener('input', function () { stop(); set(c.k, +i.value); });
-        ctl[c.k] = { c: c, l: l, up: function () { i.value = v[c.k]; i.style.setProperty('--p', (v[c.k] - c.r[0]) / (c.r[1] - c.r[0]) * 100 + '%'); katex.render(c.t + '=' + tx(v[c.k], c.d), s); if (c.when) l.style.display = c.when(v) ? '' : 'none'; } };
+        ctl[c.k] = { c: c, l: l, up: function () { i.value = v[c.k]; i.style.setProperty('--p', (v[c.k] - c.r[0]) / (c.r[1] - c.r[0]) * 100 + '%'); katex.render(typeof c.t === 'function' ? c.t(v) : c.t + '=' + tx(v[c.k], c.d), s); if (c.when) l.style.display = c.when(v) ? '' : 'none'; } };
       }
     });
     if (o.play && !still) { var pb = document.createElement('button'); pb.type = 'button'; pb.className = 'again'; pb.textContent = 'Přehrát'; pb.onclick = play; row.appendChild(pb); }
@@ -48,7 +70,7 @@
       seg: function (a, b, c, d, k) { out.push('<line class="' + (k || 'aux') + '" x1="' + g.X(a).toFixed(1) + '" y1="' + g.Y(b).toFixed(1) + '" x2="' + g.X(c).toFixed(1) + '" y2="' + g.Y(d).toFixed(1) + '"/>'); },
       hor: function (y, k) { g.seg(P.x[0], y, P.x[1], y, k); },
       dot: function (x, y, k, r) { if (!isFinite(y) || y > P.y[1] + 1e-9 || y < P.y[0] - 1e-9 || x > P.x[1] + 1e-9 || x < P.x[0] - 1e-9) return; out.push('<circle class="' + (k || 'pt') + '" cx="' + g.X(x).toFixed(1) + '" cy="' + g.Y(y).toFixed(1) + '" r="' + (r || 3.4) + '"/>'); },
-      t: function (x, y, s, k, dx, dy, an) { out.push('<text class="' + (k || '') + '" x="' + (g.X(x) + (dx || 0)).toFixed(1) + '" y="' + (g.Y(y) + (dy || 0)).toFixed(1) + '"' + (an ? ' text-anchor="' + an + '"' : '') + '>' + lab(s) + '</text>'); },
+      t: function (x, y, s, k, dx, dy, an) { out.push('<text class="' + (k || '') + '" x="' + (g.X(x) + (dx || 0)).toFixed(1) + '" y="' + (g.Y(y) + (dy || 0)).toFixed(1) + '"' + (an ? ' text-anchor="' + an + '"' : '') + '>' + lab(s, /^m\b/.test(k || '')) + '</text>'); },
       box: function (a, b, c, d, k) { var y1 = Math.min(P.y[1], Math.max(b, d)), y0 = Math.max(P.y[0], Math.min(b, d)); if (y1 <= y0) return; out.push('<rect class="' + k + '" x="' + g.X(Math.min(a, c)).toFixed(1) + '" y="' + g.Y(y1).toFixed(1) + '" width="' + Math.abs(g.X(c) - g.X(a)).toFixed(1) + '" height="' + (g.Y(y0) - g.Y(y1)).toFixed(1) + '"/>'); },
       band: function (a, b, k) { g.box(P.x[0], a, P.x[1], b, k || 'band'); },
       fn: function (f, a, b, k, n) {
@@ -62,7 +84,7 @@
     };
     var panels = [];
     function layout() {
-      W = box.clientWidth; small = W < 560; H = small ? (o.hs || Math.min(o.h || 380, o.p && !o.stack ? 300 : 330)) : (o.h || 380); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('height', H);
+      W = mer(box); small = W < 560; H = small ? (o.hs || Math.min(o.h || 380, o.p && !o.stack ? 300 : 330)) : (o.h || 380); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('height', H);
       var ps = o.p || [o], L = small ? 12 : 26, R = small ? 12 : 26, T = 18, B = 26, gap = small ? 22 : 60, n = ps.length;
       panels = ps.map(function (p, i) { var ww = (W - L - R - (o.stack ? 0 : gap * (n - 1))) / (o.stack ? 1 : n), hh = (H - T - B - (o.stack ? 34 * (n - 1) : 0)) / (o.stack ? n : 1); var u = hh / (p.y[1] - p.y[0]); if (p.eq && p.min) u = Math.min(u, ww / p.min); var my = (p.y[0] + p.y[1]) / 2; return { x: p.eq ? [p.cx - ww / u / 2, p.cx + ww / u / 2] : p.x, y: p.eq ? [my - hh / u / 2, my + hh / u / 2] : p.y, yx: p.yx, l: L + (o.stack ? 0 : i * (ww + gap)), t: T + (o.stack ? i * (hh + 34) : 0), w: ww, h: hh }; });
     }
@@ -82,14 +104,17 @@
       svg.classList.add('gxy'); svg.addEventListener('pointerdown', function (e) { stop(); hold = true; svg.setPointerCapture(e.pointerId); mv2(e, true); }); svg.addEventListener('pointermove', function (e) { if (hold) mv2(e); });
       ['pointerup', 'pointercancel'].forEach(function (n) { svg.addEventListener(n, function () { hold = false; }); });
     }
-    layout(); draw();
-    var w0 = W; addEventListener('resize', function () { if (box.clientWidth !== w0) { w0 = box.clientWidth; layout(); draw(); } });
+    layout(); var kresleno = false;
+    odloz(box, function () { kresleno = true; (o.c || []).forEach(function (c) { if (c.o) c.o.forEach(function (q) { q.b.innerHTML = math(q[1]); }); }); draw(); });
+    pri.push(function () { layout(); if (kresleno) draw(); });
     if (o.play && !still) new IntersectionObserver(function (e, io) { if (e[0].isIntersecting) { io.disconnect(); if (!run) play(); } }, { threshold: .6 }).observe(svg);
     window.VETY = window.VETY || {}; VETY[id] = { set: function (q) { stop(); for (var k in q) v[k] = q[k]; draw(); }, say: say, v: v };
   }
-  [].forEach.call(document.querySelectorAll('.thm p, .thm h3, .toc span'), function (p) { p.innerHTML = math(p.innerHTML.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')); });
+  function sazba(k) { [].forEach.call(k, function (p) { p.innerHTML = math(p.innerHTML.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')); }); }
+  sazba(document.querySelectorAll('.toc span'));
+  [].forEach.call(document.querySelectorAll('.thm'), function (t) { odloz(t.querySelector('h3') || t, function () { sazba(t.querySelectorAll('p, h3')); }); });
   function S(k, t, r, v, d, when) { return { k: k, t: t, r: r, v: v, d: d, when: when }; }
-  function O(k, v, o) { return { k: k, v: v, o: o }; }
+  function O(k, v, o, when) { return { k: k, v: v, o: o, when: when }; }
   var sin = Math.sin, cos = Math.cos, abs = Math.abs, PI = Math.PI;
 
   /* ==================== POSLOUPNOSTI ==================== */
@@ -307,7 +332,7 @@
     d: function (g, v) {
       var G = v.m === 2 ? Math.SQRT2 : 3, q = v.g, e, nm, k, up = q >= G - 1e-9; g.line(0, 0, 4); g.box(G, -.55, 4.2, .55, 'band gold'); g.t(4.2, .55, 'horní závory', 'n gold', -4, -8, 'end');
       if (v.m === 1) for (k = 60; k; k--) g.dot(3 - 2 / k, 0, 'pt', 3.2); else { g.seg(v.m ? 0 : 1, 0, G, 0, 'thick'); g.dot(v.m ? 0 : 1, 0, 'pt', 4.5); }
-      g.seg(G, -.55, G, .55, 'gd'); g.dot(G, 0, 'hole gold', 4.5); g.t(G, -.55, 'sup M', 'm gold', 0, 20, 'middle');
+      g.seg(G, 0, G, .55, 'gd'); g.dot(G, 0, 'hole gold', 4.5); g.t(G, -.55, 'sup M', 'm gold', 0, 20, 'middle');
       if (!up) { if (v.m === 0) e = (Math.max(1, q) + 3) / 2; else if (v.m === 1) { for (k = 1; 3 - 2 / k <= q + 1e-9; k++); e = 3 - 2 / k; } else for (k = 1; ; k++) { e = (Math.floor(q * Math.pow(10, k) + 1e-6) + 1) / Math.pow(10, k); if (e * e < 2) break; } g.dot(e, 0, 'pt gold', 5.5); g.t(e, 0, 'x', 'm gold', 0, -13, 'middle'); }
       g.seg(q, -.4, q, .4, 'aux'); g.t(q, .4, 'G′', 'm', 0, -7, 'middle');
       g.say(up ? '$G\'=' + tx(q) + '$ je horní závora množiny $M$. Nejmenší horní závora je $\\sup M=' + (v.m === 2 ? '\\sqrt2' : '3') + '$, a ta je jen jedna.' : '$G\'\\lt\\sup M=' + (v.m === 2 ? '\\sqrt2' : '3') + '$ horní závora není: v $M$ leží větší prvek $x=' + (v.m === 1 ? '3-\\frac2{' + k + '}' : tx(e, v.m === 2 ? Math.max(2, k) : 2)) + '$.');
@@ -620,4 +645,6 @@
       g.say('$x_{' + v.n + '}=' + tx(X(v.n)) + '$, $f(x_{' + v.n + '})=' + tx(f(X(v.n))) + '$, $f(c)=' + tx(fc) + '$. ' + (v.s ? 'Ať jde $x_n$ k $c$ jakkoli, hodnoty $f(x_n)$ jdou k $f(c)$.' : v.q === 0 ? 'Pro tuto posloupnost $f(x_n)\\to f(c)$. Musí to ale platit pro každou posloupnost, zkus přijít zprava.' : v.q === 1 ? 'Zde $f(x_n)\\to2{,}60\\neq f(c)$. Stačí jedna taková posloupnost a $f$ v $c$ spojitá není.' : 'Hodnoty $f(x_n)$ se střídají u $2{,}60$ a u $f(c)$ a limitu nemají, $f$ v $c$ spojitá není.'));
     } });
 
+  /* definice jsou v assets/definice.js a používají stejný kreslicí základ */
+  window.VT = { scene: scene, S: S, O: O, tx: tx, cz: cz, plur: plur, iv: iv, near: near, ext: ext, roots: roots, okoli: okoli };
 })();

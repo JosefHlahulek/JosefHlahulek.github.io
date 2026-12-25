@@ -31,6 +31,7 @@ svg text { font-family: "Lexend", system-ui, sans-serif; }
 .menu { position: relative; display: flex; gap: 34px; list-style: none; margin: 0; padding: 0; font-size: 13px; font-weight: 300; letter-spacing: .06em; text-transform: uppercase; color: var(--white); }
 .menu a { display: block; padding: 10px 0; transition: color .3s; }
 .menu a:hover { color: var(--now); }
+.menu a.cur::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--now); } .menu a.cur { position: relative; }
 #spot { position: absolute; left: 0; bottom: 0; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--now); opacity: 0; transition: transform .7s var(--out), opacity .4s; }
 .btn { display: inline-block; padding: 11px 26px; border: 1px solid var(--now); color: var(--white); font-size: 13px; font-weight: 600; letter-spacing: .06em; line-height: 1.4; text-transform: uppercase; transition: background .35s, color .35s; }
 .btn:hover { background: var(--now); color: var(--ground); }
@@ -154,7 +155,7 @@ section { position: relative; padding: clamp(120px, 15vw, 220px) 0 0; }
 .thm h3 { margin: 0 0 14px; color: var(--white); font-weight: 600; font-size: clamp(20px, 1.8vw, 25px); line-height: 1.4; letter-spacing: .01em; }
 .thm p { margin: 0; color: #dfe2e9; line-height: 2; } .thm p b { font-weight: 600; color: var(--white); }
 .thm .katex { font-size: 1.12em; } .thm h3 span { font-weight: 300; } .thm h3 .katex, .toc .katex { font-size: 1.05em; }
-.thm p.it { position: relative; padding-left: 2.9em; } .thm p.it i { position: absolute; left: 0; font-style: normal; color: var(--quiet); }
+.thm p.it { position: relative; padding-left: 2.9em; } .thm p.it i { display: inline-block; width: 2.9em; margin-left: -2.9em; font-style: normal; color: var(--quiet); } .thm p.od { padding-left: 1.4em; } .thm p.od i { width: 1.4em; margin-left: -1.4em; } #d-realna-veta p.od { margin-left: 2.9em; } .thm p.vys { padding-top: 7px; padding-bottom: 7px; }
 .eqn > span:not(.katex) { display: inline-block; white-space: nowrap; } .thm p.cor { margin-top: 14px; } .thm p.eqn { padding: 8px 0; text-align: center; overflow-x: auto; overflow-y: hidden; }
 .big-ch { margin: 0 0 6px; color: var(--soft); font-size: clamp(16px, 1.35vw, 19px); }
 
@@ -169,7 +170,7 @@ section { position: relative; padding: clamp(120px, 15vw, 220px) 0 0; }
 .sc .band { fill: rgba(170, 182, 210, .09); } .sc .band.gold { fill: rgba(216, 160, 46, .11); }
 .sc .pt { fill: #fff; } .sc .pt.q { fill: #6f788b; } .sc .pt.gold { fill: var(--now); } .sc .pt.ring, .sc .hole { fill: var(--ground); stroke: #fff; stroke-width: 1.5; } .sc .hole.gold { stroke: var(--now); }
 .sc .wash { fill: rgba(216, 160, 46, .26); } .sc .wash.layer { fill: rgba(216, 160, 46, .17); } .sc .bar { fill: #c3c7d1; } .sc .bar.gold { fill: var(--now); } .sc .frame { fill: none; stroke: #3f475b; } .sc .thick { stroke: #fff; stroke-width: 4.5; } .sc .thick.gold { stroke: var(--now); }
-.sc text { fill: var(--soft); font-size: 13px; font-weight: 300; } .sc text.m { font-family: KaTeX_Math, KaTeX_Main, serif; font-style: italic; font-size: 19px; } .sc text .sb { font-family: KaTeX_Main, serif; font-style: normal; font-size: 70%; } .sc text.q { fill: #7e879a; font-size: 16px; } .sc text.gold { fill: var(--now); }
+.sc text { fill: var(--soft); font-size: 13px; font-weight: 300; } .sc text.m { font-family: KaTeX_Math, KaTeX_Main, serif; font-style: italic; font-size: 19px; } .sc text .sb { font-size: 70%; } .sc text .u { font-family: KaTeX_Main, serif; font-style: normal; } .sc text.q { fill: #7e879a; font-size: 16px; } .sc text.gold { fill: var(--now); }
 .tell { min-height: 3.7em; margin-top: 12px; font-size: 15.5px; line-height: 1.85; color: var(--soft); } .tell .katex { font-size: 1.1em; }
 .ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 34px; margin-top: 12px; }
 .ctl label { display: flex; align-items: center; gap: 16px; flex: 1 1 260px; max-width: 420px; } .ctl label > span { min-width: 5.6em; color: var(--white); white-space: nowrap; }

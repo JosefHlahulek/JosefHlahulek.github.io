@@ -5,12 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sloupce matice a natažení roviny · Josef Hlahulek</title>
 <meta name="description" content="Interaktivní animace: soustava dvou rovnic jako kombinace sloupců matice a natažení roviny maticí.">
-<meta name="theme-color" content="#f6f5f1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0d1018">
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/tmava.css">
 <style>
   nav ul a.cur { color: var(--ink); }
   body { padding-bottom: 80px; }
@@ -25,7 +23,7 @@
   .mat input { width: 64px; padding: 6px 4px; text-align: center; font: 500 18px var(--mono); color: var(--ink); background: transparent;
                border: 0; border-bottom: 1px solid var(--line); border-radius: 0; outline: none; transition: border-color .2s, color .2s; }
   .mat input:focus { border-color: var(--accent); }
-  .mat input.bad { color: #a33; border-color: #a33; }
+  .mat input.bad { color: #e0705f; border-color: #e0705f; }
   .mat .x { font-family: var(--serif); font-size: 24px; text-align: center; min-width: 64px; padding: 6px 4px; }
   .mat input, .mat .x { height: 40px; box-sizing: border-box; line-height: 26px; }
   .op { color: var(--muted); }
@@ -115,10 +113,11 @@
 
 <script src="../assets/katex/katex.min.js"></script>
 <script src="../assets/site.js"></script>
+<script src="../assets/tmava.js"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var TEAL = '#0b6e8a', INK = '#0d1b2a', LINE = '#d9d7ce', MUTED = '#6b7782';
+  var TEAL = '#d8a02e', INK = '#ffffff', LINE = '#343b4f', MUTED = '#8a92a5';
   var BOX = 200, C = 220;
 
   var A = [[-1, 3], [1, 4]], B = [5, 9];
@@ -175,7 +174,7 @@
     return { grid: g, step: step, n: n };
   }
   function axes(step, n, drawTicks) {
-    var g = line(-R, 0, R, 0, INK, 1.2) + line(0, -R, 0, R, INK, 1.2), k, v, t = '';
+    var g = line(-R, 0, R, 0, '#4d566b', 1) + line(0, -R, 0, R, '#4d566b', 1), k, v, t = '';
     if (drawTicks) for (k = -n; k <= n; k++) {
       if (k === 0) continue; v = k * step;
       t += '<text x="' + f1(X(v)) + '" y="' + f1(C + 15) + '" text-anchor="middle" style="font-size:11px">' + fm(v) + '</text>';
@@ -195,17 +194,17 @@
   /* ---------- left panel ---------- */
   function drawLeft(sol) {
     var a1 = [A[0][0], A[1][0]], a2 = [A[0][1], A[1][1]];
-    var sg = stdGrid('#e8e6dd'), ax = axes(sg.step, sg.n, true);
+    var sg = stdGrid('#1b2030'), ax = axes(sg.step, sg.n, true);
     var g = defs() + '<g clip-path="url(#clipX)">' + sg.grid;
     var n1 = Math.hypot(a1[0], a1[1]), n2 = Math.hypot(a2[0], a2[1]), k;
     if (!sol.sing) {
       var N1 = Math.min(30, Math.ceil(3 * R / Math.max(n1, 1e-6))), N2 = Math.min(30, Math.ceil(3 * R / Math.max(n2, 1e-6)));
       var T1 = 6 * R / Math.max(n2, 1e-6), T2 = 6 * R / Math.max(n1, 1e-6);
-      for (k = -N1; k <= N1; k++) g += line(k * a1[0] - T1 * a2[0], k * a1[1] - T1 * a2[1], k * a1[0] + T1 * a2[0], k * a1[1] + T1 * a2[1], 'rgba(11,110,138,.28)', k === 0 ? 1.3 : 1);
-      for (k = -N2; k <= N2; k++) g += line(k * a2[0] - T2 * a1[0], k * a2[1] - T2 * a1[1], k * a2[0] + T2 * a1[0], k * a2[1] + T2 * a1[1], 'rgba(11,110,138,.28)', k === 0 ? 1.3 : 1);
+      for (k = -N1; k <= N1; k++) g += line(k * a1[0] - T1 * a2[0], k * a1[1] - T1 * a2[1], k * a1[0] + T1 * a2[0], k * a1[1] + T1 * a2[1], 'rgba(216,160,46,.28)', k === 0 ? 1.3 : 1);
+      for (k = -N2; k <= N2; k++) g += line(k * a2[0] - T2 * a1[0], k * a2[1] - T2 * a1[1], k * a2[0] + T2 * a1[0], k * a2[1] + T2 * a1[1], 'rgba(216,160,46,.28)', k === 0 ? 1.3 : 1);
     } else {
       var d = n1 >= n2 ? a1 : a2, nn = Math.max(n1, n2);
-      if (nn > 1e-9) g += line(-d[0] * 60 / nn * R, -d[1] * 60 / nn * R, d[0] * 60 / nn * R, d[1] * 60 / nn * R, 'rgba(11,110,138,.55)', 2.2);
+      if (nn > 1e-9) g += line(-d[0] * 60 / nn * R, -d[1] * 60 / nn * R, d[0] * 60 / nn * R, d[1] * 60 / nn * R, 'rgba(216,160,46,.55)', 2.2);
     }
     g += ax.g + '</g>' + frame() + ax.t;
 
@@ -252,12 +251,12 @@
     g += '<g clip-path="url(#clipX)">';
     for (k = -G; k <= G; k++) {
       p = ap(M, k, -L); q = ap(M, k, L);
-      g += line(p[0], p[1], q[0], q[1], k === 0 ? INK : 'rgba(13,27,42,.20)', k === 0 ? 1.4 : 1);
+      g += line(p[0], p[1], q[0], q[1], k === 0 ? INK : 'rgba(255,255,255,.15)', k === 0 ? 1.4 : 1);
       p = ap(M, -L, k); q = ap(M, L, k);
-      g += line(p[0], p[1], q[0], q[1], k === 0 ? INK : 'rgba(13,27,42,.20)', k === 0 ? 1.4 : 1);
+      g += line(p[0], p[1], q[0], q[1], k === 0 ? INK : 'rgba(255,255,255,.15)', k === 0 ? 1.4 : 1);
     }
     var o = [0, 0], e1 = ap(M, 1, 0), e2 = ap(M, 0, 1), s = ap(M, 1, 1);
-    g += '<polygon points="' + pt(0, 0) + ' ' + pt(e1[0], e1[1]) + ' ' + pt(s[0], s[1]) + ' ' + pt(e2[0], e2[1]) + '" fill="rgba(11,110,138,.20)" stroke="' + TEAL + '" stroke-width="1.4"/>';
+    g += '<polygon points="' + pt(0, 0) + ' ' + pt(e1[0], e1[1]) + ' ' + pt(s[0], s[1]) + ' ' + pt(e2[0], e2[1]) + '" fill="rgba(216,160,46,.20)" stroke="' + TEAL + '" stroke-width="1.4"/>';
     g += '<polygon points="' + pt(0, 0) + ' ' + pt(1, 0) + ' ' + pt(1, 1) + ' ' + pt(0, 1) + '" fill="none" stroke="' + MUTED + '" stroke-width="1" stroke-dasharray="4 4"/>';
     g += vec(e1[0], e1[1], TEAL, 2.4, 'mT') + vec(e2[0], e2[1], INK, 2.4, 'mI');
     if (sol.x) {
@@ -265,13 +264,13 @@
       for (i = 0; i <= 30; i++) { z = Mt(tval * i / 30); var w = ap(z, sol.x[0], sol.x[1]); tr += pt(w[0], w[1]) + ' '; }
       g += '<polyline points="' + tr + '" fill="none" stroke="' + TEAL + '" stroke-width="1.4" stroke-dasharray="3 3"/>';
       var cur = ap(M, sol.x[0], sol.x[1]);
-      g += '<circle cx="' + f1(X(cur[0])) + '" cy="' + f1(Y(cur[1])) + '" r="12" fill="rgba(11,110,138,.16)"/>';
+      g += '<circle cx="' + f1(X(cur[0])) + '" cy="' + f1(Y(cur[1])) + '" r="12" fill="rgba(216,160,46,.16)"/>';
       g += '<circle cx="' + f1(X(cur[0])) + '" cy="' + f1(Y(cur[1])) + '" r="5.5" fill="' + TEAL + '"/>';
     }
     var rt = rot();
     if (rt && Math.abs(rt.th) > 1e-6) {
       var cc1 = ap(M, 1, 0), tht = Math.atan2(cc1[1], cc1[0]), rr = 0.2 * R;
-      g += arc(rr, tht, '#b5651d');
+      g += arc(rr, tht, '#ffffff');
       g += '<line x1="' + f1(X(0)) + '" y1="' + f1(Y(0)) + '" x2="' + f1(X(0.3 * R)) + '" y2="' + f1(Y(0)) + '" stroke="' + MUTED + '" stroke-width="1" stroke-dasharray="4 4"/>';
     }
     g += '</g>' + frame();

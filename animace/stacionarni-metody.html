@@ -5,12 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stacionární iterační metody · Josef Hlahulek</title>
 <meta name="description" content="Jacobiho a Gauss-Seidelova metoda na reálných datech A, b, x₀.">
-<meta name="theme-color" content="#f6f5f1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0d1018">
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/tmava.css">
 <style>
   nav ul a.cur { color: var(--ink); }
   body { padding-bottom: 80px; }
@@ -25,7 +23,7 @@
   .mat input { width: 64px; padding: 6px 4px; text-align: center; font: 500 18px var(--mono); color: var(--ink); background: transparent;
                border: 0; border-bottom: 1px solid var(--line); border-radius: 0; outline: none; transition: border-color .2s, color .2s; }
   .mat input:focus { border-color: var(--accent); }
-  .mat input.bad { color: #a33; border-color: #a33; }
+  .mat input.bad { color: #e0705f; border-color: #e0705f; }
   .mat .x { font-family: var(--serif); font-size: 24px; text-align: center; min-width: 64px; padding: 6px 4px; }
   .mat input, .mat .x { height: 40px; box-sizing: border-box; line-height: 26px; }
   .op { color: var(--muted); }
@@ -70,7 +68,7 @@
   .sty p { margin: 0 0 6px; }
   .sty .ops { color: var(--ink); font-family: var(--mono); font-size: 14px; line-height: 1.7; margin: 4px 0 8px; }
   .sty .ok { color: var(--accent); }
-  .sty .bad2 { color: #a33; }
+  .sty .bad2 { color: #e0705f; }
   .sizes { display: inline-flex; gap: 14px; align-items: baseline; font-size: 14px; color: var(--muted); }
   .mat.n3 { grid-template-columns: repeat(3, auto); } .mat.n4 { grid-template-columns: repeat(4, auto); }
   .mat input { width: 58px; }
@@ -156,11 +154,12 @@
 
 <script src="../assets/katex/katex.min.js"></script>
 <script src="../assets/site.js"></script>
+<script src="../assets/tmava.js"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var N = 3, step = 0, meth = 'J', D = null, KIT = 8;
-  var CD = '#0b6e8a', CL = '#b36b00', CU = '#7a4fb0', GREY = '#b4b8bc';
+  var CD = '#d8a02e', CL = '#8fb8e6', CU = '#c3a6e0', GREY = '#4d566b';
 
   // ---- racionální čísla ----
   function gcd(a, b) { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b) { var t = a % b; a = b; b = t; } return a; }
@@ -339,11 +338,11 @@
     var X = function (k) { return ml + (W - ml - mr) * k / K; }, Y = function (y) { return mt + (H - mt - mb) * (hi - y) / (hi - lo); };
     var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;max-width:460px;height:auto" role="img" aria-label="Chyba v závislosti na k">';
     var st = Math.max(1, Math.round((hi - lo) / 5));
-    for (var y = lo; y <= hi; y += st) s += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + Y(y) + '" y2="' + Y(y) + '" stroke="#d9d7ce"/><text x="' + (ml - 6) + '" y="' + (Y(y) + 4) + '" text-anchor="end" font-size="11" fill="#6b7782">10<tspan dy="-4" font-size="8">' + String(y).replace('-', '−') + '</tspan></text>';
-    for (i = 0; i <= K; i += 5) s += '<text x="' + X(i) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11" fill="#6b7782">' + i + '</text>';
+    for (var y = lo; y <= hi; y += st) s += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + Y(y) + '" y2="' + Y(y) + '" stroke="#2a3042"/><text x="' + (ml - 6) + '" y="' + (Y(y) + 4) + '" text-anchor="end" font-size="11" fill="#8a92a5">10<tspan dy="-4" font-size="8">' + String(y).replace('-', '−') + '</tspan></text>';
+    for (i = 0; i <= K; i += 5) s += '<text x="' + X(i) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11" fill="#8a92a5">' + i + '</text>';
     function path(arr, c) { return '<polyline fill="none" stroke="' + c + '" stroke-width="2" points="' + arr.slice(0, K + 1).map(function (v, k) { return X(k).toFixed(1) + ',' + Y(lg(v)).toFixed(1); }).join(' ') + '"/>'; }
-    s += path(a, '#0b6e8a') + path(b, '#0d1b2a');
-    s += '<text x="' + (ml + 8) + '" y="' + (mt + 12) + '" font-size="12" fill="#0b6e8a">Jacobi</text><text x="' + (ml + 62) + '" y="' + (mt + 12) + '" font-size="12" fill="#0d1b2a">Gauss-Seidel</text>';
+    s += path(a, '#ffffff') + path(b, '#d8a02e');
+    s += '<text x="' + (ml + 8) + '" y="' + (mt + 12) + '" font-size="12" style="fill:#ffffff">Jacobi</text><text x="' + (ml + 62) + '" y="' + (mt + 12) + '" font-size="12" style="fill:#d8a02e">Gauss-Seidel</text>';
     return s + '</svg>';
   }
 

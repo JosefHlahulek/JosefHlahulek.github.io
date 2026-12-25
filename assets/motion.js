@@ -22,7 +22,7 @@
   if (toc.length) {
     var open = function (li) { [].forEach.call(li.parentNode.children, function (l) { l.classList.toggle('open', l === li); }); };
     open(toc[0].parentNode.parentNode.parentNode);
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) toc.forEach(function (a) { var on = a.getAttribute('href') === '#' + e.target.id; a.classList.toggle('on', on); if (on) open(a.parentNode.parentNode.parentNode); }); }); }, { rootMargin: '-30% 0px -60% 0px' });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) toc.forEach(function (a) { var on = a.getAttribute('href') === '#' + e.target.id; a.classList.toggle('on', on); if (on) { open(a.parentNode.parentNode.parentNode); var t = a.closest('.toc'), r = a.getBoundingClientRect(), q = t.getBoundingClientRect(); if (t.scrollHeight > t.clientHeight && (r.top < q.top || r.bottom > q.bottom)) t.scrollTop += r.top - q.top - t.clientHeight / 2; } }); }); }, { rootMargin: '-30% 0px -60% 0px' });
     toc.forEach(function (a) { io.observe(document.querySelector(a.getAttribute('href'))); });
   }
   addEventListener('scroll', tick, { passive: true }); addEventListener('resize', function () { cur = -2; tick(); }); tick();

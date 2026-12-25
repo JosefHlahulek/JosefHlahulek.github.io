@@ -53,29 +53,17 @@
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.bufferSubData(gl.ARRAY_BUFFER, 0, st); ext.drawArraysInstancedANGLE(gl.LINE_STRIP, 0, 4, N);
   }
 
-  /* ---------- živé hodnoty v soustavě ---------- */
-  var nodes = { l: [], s: [] };
-  [].forEach.call(document.querySelectorAll('[data-live]'), function (e) {
-    var w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT), n; while ((n = w.nextNode())) { if (n.nodeValue === '7.77') nodes.l.push(n); if (n.nodeValue === '8.88') nodes.s.push(n); }
-  });
-  var range = document.getElementById('lam'), last = '';
-  function write() {
-    var t = lam.toFixed(2); if (t === last) return; last = t;
-    nodes.l.forEach(function (n) { n.nodeValue = t; }); nodes.s.forEach(function (n) { n.nodeValue = (6.283185307 * (1 + +t)).toFixed(2); });
-    if (range && document.activeElement !== range) range.value = lam; if (range) range.style.setProperty('--p', lam * 100 + '%');
-  }
+  var mark = document.getElementById('lam');
+  function write() { if (mark) mark.style.left = (lam * 100).toFixed(1) + '%'; }
 
   /* ---------- rozvrh: 4 s dva kruhy, přechod, 4 s jeden kruh, přechod ---------- */
   function plan(t) { var p = t % 15; function s(x) { x = Math.max(0, Math.min(1, x)); return x * x * x * (x * (6 * x - 15) + 10); } return s((p - 4) / 3.2) * (1 - s((p - 11.4) / 2.6)); }
-  var clock = 2.5, held = -1e9, want = 0;
-  if (range) range.addEventListener('input', function () { held = performance.now(); want = +range.value; if (still) { for (var i = 0; i < 60; i++) move(.05, want); draw(); write(); } });
+  var clock = 2.5;
   var on = false, raf = 0, lt = 0;
   function frame(t) {
     raf = 0; if (!on || document.hidden) { lt = 0; return; }
     var dt = lt ? Math.min(.05, (t - lt) / 1000) : .016; lt = t; T += dt;
-    var L = lam;
-    if (t - held < 7000) L += (want - L) * (1 - Math.exp(-dt / .12));
-    else { if (held > 0) { held = -1e9; clock = want > .5 ? 7.2 : 0; if (range) range.blur(); } clock += dt; var g = plan(clock); L += (g - L) * (1 - Math.exp(-dt / .25)); }
+    clock += dt; var L = lam + (plan(clock) - lam) * (1 - Math.exp(-dt / .25));
     if (L < .002) L = 0; if (L > .998) L = 1;
     move(dt, L); draw(); write(); raf = requestAnimationFrame(frame);
   }

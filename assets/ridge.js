@@ -1,5 +1,5 @@
 /* Úvod: tečkový povrch. Každá řada je rozdělení výnosů simulované řady GARCH(1,1) v jednom okamžiku,
-   nejnovější řada je vpředu (žlutá křivka) a starší ustupují dozadu. */
+   nejnovější řada je vpředu (zlatá křivka) a starší ustupují dozadu. */
 (function () {
   var OMEGA = 0.125, ALPHA = 0.06, BETA = 0.935, DF = 5;     // bp^2, dlouhodobá volatilita 5 bp
   var STEPS = 20, ROW_MS = 120, HALF = 30, DECAY = 0.90;     // kroků na řadu, čas na řadu, rozsah osy v bp, zapomínání
@@ -15,7 +15,7 @@
   var C = small ? 270 : 640, R = small ? 130 : 230;
 
   /* ---------- simulace ---------- */
-  var v2 = OMEGA / (1 - ALPHA - BETA), logp = 0, last = 0, peakP = 0, dd = 0, dens = new Float32Array(C), prev = new Float32Array(C), mass = 0;
+  var v2 = OMEGA / (1 - ALPHA - BETA), dens = new Float32Array(C), prev = new Float32Array(C), mass = 0;
   var BW = 0.85, dx = 2 * HALF / (C - 1), reach = Math.ceil(3.2 * BW / dx);
   function row() {
     var i, k, s;
@@ -25,7 +25,6 @@
     for (s = 0; s < STEPS; s++) {
       var e = Math.sqrt(v2) * shock();
       v2 = OMEGA + ALPHA * e * e + BETA * v2; if (v2 > 200) v2 = 200;
-      logp += e / 1e4; last = e; if (logp > peakP) peakP = logp; dd = Math.exp(logp - peakP) - 1;
       mass += 1;
       var c = (e + HALF) / dx, a = Math.max(0, Math.ceil(c - reach)), b = Math.min(C - 1, Math.floor(c + reach));
       for (k = a; k <= b; k++) { var z = (k - c) * dx / BW; dens[k] += Math.exp(-z * z / 2) * 0.3989 / BW; }
@@ -33,20 +32,10 @@
   }
   function h(d) { return mass ? d / mass * 9.2 : 0; }          // hustota (1/bp) na výšku ve scéně
 
-  /* ---------- ukazatele ---------- */
-  function set(id, t) { var e = document.getElementById(id); if (e) e.textContent = t; }
-  function tape() {
-    var s = Math.sqrt(v2);
-    set('i-p', (100 * Math.exp(logp)).toFixed(2));
-    set('i-r', (last >= 0 ? '+' : '−') + Math.abs(last).toFixed(1) + ' bp');
-    set('i-s', s.toFixed(1) + ' bp'); set('i-v', (1.645 * s).toFixed(1) + ' bp'); set('i-d', (dd * 100).toFixed(2).replace('-', '−') + '%');
-  }
-
   /* ---------- WebGL ---------- */
   var gl = cv.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' });
   for (var w = 0; w < 60; w++) row();
-  tape();
-  if (!gl) { cv.style.display = 'none'; if (!still) setInterval(function () { row(); tape(); }, 400); return; }
+  if (!gl) { cv.style.display = 'none'; return; }
 
   var VS = 'attribute vec3 g;attribute float y;uniform mat4 m;uniform float head,frac,rows,rise,px;uniform vec4 fade;varying float a;' +
     'void main(){float age=mod(head-g.y+rows,rows)+frac;float d=age/rows;' +
@@ -98,7 +87,7 @@
   }
   function project(x, y, z) { var w = M[3] * x + M[7] * y + M[11] * z + M[15]; return [((M[0] * x + M[4] * y + M[8] * z + M[12]) / w * .5 + .5) * W, (1 - ((M[1] * x + M[5] * y + M[9] * z + M[13]) / w * .5 + .5)) * H]; }
 
-  /* ---------- žlutá křivka: nejnovější rozdělení, čistý vektor ---------- */
+  /* ---------- zlatá křivka: nejnovější rozdělení, čistý vektor ---------- */
   var ax = document.getElementById('axis');
   ax.innerHTML = '<svg><path/></svg>'; var yel = ax.querySelector('path'), YN = small ? 150 : 320;
   function now(frac, rise) {
@@ -110,11 +99,6 @@
     }
     yel.setAttribute('d', d); yel.style.opacity = 1 - tilt * .6;
   }
-
-  /* ---------- popisky osy ---------- */
-  var marks = [], step = small ? 20 : 10;
-  for (var b = -30; b <= 30; b += step) if (!small || Math.abs(b) <= 20) { var sp = document.createElement('span'); sp.textContent = (b > 0 ? '+' : b < 0 ? '−' : '') + Math.abs(b) + (b === 0 ? ' bp' : ''); ax.appendChild(sp); marks.push([b, sp]); }
-  function axis() { marks.forEach(function (k) { var p = project(k[0] / HALF * 3.3, 0, 0); k[1].style.transform = 'translate(' + p[0].toFixed(1) + 'px,' + (p[1] + 14).toFixed(1) + 'px) translateX(-50%)'; k[1].style.opacity = p[1] > H - 82 ? 0 : Math.max(0, 1 - tilt * 3); }); }
 
   function size() {
     var r = cv.getBoundingClientRect(); D = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height;
@@ -129,14 +113,13 @@
     gl.bindBuffer(gl.ARRAY_BUFFER, bY); gl.vertexAttribPointer(aY, 1, gl.FLOAT, false, 0, 0);
     gl.drawArrays(gl.POINTS, 0, C * R);
     now(frac, rise);
-    axis();
   }
 
   var acc = 0, lt = 0, t0 = 0, on = true, raf = 0;
   function frame(t) {
     raf = 0; if (!on || document.hidden) { lt = 0; return; }
     if (!t0) t0 = t; var dt = lt ? Math.min(100, t - lt) : 16; lt = t; acc += dt;
-    while (acc >= ROW_MS) { acc -= ROW_MS; head = (head + 1) % R; put(); row(); tape(); }
+    while (acc >= ROW_MS) { acc -= ROW_MS; head = (head + 1) % R; put(); row(); }
     var k = 1 - Math.exp(-dt / 260); cx += (mx - cx) * k; cy += (my - cy) * k;
     tilt += (Math.max(0, Math.min(1, scrollY / H)) - tilt) * (1 - Math.exp(-dt / 120));
     draw(acc / ROW_MS, Math.min(1, (t - t0) / 2600)); raf = requestAnimationFrame(frame);
@@ -148,6 +131,5 @@
   if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { on = e[0].isIntersecting; wake(); }).observe(cv);
   addEventListener('pointermove', function (e) {
     if (e.pointerType === 'touch') return; mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1;
-    var ms = document.getElementById('mesh'); ms.style.setProperty('--mx', e.clientX + 'px'); ms.style.setProperty('--my', (e.clientY + scrollY) + 'px');
   }, { passive: true });
 })();

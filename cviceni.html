@@ -5,14 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cvičení z matematické analýzy · Josef Hlahulek</title>
 <meta name="description" content="Záznamy z cvičení, animace, rady a odkazy k dobrovolným cvičením z matematické analýzy pro studenty IES FSV UK.">
-<meta name="theme-color" content="#080b12">
-<link rel="preload" href="assets/fonts/geologica-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#0d1018">
+<link rel="preload" href="assets/fonts/lexend-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/theme.css">
 <script>document.documentElement.className = 'js';</script>
 </head>
 <body class="teach">
-<div id="progress" aria-hidden="true"></div>
-
 <div class="top" id="top">
   <nav class="in" aria-label="Hlavní">
     <a class="name" href="index.html">Josef Hlahulek</a>
@@ -27,10 +25,8 @@
 <header class="head">
   <div class="in">
     <h1 data-words>Matematická analýza pro studenty IES FSV</h1>
-    <div>
-      <p class="ln">Animace, rady a záznamy z dobrovolných cvičení.</p>
-      <p class="ln" style="--d:120ms">Cvičení jsou v pátek v 15:30, Opletalova, učebna 109.</p>
-    </div>
+    <p class="sub ln">Animace, rady a záznamy z dobrovolných cvičení</p>
+    <p class="ln" style="--d:120ms">Cvičení jsou v pátek v 15:30, Opletalova, učebna 109.</p>
   </div>
 </header>
 
@@ -39,8 +35,7 @@
     <div class="in">
       <h2 data-words>Záznamy ze cvičení</h2>
       <div class="year">
-        <div class="dial"><div id="ring"></div><canvas id="ball" aria-hidden="true"></canvas>
-          <p class="cap">Uprostřed je graf funkce sin(<i>ar</i>)/(<i>ar</i>), kde <i>r</i> je vzdálenost od středu a <i>a</i> se pomalu mění. V bodě <i>r</i> = 0 není definovaná, její limita je tam ale pro každé <i>a</i> rovna 1, a vrchol proto zůstává na místě.</p></div>
+        <div class="dial"><div id="ring"></div><canvas id="ball" aria-hidden="true"></canvas></div>
         <!-- Nové cvičení: zkopíruj blok <li class="sess"> … </li> a vlož ho NAHORU (nejnovější první).
              PDF nahraj do složky materialy/. Odkazy, které ještě nemáš, prostě vynech.
              Kalendář vedle se z tohoto seznamu vykreslí sám, datum piš jako „27. 11.“ -->
@@ -91,6 +86,7 @@
   </section>
 
   <section id="animace">
+    <div class="light r" aria-hidden="true"></div>
     <div class="in">
       <h2 data-words>Animace</h2>
       <!-- Nová animace: zkopíruj řádek <li> … </li>, uprav název a odkaz. Soubor s animací patří do složky animace/. -->
@@ -114,11 +110,11 @@
         </article>
         <article class="note ln">
           <h3>Tahák</h3>
-          <div><p>Užitečný tahák na jedné straně A4: vzorce a věty, které se při počítání limit hodí, a bude se postupně doplňovat.</p><a class="lnk" href="materialy/tahak.pdf">Otevřít (PDF)</a></div>
+          <div><p>Užitečný tahák na jedné straně A4: vzorce a věty, které se při počítání limit hodí, a bude se postupně doplňovat.</p><a class="txtlink" href="materialy/tahak.pdf">Otevřít (PDF)</a></div>
         </article>
         <article class="note ln">
           <h3>Postup na limity funkcí</h3>
-          <div><p>Orientační postup krok za krokem: definiční obor, dosazení, úpravy, součin, známé limity a podmínky (P) a (S). Na konci vzorový příklad a užitečné vzorce.</p><a class="lnk" href="materialy/postup-na-limity.pdf">Otevřít (PDF)</a></div>
+          <div><p>Orientační postup krok za krokem: definiční obor, dosazení, úpravy, součin, známé limity a podmínky (P) a (S). Na konci vzorový příklad a užitečné vzorce.</p><a class="txtlink" href="materialy/postup-na-limity.pdf">Otevřít (PDF)</a></div>
         </article>
       </div>
     </div>
@@ -131,7 +127,7 @@
       <div class="notes">
         <article class="note ln">
           <h3>Matematická analýza 1: sady příkladů a řešení</h3>
-          <div><p>Archiv cvičení od kolegyně Kuncové (MFF UK, zimní semestr 2024/25): příklady s řešeními, teoretické podklady a písemky. Je úžasná v tom, co dělá, a je to výborný zdroj, ze kterého se můžete učit na Matematiku I.</p><a class="lnk" href="https://www2.karlin.mff.cuni.cz/~kuncova/historie33.php" target="_blank" rel="noopener">Otevřít</a></div>
+          <div><p>Archiv cvičení od kolegyně Kuncové (MFF UK, zimní semestr 2024/25): příklady s řešeními, teoretické podklady a písemky. Je úžasná v tom, co dělá, a je to výborný zdroj, ze kterého se můžete učit na Matematiku I.</p><a class="txtlink" href="https://www2.karlin.mff.cuni.cz/~kuncova/historie33.php" target="_blank" rel="noopener">Otevřít</a></div>
         </article>
       </div>
     </div>
@@ -141,10 +137,9 @@
 <footer>
   <div class="in">
     <span>© <span id="y"></span> Josef Hlahulek</span>
-    <a class="lnk" href="index.html">Zpět na úvod</a>
+    <a class="txtlink" href="index.html">Zpět na úvod</a>
   </div>
 </footer>
-<div id="cur" aria-hidden="true"><i></i></div>
 
 <script src="assets/calendar.js"></script>
 <script src="assets/motion.js"></script>

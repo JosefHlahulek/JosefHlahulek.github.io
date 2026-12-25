@@ -21,7 +21,7 @@
       for (var i = 0; i < t.length; i++) if (t[i] === ' ' && !/(^|\s)\S$/.test(t.slice(0, i)) && (b < 0 || bad(i) < bad(b))) b = i;
       return [t.slice(0, b), t.slice(b + 1)];
     }
-    var on = 0, geo, svg;
+    var on = 0, geo, svg, rays = [];
 
     function show(i) {
       on = i; var s = SES[i];
@@ -47,17 +47,19 @@
         if (!busy[d] && (W > 520 || (dn1 % 5 === 0 && !busy[d - 1] && !busy[d + 1]))) { var q = a * 180 / Math.PI % 360, f = q > 0 && q < 180; g += '<text transform="translate(' + P(R + 8, a) + ') rotate(' + f1(q + (f ? -90 : 90)) + ')" text-anchor="middle" dy=".35em" style="opacity:' + (dec ? .55 : 1) + ';font-size:' + (W > 520 ? 9.5 : 10) + 'px">' + dn1 + '</text>'; }
       }
       MONTHS.forEach(function (mo, i) {                                 // názvy měsíců po kružnici, uvnitř prstence
-        var s = [0, 31, 61][i], mid = A(s + mo[1] / 2 - .5), deg = mid * 180 / Math.PI % 360, bot = deg > 20 && deg < 160, rr = R - (bot ? 13 : 25), a1 = mid - .9, a2 = mid + .9;
+        var s = [0, 31, 61][i], cutp = [s - 1], best = 0, at = 0;            // jméno měsíce patří do nejširší mezery mezi cvičeními
+        for (d = s; d < s + mo[1]; d++) if (busy[d]) cutp.push(d); cutp.push(s + mo[1]);
+        for (k = 1; k < cutp.length; k++) if (cutp[k] - cutp[k - 1] > best) { best = cutp[k] - cutp[k - 1]; at = (cutp[k] + cutp[k - 1]) / 2; }
+        var mid = A(at), deg = mid * 180 / Math.PI % 360, bot = deg > 20 && deg < 160, rr = R - (bot ? 13 : 25), a1 = mid - .9, a2 = mid + .9;
         g += '<path id="mo' + i + '" fill="none" d="M' + (bot ? P(rr, a2) + 'A' + rr + ' ' + rr + ' 0 0 0 ' + P(rr, a1) : P(rr, a1) + 'A' + rr + ' ' + rr + ' 0 0 1 ' + P(rr, a2)) + '"/><text class="mo" text-anchor="middle"' + (i === 2 ? ' style="opacity:.45"' : '') + '><textPath href="#mo' + i + '" startOffset="50%">' + ['Říjen', 'Listopad', 'Prosinec'][i] + '</textPath></text>';
       });
-      var o = 0;
+      var o = 0; rays = [];
       SES.forEach(function (s, i) {
         g += '<g class="ses" data-i="' + i + '">';
         s.d.forEach(function (x) {
           var a = A(idx(x)), q = a * 180 / Math.PI % 360, f = q > 0 && q < 180, e = R - 40;
-          g += '<g class="grow" style="--o:' + (o++) + '"><path class="ray" d="M' + P(r0 + 12, a) + 'L' + P(e, a) + '"/>';
-          for (k = 0; k < s.m.length; k++) g += '<circle class="bead" cx="' + f1(cx + (e - k * 13) * Math.cos(a)) + '" cy="' + f1(cy + (e - k * 13) * Math.sin(a)) + '" r="3.6"/>';
-          g += '</g><path d="M' + P(r0, a) + 'L' + P(R + 30, a) + '" stroke="transparent" stroke-width="22"/><circle cx="' + f1(cx + (R + 8) * Math.cos(a)) + '" cy="' + f1(cy + (R + 8) * Math.sin(a)) + '" r="14" fill="transparent"/>';
+          rays.push({ a: a, n: s.m.length, i: i, k: o++ });
+          g += '<path d="M' + P(r0, a) + 'L' + P(R + 30, a) + '" stroke="transparent" stroke-width="22"/><circle cx="' + f1(cx + (R + 8) * Math.cos(a)) + '" cy="' + f1(cy + (R + 8) * Math.sin(a)) + '" r="14" fill="transparent"/>';
           g += '<text class="no" transform="translate(' + P(R + 8, a) + ') rotate(' + f1(q + (f ? -90 : 90)) + ')" text-anchor="middle" dy=".35em" style="font-size:13px">' + x[0] + '</text>';
         });
         if (lab) {
@@ -70,7 +72,7 @@
         }
         g += '</g>';
       });
-      box.innerHTML = g + '</svg>'; svg = box.firstChild; geo = { cx: cx, cy: cy, r: r0 };
+      box.innerHTML = g + '</svg>'; svg = box.firstChild; geo = { cx: cx, cy: cy, r: r0, R: R };
       [].forEach.call(svg.querySelectorAll('.ses'), function (e) {
         var i = +e.dataset.i;
         e.addEventListener('pointerenter', function (v) { if (v.pointerType !== 'touch') show(i); });
@@ -79,16 +81,36 @@
       show(on); ballSize();
     }
 
-    /* střed: plocha z = sin(a r)/(a r) nad kruhem. V počátku není definovaná, ale limita je pro každé a rovna 1, vrchol proto zůstává na místě. */
-    var cv = $('ball'), c2 = cv.getContext('2d'), pts = [], B = 0, D = 1, RINGS = 46;
-    for (var i = 0; i < RINGS; i++) { var q = (i + .55) / RINGS, n = Math.max(10, Math.round(q * 84)); for (var j = 0; j < n; j++) { var w = (j + (i % 2) / 2) / n * 6.2831853; pts.push([q, Math.cos(w), Math.sin(w)]); } }
-    function ballSize() { B = geo.r * 2.5; D = Math.min(2, devicePixelRatio || 1); cv.width = cv.height = Math.round(B * D); cv.style.width = cv.style.height = B + 'px'; cv.style.left = (geo.cx - B / 2) + 'px'; cv.style.top = (geo.cy - B / 2) + 'px'; ball(still ? 2600 : performance.now()); }
+    /* střed: jednotková koule, kterou matice A(t) = I + s (A - I) natahuje na elipsoid. Z jeho povrchu vylétají tečky,
+       za každý materiál jedna, a letí po paprsku k datu cvičení na obvodu. */
+    var cv = $('ball'), c2 = cv.getContext('2d'), NP = 1700, pts = [], B = 0, D = 1, FLY = 5600;
+    for (var i = 0; i < NP; i++) { var z = 1 - 2 * (i + .5) / NP, r = Math.sqrt(1 - z * z), ph = i * 2.39996323; pts.push([r * Math.cos(ph), z, r * Math.sin(ph)]); }
+    function ballSize() { B = 2 * (geo.R + 34); D = Math.min(2, devicePixelRatio || 1); cv.width = cv.height = Math.round(B * D); cv.style.width = cv.style.height = B + 'px'; cv.style.left = (geo.cx - B / 2) + 'px'; cv.style.top = (geo.cy - B / 2) + 'px'; ball(still ? 3400 : performance.now()); }
     function ball(t) {
-      var a = 13 + 5 * Math.sin(t / 3400), ro = t / 9000, cr = Math.cos(ro), sr = Math.sin(ro), R = B / 2 * .80, el = .46, ce = Math.cos(el), se = Math.sin(el);
-      c2.setTransform(D, 0, 0, D, 0, 0); c2.clearRect(0, 0, B, B); c2.fillStyle = '#eef2fb';
-      for (var i = 0; i < pts.length; i++) {
-        var p = pts[i], u = a * p[0], h = Math.sin(u) / u, x = p[0] * (p[1] * cr - p[2] * sr), z = p[0] * (p[1] * sr + p[2] * cr), X = x, Y = h * .95 * ce - z * se - .22, Z = z * ce + h * .95 * se, k = 1 / (1 - Z * .16), v = (Z + 1.3) / 2.6;
-        c2.globalAlpha = Math.min(1, .16 + .5 * v + .55 * Math.max(0, h)); c2.beginPath(); c2.arc(B / 2 + X * R * k, B / 2 - Y * R * k, .6 + .75 * v, 0, 6.2832); c2.fill();
+      var s = .5 - .5 * Math.cos(t / 2600), ro = t / 5200, cr = Math.cos(ro), sr = Math.sin(ro), S = geo.r * .92, O = B / 2;
+      var a = 1 + .30 * s, b = .34 * s, c = 1 - .42 * s, e = 1 + .06 * s, i;
+      c2.setTransform(D, 0, 0, D, 0, 0); c2.clearRect(0, 0, B, B);
+      /* obrys elipsoidu ve směru d: 1 / sqrt(d' (P P')^-1 d), P je průmět matice do roviny obrazu */
+      var xx = (a * a + b * b) * cr * cr + e * e * sr * sr, xy = (a * b + b * c) * cr, yy = b * b + c * c, det = xx * yy - xy * xy;
+      rays.forEach(function (q) {
+        var dx = Math.cos(q.a), dy = Math.sin(q.a), r0 = S * 1.05 / Math.sqrt((yy * dx * dx + 2 * xy * dx * dy + xx * dy * dy) / det) + 5, r1 = geo.R - 7, sel = q.i === on, col = sel ? '216,160,46' : '236,240,250';
+        c2.strokeStyle = 'rgba(' + col + ',' + (sel ? .42 : .15) + ')'; c2.lineWidth = 1; c2.beginPath(); c2.moveTo(O + dx * r0, O + dy * r0); c2.lineTo(O + dx * r1, O + dy * r1); c2.stroke();
+        for (var j = 0; j < q.n; j++) {
+          var p = ((t / FLY + q.k * .381966 - j * .075) % 1 + 1) % 1, f = p / .58;
+          if (f < 1) {
+            var u = 1 - Math.pow(1 - f, 1.7), rr = r0 + (r1 - r0) * u, tail = Math.max(r0, rr - 34 * (1 - f) - 8), al = Math.min(1, f * 7);
+            var g = c2.createLinearGradient(O + dx * tail, O + dy * tail, O + dx * rr, O + dy * rr); g.addColorStop(0, 'rgba(' + col + ',0)'); g.addColorStop(1, 'rgba(' + col + ',' + .85 * al + ')');
+            c2.strokeStyle = g; c2.lineWidth = 1.6; c2.beginPath(); c2.moveTo(O + dx * tail, O + dy * tail); c2.lineTo(O + dx * rr, O + dy * rr); c2.stroke();
+            c2.fillStyle = 'rgba(' + col + ',' + al + ')'; c2.beginPath(); c2.arc(O + dx * rr, O + dy * rr, 3.3, 0, 6.2832); c2.fill();
+          } else if (f < 1.45) {                                     // dopad: kroužek kolem data
+            var w = (f - 1) / .45; c2.strokeStyle = 'rgba(' + col + ',' + .75 * (1 - w) * (1 - w) + ')'; c2.lineWidth = 1.2; c2.beginPath(); c2.arc(O + dx * (geo.R + 8), O + dy * (geo.R + 8), 11 + 8 * w, 0, 6.2832); c2.stroke();
+          }
+        }
+      });
+      c2.fillStyle = '#eef2fb';
+      for (i = 0; i < NP; i++) {
+        var p = pts[i], x = a * p[0] + b * p[1], y = b * p[0] + c * p[1], z = e * p[2], X = x * cr + z * sr, Z = z * cr - x * sr, k = 1 / (1 - Z * .10), v = (Z + 1.3) / 2.6;
+        c2.globalAlpha = .10 + .85 * Math.max(0, v) * v; c2.beginPath(); c2.arc(O + X * S * k, O - y * S * k, .55 + 1.0 * v, 0, 6.2832); c2.fill();
       }
       c2.globalAlpha = 1;
     }

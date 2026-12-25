@@ -1,10 +1,7 @@
-/* Bakalářská práce: tečkový povrch v rámu (vzájemná informace) a svazek možných cest (entropie). */
+/* Bakalářská práce: tečkový povrch v rámu, vzájemná informace mezi dneškem a pozdější hodnotou. */
 (function () {
   var S = window.SIM, $ = function (id) { return document.getElementById(id); };
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function f1(x) { return x.toFixed(1); }
-  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
-  window.FIG = {};
 
   /* ================= INFORMACE: co dnešek říká o zítřku ================= */
   /* Ornsteinův–Uhlenbeckův proces v rovině: X_t = e^(-t) X_0 + sqrt(1 - e^(-2t)) Z, Z ~ N(0, I).
@@ -15,7 +12,6 @@
     var gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false }), small = innerWidth < 760;
     var TM = 2.3, HY = 2.75, BX = 1.62, BZ = 1.25, NU = small ? 170 : 300, NV = small ? 140 : 210, DU = small ? 210 : 420, DV = small ? 170 : 330, ND = DU * DV;
     function bits(t) { return -Math.log2(1 - Math.exp(-2 * t)); }
-    window.FIG.bits = bits;
     if (!gl) { cv.style.display = 'none'; return; }
     var COM = 'uniform mat4 m;uniform float t,px,rise;varying vec4 c;' +
       'vec2 x0(float u){float a=u*2.-1.;return vec2(1.62*a+.16*sin(5.2*a+t*.21),.95*sin(4.1*a+.7+t*.17)+.42*sin(8.3*a-t*.13));}' +
@@ -54,9 +50,7 @@
     }
     function pr(x, y, z) { var w = M[3] * x + M[7] * y + M[11] * z + M[15]; return [((M[0] * x + M[4] * y + M[8] * z + M[12]) / w * .5 + .5) * W, (.5 - (M[1] * x + M[5] * y + M[9] * z + M[13]) / w * .5) * H]; }
     function pt(p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }
-    var TK = [.1, .5, 1, 2], g = '<path class="fr"/><path class="cn"/><path class="sl"/><g class="rd"><line/><text class="b"></text><text class="u"></text></g>';
-    TK.forEach(function (t) { g += '<g class="tk"><line/><text>' + t.toFixed(1) + '</text></g>'; }); g += '<text class="tl">Horizon τ</text>';
-    ov.innerHTML = g; var q = function (s) { return ov.querySelector(s); }, fr = q('.fr'), cn = q('.cn'), sl = q('.sl'), rl = q('.rd line'), rb = q('.rd .b'), ru = q('.rd .u'), tk = ov.querySelectorAll('.tk');
+    ov.innerHTML = '<path class="fr"/><path class="cn"/><path class="sl"/><g class="rd"><line/><text class="b"></text><text class="u"></text></g>'; var q = function (s) { return ov.querySelector(s); }, fr = q('.fr'), cn = q('.cn'), sl = q('.sl'), rl = q('.rd line'), rb = q('.rd .b'), ru = q('.rd .u');
     function lines(h) {
       var d = '', k, z, y = HY;
       for (k = 0; k < 8; k++) { z = -BZ + 2 * BZ * k / 7; d += 'M' + pt(pr(-BX, y, z)) + 'L' + pt(pr(BX, y, z)) + 'L' + pt(pr(BX, -y, z)) + 'L' + pt(pr(-BX, -y, z)) + 'Z'; } fr.setAttribute('d', d);
@@ -66,8 +60,6 @@
       var a = pr(BX, yy, BZ), e = small ? 10 : 26, b = bits(h); rl.setAttribute('x1', a[0]); rl.setAttribute('y1', a[1]); rl.setAttribute('x2', a[0] + e); rl.setAttribute('y2', a[1]);
       rb.setAttribute('x', a[0] + e + 8); rb.setAttribute('y', a[1] + 7); rb.textContent = b.toFixed(b < .1 ? 3 : 2); ru.setAttribute('x', a[0] + e + 8); ru.setAttribute('y', a[1] + 27); ru.textContent = 'bits left';
       if (small) { rb.setAttribute('text-anchor', 'end'); ru.setAttribute('text-anchor', 'end'); rb.setAttribute('x', a[0] - 6); ru.setAttribute('x', a[0] - 6); rb.setAttribute('y', a[1] + 32); ru.setAttribute('y', a[1] + 50); rl.setAttribute('x2', a[0]); }
-      TK.forEach(function (t, k) { var p = pr(-BX, Y(t), BZ), l = tk[k].firstChild, x = tk[k].lastChild; l.setAttribute('x1', p[0] - 6); l.setAttribute('x2', p[0] - 16); l.setAttribute('y1', p[1]); l.setAttribute('y2', p[1]); x.setAttribute('x', p[0] - 24); x.setAttribute('y', p[1] + 4); });
-      var tt = pr(-BX, HY, BZ), tl = q('.tl'); tl.setAttribute('x', tt[0]); tl.setAttribute('y', tt[1] - 16);
     }
     function size() { var r = cv.getBoundingClientRect(); D = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = Math.round(W * D); cv.height = Math.round(H * D); gl.viewport(0, 0, cv.width, cv.height); ov.setAttribute('viewBox', '0 0 ' + W + ' ' + H); }
     function draw(t, rise, h) {
@@ -91,68 +83,4 @@
     addEventListener('pointermove', function (e) { if (e.pointerType !== 'touch') mx = e.clientX / innerWidth * 2 - 1; }, { passive: true });
     new IntersectionObserver(function (e) { on = e[0].isIntersecting; wake(); }, { threshold: .05 }).observe(cv); document.addEventListener('visibilitychange', wake);
   })();
-
-  /* ================= VÝZKUM ================= */
-  (function () {
-    var box = $('paths'); if (!box) return;
-    var T = 120, N = 2000, HZ = [5, 15, 30, 60, 90, 120], BIN = 5;
-    var om = 0.75, al = 0.10, be = 0.87, i, t;
-    var at = HZ.map(function () { return new Float32Array(N); }), keep = [];
-    for (i = 0; i < N; i++) {
-      var v = 25, x = 0, tr = i < 260 ? new Float32Array(T + 1) : null;
-      for (t = 1; t <= T; t++) { var e = Math.sqrt(v) * S.shock(); v = Math.min(400, om + al * e * e + be * v); x += e; if (tr) tr[t] = x; var k = HZ.indexOf(t); if (k >= 0) at[k][i] = x; }
-      if (tr) keep.push(tr);
-    }
-    function entropy(a) { var c = {}, h = 0, j; for (j = 0; j < N; j++) { var b = Math.round(a[j] / BIN); c[b] = (c[b] || 0) + 1; } for (b in c) { var p = c[b] / N; h -= p * Math.log2(p); } return h; }
-    var bits = at.map(entropy);
-    var fin = Array.prototype.slice.call(at[5]).sort(function (a, b) { return a - b; }), lo = fin[Math.floor(N * .03)], hi = fin[Math.floor(N * .97)];
-    var ok = keep.filter(function (p) { var m = Math.max.apply(null, p), n = Math.min.apply(null, p); return m < hi * 1.05 && n > lo * 1.05; });
-    /* skutečná cesta: jedna ze simulovaných, která neskončí u nuly, aby byla v grafu čitelná */
-    var real = ok.slice().sort(function (a, b) { return Math.abs(a[T] - hi * .62) - Math.abs(b[T] - hi * .62); })[0];
-    ok = ok.filter(function (p) { return p !== real; }).slice(0, 46);
-
-    function smooth(p, every, X, Y) {                    // uzly = průměr okolí, mezi nimi Catmullova–Romova křivka
-      var P = [], j, k;
-      for (j = 0; j <= T; j += every) { var s = 0, n = 0, r = Math.min(j, T - j, every / 2 | 0); for (k = j - r; k <= j + r; k++) { s += p[k]; n++; } P.push([X(j), Y(s / n)]); }
-      var d = 'M' + f1(P[0][0]) + ' ' + f1(P[0][1]);
-      for (j = 0; j < P.length - 1; j++) { var a = P[j - 1] || P[j], b = P[j], c = P[j + 1], e = P[j + 2] || c; d += 'C' + f1(b[0] + (c[0] - a[0]) / 6) + ' ' + f1(b[1] + (c[1] - a[1]) / 6) + ' ' + f1(c[0] - (e[0] - b[0]) / 6) + ' ' + f1(c[1] - (e[1] - b[1]) / 6) + ' ' + f1(c[0]) + ' ' + f1(c[1]); }
-      return d;
-    }
-    var pins = [], path, len, W;
-    function build() {
-      W = box.clientWidth; var nar = W < 640, H = nar ? 430 : Math.round(Math.min(640, W * .5)), l = nar ? 8 : 58, r = nar ? 14 : 30, base = H - 58, top = 58;
-      function X(t) { return l + (W - l - r) * t / T; }
-      function Y(v) { return top + (base - 40 - top) * (hi * 1.08 - v) / ((hi - lo) * 1.08); }
-      var g = '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true"><defs><clipPath id="sw"><rect id="swr" x="0" y="0" width="' + W + '" height="' + H + '"/></clipPath></defs>';
-      for (var q = -150; q <= 150; q += 50) if (q > lo * 1.02 && q < hi * 1.04) { g += '<line class="gr" x1="' + l + '" x2="' + (W - r) + '" y1="' + f1(Y(q)) + '" y2="' + f1(Y(q)) + '"/>'; if (!nar) g += '<text x="' + (l - 14) + '" y="' + f1(Y(q) + 4) + '" text-anchor="end">' + (q > 0 ? '+' : q < 0 ? '−' : '') + Math.abs(q) + (q ? '' : ' bp') + '</text>'; }
-      g += '<g clip-path="url(#sw)">'; ok.slice(0, nar ? 24 : 46).forEach(function (p) { g += '<path class="s" d="' + smooth(p, 10, X, Y) + '"/>'; }); g += '</g>';
-      g += '<path class="ax" d="M' + l + ' ' + base + 'H' + (W - r) + '"/>';
-      for (t = 0; t <= T; t += 10) g += '<path class="ax" d="M' + f1(X(t)) + ' ' + base + 'v' + (t % 30 ? -6 : -11) + '"/>';
-      var d = smooth(real, 5, X, Y);
-      g += '<g id="pins"></g><path class="real" d="' + d + '"/><circle id="tip" r="5.5" fill="#f2d544"/></svg>';
-      box.innerHTML = g; path = box.querySelector('.real'); len = path.getTotalLength(); path.style.strokeDasharray = len + ' ' + len;
-      function yAt(x) { var a = 0, b = len, m, p; for (var k = 0; k < 24; k++) { m = (a + b) / 2; p = path.getPointAtLength(m); if (p.x < x) a = m; else b = m; } return [path.getPointAtLength(a).y, a / len]; }
-      var gp = $('pins'); pins = [];
-      HZ.forEach(function (hz, k) {
-        if (nar && (k === 0 || k === 1 || k === 4)) return;
-        var x = X(hz), y = yAt(x), up = y[0] - 30, end = hz === T, an = end ? 'end' : 'middle', dx = end ? 8 : 0;
-        gp.insertAdjacentHTML('beforeend', '<g class="pin"><line x1="' + f1(x) + '" x2="' + f1(x) + '" y1="' + f1(y[0]) + '" y2="' + base + '"/><line style="stroke-dasharray:none" x1="' + f1(x) + '" x2="' + f1(x) + '" y1="' + f1(y[0]) + '" y2="' + f1(up + 7) + '"/><circle class="r" cx="' + f1(x) + '" cy="' + f1(up) + '" r="7"/><text class="v" text-anchor="' + an + '" x="' + f1(x + dx) + '" y="' + f1(up - 20) + '">' + bits[k].toFixed(1) + ' bits</text><text class="t" text-anchor="' + an + '" x="' + f1(x + dx) + '" y="' + (base + 28) + '">' + hz + ' min</text></g>');
-        pins.push([y[1], gp.lastChild]);
-      });
-      last = -1; go();
-    }
-    var last = -1, shown = 0;
-    function go() {
-      if (!path) return;
-      var r = box.getBoundingClientRect(), vh = innerHeight, p = still ? 1 : Math.max(0, Math.min(1, (vh * .74 - r.top) / (r.height * .78)));
-      shown += (p - shown) * (still ? 1 : .16); if (Math.abs(p - shown) < .0006) shown = p;
-      if (shown === last) return; last = shown;
-      path.style.strokeDashoffset = len * (1 - shown); var pt = path.getPointAtLength(len * shown), tip = $('tip'); tip.setAttribute('cx', pt.x); tip.setAttribute('cy', pt.y);
-      pins.forEach(function (n) { n[1].classList.toggle('up', shown >= n[0] - .002); });
-      var sw = still ? 1 : Math.max(0, Math.min(1, (vh * .98 - r.top) / (r.height * .55))); $('swr').setAttribute('width', W * sw);
-    }
-    build(); FIG.paths = go; FIG.rebuildPaths = build;
-  })();
-
-  var w = innerWidth, rt; addEventListener('resize', function () { if (innerWidth === w) return; w = innerWidth; clearTimeout(rt); rt = setTimeout(FIG.rebuildPaths, 140); });
 })();

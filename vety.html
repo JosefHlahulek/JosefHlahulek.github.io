@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Věty z matematické analýzy · Josef Hlahulek</title>
+<meta name="description" content="Věty z matematické analýzy: znění a ke každé interaktivní animace.">
+<meta name="theme-color" content="#0d1018">
+<link rel="preload" href="assets/fonts/lexend-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/theme.css">
+<script>document.documentElement.className = 'js';</script>
+</head>
+<body class="teach vety">
+<div class="top" id="top">
+  <nav class="in" aria-label="Hlavní">
+    <a class="name" href="index.html">Josef Hlahulek</a>
+    <ul class="menu">
+      <li><a href="cviceni.html">Matematická analýza</a></li>
+      <li><a href="index.html">Úvod</a></li>
+    </ul>
+  </nav>
+</div>
+
+<header class="head">
+  <div class="in">
+    <h1 data-words>Věty z matematické analýzy</h1>
+    <p class="sub ln">Znění a interaktivní animace</p>
+  </div>
+</header>
+
+<!-- Nová věta: zkopíruj blok <article class="thm"> … </article>, změň obě id a v souboru assets/vety.js přidej scene('id', …).
+     Vzorce piš mezi dolary, znaménka menší a větší jako \lt a \gt. -->
+<main>
+  <div class="in book">
+    <nav class="toc" aria-label="Obsah"><ol><li><a href="#posloupnosti">Limita posloupnosti</a><ul><li><a href="#v-jednoznacnost-veta">Jednoznačnost limity</a></li><li><a href="#v-omezenost-veta">Omezenost konvergentní posloupnosti</a></li><li><a href="#v-aritmetika-veta">Aritmetika limit</a></li><li><a href="#v-usporadani-veta">Limita a uspořádání</a></li><li><a href="#v-policajti-veta">Věta o dvou policajtech</a></li><li><a href="#v-monotonni-veta">Limita monotónní posloupnosti</a></li><li><a href="#v-podposloupnost-veta">Limita podposloupnosti</a></li><li><a href="#v-bw-veta">Bolzanova–Weierstrassova věta</a></li></ul></li><li><a href="#funkce">Limita a spojitost funkce</a><ul><li><a href="#v-heine-veta">Heineova věta</a></li><li><a href="#v-slozena-veta">Limita složené funkce</a></li><li><a href="#v-mezihodnota-veta">Nabývání mezihodnot (Bolzanova věta)</a></li><li><a href="#v-weierstrass-veta">Weierstrassova věta o extrémech</a></li></ul></li><li><a href="#derivace">Derivace</a><ul><li><a href="#v-derspoj-veta">Derivace a spojitost</a></li><li><a href="#v-fermat-veta">Nutná podmínka lokálního extrému</a></li><li><a href="#v-rolle-veta">Rolleova věta</a></li><li><a href="#v-lagrange-veta">Lagrangeova věta o střední hodnotě</a></li><li><a href="#v-cauchy-veta">Cauchyova věta o střední hodnotě</a></li><li><a href="#v-lhospital-veta">L’Hospitalovo pravidlo</a></li><li><a href="#v-monotonie-veta">Znaménko derivace a monotonie</a></li><li><a href="#v-konvexita-veta">Druhá derivace a konvexita</a></li><li><a href="#v-taylor-veta">Taylorův polynom</a></li></ul></li></ol></nav>
+    <div class="text">
+      <section id="posloupnosti">
+        <h2 data-words>Limita posloupnosti</h2>
+        <article class="thm" id="v-jednoznacnost-veta">
+          <h3>Jednoznačnost limity</h3>
+          <p><b>Věta.</b> Každá posloupnost $(a_n)$ má nejvýše jednu limitu $A\in\mathbb R^*$, kde $\mathbb R^*=\mathbb R\cup\{-\infty,+\infty\}$.</p>
+          <figure class="sc" id="v-jednoznacnost"></figure>
+        </article>
+        <article class="thm" id="v-omezenost-veta">
+          <h3>Omezenost konvergentní posloupnosti</h3>
+          <p><b>Věta.</b> Má-li posloupnost $(a_n)$ vlastní limitu, je omezená: existuje $K\gt0$ tak, že $|a_n|\le K$ pro všechna $n\in\mathbb N$.</p>
+          <figure class="sc" id="v-omezenost"></figure>
+        </article>
+        <article class="thm" id="v-aritmetika-veta">
+          <h3>Aritmetika limit</h3>
+          <p><b>Věta.</b> Nechť $\lim a_n=A\in\mathbb R^*$ a $\lim b_n=B\in\mathbb R^*$. Potom $\lim(a_n+b_n)=A+B$, $\lim a_nb_n=AB$ a, je-li $b_n\neq0$ pro všechna $n$, také $\lim\dfrac{a_n}{b_n}=\dfrac AB$, a to vždy, když má pravá strana smysl.</p>
+          <figure class="sc" id="v-aritmetika"></figure>
+        </article>
+        <article class="thm" id="v-usporadani-veta">
+          <h3>Limita a uspořádání</h3>
+          <p><b>Věta.</b> Nechť $\lim a_n=A\in\mathbb R^*$ a $\lim b_n=B\in\mathbb R^*$.<br>(a) Je-li $A\lt B$, existuje $n_0$ tak, že $a_n\lt b_n$ pro všechna $n\ge n_0$.<br>(b) Existuje-li $n_0$ tak, že $a_n\le b_n$ pro všechna $n\ge n_0$, je $A\le B$.</p>
+          <figure class="sc" id="v-usporadani"></figure>
+        </article>
+        <article class="thm" id="v-policajti-veta">
+          <h3>Věta o dvou policajtech</h3>
+          <p><b>Věta.</b> Nechť existuje $n_0$ tak, že $a_n\le c_n\le b_n$ pro všechna $n\ge n_0$, a nechť $\lim a_n=\lim b_n=A\in\mathbb R$. Potom $\lim c_n=A$.</p>
+          <figure class="sc" id="v-policajti"></figure>
+        </article>
+        <article class="thm" id="v-monotonni-veta">
+          <h3>Limita monotónní posloupnosti</h3>
+          <p><b>Věta.</b> Každá monotónní posloupnost má limitu v $\mathbb R^*$. Je-li $(a_n)$ neklesající, je $\lim a_n=\sup\{a_n;\,n\in\mathbb N\}$. Je-li nerostoucí, je $\lim a_n=\inf\{a_n;\,n\in\mathbb N\}$.</p>
+          <figure class="sc" id="v-monotonni"></figure>
+        </article>
+        <article class="thm" id="v-podposloupnost-veta">
+          <h3>Limita podposloupnosti</h3>
+          <p><b>Věta.</b> Nechť $\lim a_n=A\in\mathbb R^*$ a nechť $n_1\lt n_2\lt\dots$ jsou přirozená čísla. Potom podposloupnost $(a_{n_k})$ má také limitu $A$, tedy $\lim\limits_{k\to\infty}a_{n_k}=A$.</p>
+          <figure class="sc" id="v-podposloupnost"></figure>
+        </article>
+        <article class="thm" id="v-bw-veta">
+          <h3>Bolzanova–Weierstrassova věta</h3>
+          <p><b>Věta.</b> Z každé omezené posloupnosti lze vybrat konvergentní podposloupnost.</p>
+          <figure class="sc" id="v-bw"></figure>
+        </article>
+      </section>
+
+      <section id="funkce">
+        <h2 data-words>Limita a spojitost funkce</h2>
+        <article class="thm" id="v-heine-veta">
+          <h3>Heineova věta</h3>
+          <p><b>Věta.</b> Nechť $f$ je definovaná na nějakém prstencovém okolí bodu $a\in\mathbb R^*$ a $A\in\mathbb R^*$. Potom $\lim\limits_{x\to a}f(x)=A$ právě tehdy, když pro každou posloupnost $(x_n)$ s vlastnostmi $x_n\in D(f)$, $x_n\neq a$ pro všechna $n$ a $\lim x_n=a$ platí $\lim f(x_n)=A$.</p>
+          <figure class="sc" id="v-heine"></figure>
+        </article>
+        <article class="thm" id="v-slozena-veta">
+          <h3>Limita složené funkce</h3>
+          <p><b>Věta.</b> Nechť $\lim\limits_{x\to a}g(x)=A$ a $\lim\limits_{y\to A}f(y)=B$. Platí-li aspoň jedna z podmínek<br>(S) $f$ je spojitá v $A$,<br>(P) $\exists\,\eta\gt0\ \forall x\in P(a,\eta):\ g(x)\neq A$,<br>potom $\lim\limits_{x\to a}f(g(x))=B$. Zde $P(a,\eta)$ je prstencové okolí bodu $a$.</p>
+          <figure class="sc" id="v-slozena"></figure>
+          <p class="more"><a class="txtlink" href="animace/limita-slozene-funkce.html">Podrobná krokovaná animace k této větě</a></p>
+        </article>
+        <article class="thm" id="v-mezihodnota-veta">
+          <h3>Nabývání mezihodnot (Bolzanova věta)</h3>
+          <p><b>Věta.</b> Nechť $f$ je spojitá na intervalu $[a,b]$ a číslo $d$ leží mezi $f(a)$ a $f(b)$. Potom existuje $c\in[a,b]$ tak, že $f(c)=d$.</p>
+          <figure class="sc" id="v-mezihodnota"></figure>
+        </article>
+        <article class="thm" id="v-weierstrass-veta">
+          <h3>Weierstrassova věta o extrémech</h3>
+          <p><b>Věta.</b> Nechť $f$ je spojitá na uzavřeném omezeném intervalu $[a,b]$. Potom $f$ nabývá na $[a,b]$ svého maxima i minima.</p>
+          <figure class="sc" id="v-weierstrass"></figure>
+        </article>
+      </section>
+
+      <section id="derivace">
+        <h2 data-words>Derivace</h2>
+        <article class="thm" id="v-derspoj-veta">
+          <h3>Derivace a spojitost</h3>
+          <p><b>Věta.</b> Má-li funkce $f$ v bodě $a\in\mathbb R$ vlastní derivaci, je v bodě $a$ spojitá.</p>
+          <figure class="sc" id="v-derspoj"></figure>
+        </article>
+        <article class="thm" id="v-fermat-veta">
+          <h3>Nutná podmínka lokálního extrému</h3>
+          <p><b>Věta.</b> Má-li funkce $f$ v bodě $a\in\mathbb R$ lokální extrém, potom $f'(a)$ neexistuje, nebo $f'(a)=0$.</p>
+          <figure class="sc" id="v-fermat"></figure>
+        </article>
+        <article class="thm" id="v-rolle-veta">
+          <h3>Rolleova věta</h3>
+          <p><b>Věta.</b> Nechť $f$ je spojitá na $[a,b]$, má derivaci v každém bodě $(a,b)$ a $f(a)=f(b)$. Potom existuje $\xi\in(a,b)$ tak, že $f'(\xi)=0$.</p>
+          <figure class="sc" id="v-rolle"></figure>
+        </article>
+        <article class="thm" id="v-lagrange-veta">
+          <h3>Lagrangeova věta o střední hodnotě</h3>
+          <p><b>Věta.</b> Nechť $f$ je spojitá na $[a,b]$ a má derivaci v každém bodě $(a,b)$. Potom existuje $\xi\in(a,b)$ tak, že $f'(\xi)=\dfrac{f(b)-f(a)}{b-a}$.</p>
+          <figure class="sc" id="v-lagrange"></figure>
+        </article>
+        <article class="thm" id="v-cauchy-veta">
+          <h3>Cauchyova věta o střední hodnotě</h3>
+          <p><b>Věta.</b> Nechť $f$ a $g$ jsou spojité na $[a,b]$, $f$ má v každém bodě $(a,b)$ derivaci a $g$ tam má vlastní nenulovou derivaci. Potom existuje $\xi\in(a,b)$ tak, že $\dfrac{f(b)-f(a)}{g(b)-g(a)}=\dfrac{f'(\xi)}{g'(\xi)}$.</p>
+          <figure class="sc" id="v-cauchy"></figure>
+        </article>
+        <article class="thm" id="v-lhospital-veta">
+          <h3>L’Hospitalovo pravidlo</h3>
+          <p><b>Věta.</b> Nechť $a\in\mathbb R^*$, funkce $f$, $g$ mají na nějakém prstencovém okolí bodu $a$ vlastní derivace, $g'\neq0$ na tomto okolí a existuje $\lim\limits_{x\to a}\dfrac{f'(x)}{g'(x)}=A\in\mathbb R^*$. Je-li $\lim\limits_{x\to a}f(x)=\lim\limits_{x\to a}g(x)=0$, nebo $\lim\limits_{x\to a}|g(x)|=+\infty$, potom $\lim\limits_{x\to a}\dfrac{f(x)}{g(x)}=A$.</p>
+          <figure class="sc" id="v-lhospital"></figure>
+        </article>
+        <article class="thm" id="v-monotonie-veta">
+          <h3>Znaménko derivace a monotonie</h3>
+          <p><b>Věta.</b> Nechť $f$ je spojitá na intervalu $I$ a má derivaci v každém jeho vnitřním bodě. Je-li $f'(x)\gt0$ ve všech vnitřních bodech, je $f$ na $I$ rostoucí. Je-li tam $f'(x)\lt0$, je $f$ na $I$ klesající.</p>
+          <figure class="sc" id="v-monotonie"></figure>
+        </article>
+        <article class="thm" id="v-konvexita-veta">
+          <h3>Druhá derivace a konvexita</h3>
+          <p><b>Věta.</b> Nechť $f$ má na otevřeném intervalu $I$ vlastní druhou derivaci. Je-li $f''(x)\gt0$ pro všechna $x\in I$, je $f$ na $I$ ryze konvexní. Je-li $f''(x)\lt0$ pro všechna $x\in I$, je $f$ na $I$ ryze konkávní.</p>
+          <figure class="sc" id="v-konvexita"></figure>
+        </article>
+        <article class="thm" id="v-taylor-veta">
+          <h3>Taylorův polynom</h3>
+          <p><b>Věta.</b> Nechť $n\in\mathbb N$ a $f$ má v bodě $a\in\mathbb R$ vlastní $n$-tou derivaci. Potom $T_n(x)=\sum\limits_{k=0}^n\dfrac{f^{(k)}(a)}{k!}(x-a)^k$ je jediný polynom stupně nejvýše $n$, pro který $\lim\limits_{x\to a}\dfrac{f(x)-T_n(x)}{(x-a)^n}=0$.</p>
+          <figure class="sc" id="v-taylor"></figure>
+        </article>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="in">
+    <span>© <span id="y"></span> Josef Hlahulek</span>
+    <a class="txtlink" href="cviceni.html">Zpět na cvičení</a>
+  </div>
+</footer>
+
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/vety.js"></script>
+<script src="assets/motion.js"></script>
+</body>
+</html>

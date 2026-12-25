@@ -18,5 +18,10 @@
     if (i === cur) return; cur = i; spot.style.opacity = i < 0 ? 0 : 1;
     if (i >= 0) { var a = links[i]; spot.style.transform = 'translateX(' + (a.offsetLeft + a.offsetWidth / 2) + 'px)'; }
   }
+  var toc = [].slice.call(document.querySelectorAll('.toc ul a'));                 // obsah stránky s větami
+  if (toc.length) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) toc.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); }); }); }, { rootMargin: '-30% 0px -60% 0px' });
+    toc.forEach(function (a) { io.observe(document.querySelector(a.getAttribute('href'))); });
+  }
   addEventListener('scroll', tick, { passive: true }); addEventListener('resize', function () { cur = -2; tick(); }); tick();
 })();

@@ -5,82 +5,119 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Josef Hlahulek</title>
 <meta name="description" content="Josef Hlahulek — Mathematics and Finance. Charles University, Prague.">
-<meta name="theme-color" content="#f6f5f1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+<meta name="theme-color" content="#080b12">
+<link rel="preload" href="assets/fonts/geologica-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/home.css">
+<script>document.documentElement.className = 'js';</script>
 </head>
 <body>
-<canvas id="bg" data-style="candles" aria-hidden="true"></canvas>
+<div id="progress" aria-hidden="true"></div>
 
-<div class="page">
-  <nav>
-    <div class="wrap">
-      <a class="logo" href="#top">Josef Hlahulek</a>
-      <ul>
-        <li><a href="#research">Research</a></li>
-        <li><a href="#club">Quant Club</a></li>
-        <li><a href="cviceni.html">Teaching</a></li>
+<div class="top" id="top">
+  <nav class="in" aria-label="Main">
+    <a class="name" href="#start">Josef Hlahulek</a>
+    <ul class="menu">
+      <li><a href="#research">Research</a></li>
+      <li><a href="#club">Quant Club</a></li>
+      <li><a href="#teaching">Teaching</a></li>
+      <li id="spot" aria-hidden="true"></li>
+    </ul>
+  </nav>
+</div>
+
+<header class="hero" id="start">
+  <div class="mesh" id="mesh" aria-hidden="true">
+    <i class="sig" style="top:176px;left:352px"></i>
+    <i class="sig" style="top:352px;left:704px;animation-delay:-5.4s"></i>
+    <i class="sig v" style="top:88px;left:880px;animation-delay:-2.6s"></i>
+    <i class="sig v" style="top:176px;left:264px;animation-delay:-7.1s"></i>
+  </div>
+  <canvas id="ridge" role="img" aria-label="Dotted surface: the distribution of simulated returns as it changes over time"></canvas>
+  <div id="axis" aria-hidden="true"></div>
+  <div class="in say">
+    <h1 data-words>Markets speak two languages: mathematics and human emotions.</h1>
+    <p class="ln" style="--d:520ms">I study Economics and Mathematics at Charles University in Prague. Now and then I like to play video games or chess.</p>
+    <div class="go ln" style="--d:640ms">
+      <a class="lnk" href="#research">Current research</a>
+      <a class="lnk" href="https://github.com/JosefHlahulek">GitHub</a>
+    </div>
+  </div>
+  <div class="tape" aria-label="Live indicators of the simulated series">
+    <div class="in">
+      <span class="what" data-decode>Distribution of simulated returns, GARCH(1,1). The yellow line is now.</span>
+      <span>Price<b id="i-p">–</b></span>
+      <span>Return<b id="i-r">–</b></span>
+      <span>Volatility<b id="i-s">–</b></span>
+      <span class="o1">VaR 95%<b id="i-v">–</b></span>
+      <span class="o1 o2">Max drawdown<b id="i-d">–</b></span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="research">
+    <div class="in">
+      <div class="pair">
+        <h2 data-words>Information-theoretic limits of intraday return predictability</h2>
+        <div>
+          <p class="ln">Bachelor thesis, in progress. Before any model is fitted, how much of the next move can be known at all?</p>
+          <p class="ln" style="--d:120ms"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false">(</mo><mi>X</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><msub><mo>∑</mo><mi>x</mi></msub><mi>p</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mtext> </mtext><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mi>p</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">H(X)=-\sum_x p(x)\,\log_2 p(x)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.08125em;">H</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0497em;vertical-align:-0.2997em;"></span><span class="mord">−</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.0017em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2997em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">p</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop"><span class="mop">lo<span style="margin-right:0.01389em;">g</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.207em;"><span style="top:-2.4559em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2441em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">p</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span></span></span></span></p>
+        </div>
+      </div>
+      <div class="fig" id="paths" role="img" aria-label="Many simulated price paths drawn as dashed lines, one highlighted path and the entropy of the price at six horizons"></div>
+      <p class="cap">Dashed lines are simulated futures of one price; the yellow one is the future that happened. The numbers are the entropy of the price at each horizon, estimated from 2,000 simulated paths with the price rounded to 5 basis points. The further ahead, the more bits are missing.</p>
+    </div>
+  </section>
+
+  <section id="club" class="club">
+    <div class="in">
+      <div class="txt">
+        <h2 data-words>Prague Quant Club</h2>
+        <p class="ln">A student community I founded that connects students of the economics and mathematics faculties with quantitative finance and the firms working in it.</p>
+        <p class="ln" style="--d:120ms">Choose a subject to see where it is used.</p>
+        <ul class="key ln" style="--d:200ms">
+          <li><i style="background:var(--math)"></i>Mathematics</li>
+          <li><i style="background:var(--econ)"></i>Economics</li>
+          <li><i style="background:var(--now)"></i>Quantitative finance</li>
+        </ul>
+      </div>
+      <div id="arcs"></div>
+    </div>
+  </section>
+
+  <section id="teaching">
+    <div class="in">
+      <div class="pair">
+        <h2 data-words>Teaching mathematical analysis</h2>
+        <div>
+          <p class="ln">Voluntary exercise sessions for students of IES FSV. Fridays at 15:30, Opletalova, room 109. The notes and materials are in Czech.</p>
+        </div>
+      </div>
+      <div class="year" id="year">
+        <div id="ring"></div>
+        <canvas id="ball" aria-hidden="true"></canvas>
+        <div class="card" id="card" aria-live="polite" lang="cs"></div>
+      </div>
+      <ul class="rooms" lang="cs">
+        <li><a href="cviceni.html">Matematická analýza<span>Animace, rady a záznamy z dobrovolných cvičení.</span></a></li>
+        <li><a href="numericka-matematika.html">Numerická matematika<span>Materiály a animace k numerické matematice.</span></a></li>
+        <li><a href="linearni-algebra.html">Lineární algebra<span>Soustava rovnic jako sloupce matice a natažení roviny.</span></a></li>
       </ul>
     </div>
-  </nav>
+  </section>
+</main>
 
-  <header class="hero" id="top">
-    <div class="wrap">
-      <h1 class="rv">Markets speak two languages: <em>mathematics</em> and <em>human emotions.</em></h1>
-      <p class="lead rv">I study Economics and Mathematics at Charles University in Prague. Now and then I like to play video games or chess.</p>
-      <div class="links rv">
-        <a href="#research">Current research</a>
-        <a href="https://github.com/JosefHlahulek">GitHub</a>
-      </div>
-    </div>
-  </header>
-
-  <main class="wrap">
-
-    <section class="row" id="research">
-      <div class="k rv">Research</div>
-      <div>
-        <p class="paper rv">Information-theoretic limits of intraday return predictability</p>
-        <p class="muted rv">Bachelor thesis, in progress. Before any model is fitted, how much of the next move can be known at all?</p>
-        <p class="rv"><span class="formula">H(X) = −Σ p(x) log p(x)</span></p>
-      </div>
-    </section>
-
-    <section class="row" id="club">
-      <div class="k rv">Quant Club</div>
-      <div>
-        <h2 class="rv">Prague Quant Club</h2>
-        <p class="muted rv">A student community I founded that connects students of the economics and mathematics faculties with quantitative finance and the firms working in it.</p>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <div class="wrap">
-      <span>© <span id="y"></span> Josef Hlahulek</span>
-      <a href="https://github.com/JosefHlahulek">GitHub</a>
-    </div>
-  </footer>
-</div>
-
-<div id="ticker" aria-label="Live indicators of the simulated series">
-  <div class="wrap">
-    <span class="tag">Simulated · GARCH(1,1)</span>
-    <span class="m">Price <b id="i-p">—</b></span>
-    <span class="m">Δ <b id="i-r">—</b></span>
-    <span class="m opt2">Vol <b id="i-vol">—</b></span>
-    <span class="m">σ̂ <b id="i-s">—</b></span>
-    <span class="m opt2">EWMA <b id="i-e">—</b></span>
-    <span class="m opt">VaR95 <b id="i-v">—</b></span>
-    <span class="m opt">H(sign) <b id="i-h">—</b></span>
-    <span class="m opt">MaxDD <b id="i-d">—</b></span>
+<footer>
+  <div class="in">
+    <span>© <span id="y"></span> Josef Hlahulek</span>
+    <a class="lnk" href="https://github.com/JosefHlahulek">GitHub</a>
   </div>
-</div>
+</footer>
+<div id="cur" aria-hidden="true"><i></i></div>
 
-<script src="assets/site.js"></script>
-<script src="assets/market.js"></script>
+<script src="assets/ridge.js"></script>
+<script src="assets/figures.js"></script>
+<script src="assets/motion.js"></script>
 </body>
 </html>

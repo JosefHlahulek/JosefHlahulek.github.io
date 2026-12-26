@@ -270,7 +270,7 @@
     var rt = rot();
     if (rt && Math.abs(rt.th) > 1e-6) {
       var cc1 = ap(M, 1, 0), tht = Math.atan2(cc1[1], cc1[0]), rr = 0.2 * R;
-      g += arc(rr, tht, '#ffffff');
+      g += arc(rr, tht, '#f0873a');
       g += '<line x1="' + f1(X(0)) + '" y1="' + f1(Y(0)) + '" x2="' + f1(X(0.3 * R)) + '" y2="' + f1(Y(0)) + '" stroke="' + MUTED + '" stroke-width="1" stroke-dasharray="4 4"/>';
     }
     g += '</g>' + frame();

@@ -43,6 +43,7 @@
     svg = box.firstChild; say = box.children[1]; var row = box.children[2];
     (o.c || []).forEach(function (c) {
       v[c.k] = c.v;
+      if (c.b) { var nb = document.createElement('button'); nb.type = 'button'; nb.className = 'dalsi'; nb.textContent = c.b; nb.onclick = function () { stop(); set(c.k, v[c.k] + 1); }; row.appendChild(nb); ctl[c.k] = { c: c, up: function () {} }; return; }
       if (c.o) {
         var w = document.createElement('div'); w.className = 'pick'; w.setAttribute('role', 'group');
         c.o.forEach(function (q) { var b = document.createElement('button'); b.type = 'button'; b.onclick = function () { stop(); set(c.k, q[0]); }; w.appendChild(b); q.b = b; });

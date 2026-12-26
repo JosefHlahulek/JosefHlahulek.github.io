@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pravděpodobnostní rozdělení · Josef Hlahulek</title>
+<meta name="description" content="Normální, Studentovo, Cauchyho, Laplaceovo, exponenciální a gama rozdělení: hustota, odvození, vlastnosti a interaktivní grafy.">
+<meta name="theme-color" content="#0d1018">
+<link rel="preload" href="assets/fonts/lexend-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/theme.css?v=4b6d19d4">
+<script>document.documentElement.className = 'js';</script>
+</head>
+<body class="teach">
+<div class="top" id="top">
+  <nav class="in" aria-label="Hlavní">
+    <a class="name" href="index.html">Josef Hlahulek</a>
+    <ul class="menu">
+      <li><a href="pravdepodobnost.html">Pravděpodobnost</a></li>
+      <li><a href="index.html">Úvod</a></li>
+    </ul>
+  </nav>
+</div>
+
+<header class="head">
+  <div class="in">
+    <h1 data-words>Pravděpodobnostní rozdělení</h1>
+    <p class="sub ln">Hustoty, odvození, vlastnosti a interaktivní grafy</p>
+  </div>
+</header>
+
+<!-- Vzorce piš mezi dolary, znaménka menší a větší jako \lt a \gt. Graf k <figure class="sc" id="…"> je v souboru assets/rozdeleni.js pod stejným id. -->
+<main>
+  <div class="in book">
+    <button class="where" type="button" aria-expanded="false" aria-controls="obsah"><span></span><b>Obsah</b></button>
+    <nav class="toc plain" id="obsah" aria-label="Obsah"><ol><li><a href="#normalni">Normální rozdělení</a><ul><li><a href="#n-h"><span>hustota</span></a></li><li><a href="#n-v"><span>vlastnosti</span></a></li></ul></li><li><a href="#studentovo">Studentovo rozdělení</a><ul><li><a href="#t-h"><span>hustota</span></a></li><li><a href="#t-o"><span>odvození</span></a></li><li><a href="#t-v"><span>vlastnosti a těžké chvosty</span></a></li></ul></li><li><a href="#cauchyho">Cauchyho rozdělení</a><ul><li><a href="#c-h"><span>hustota</span></a></li><li><a href="#c-o"><span>odvození</span></a></li><li><a href="#c-v"><span>vlastnosti a těžké chvosty</span></a></li></ul></li><li><a href="#laplaceovo">Laplaceovo rozdělení</a><ul><li><a href="#l-h"><span>hustota</span></a></li><li><a href="#l-o"><span>odvození</span></a></li><li><a href="#l-v"><span>vlastnosti a chvosty</span></a></li></ul></li><li><a href="#exponencialni">Exponenciální rozdělení</a><ul><li><a href="#e-h"><span>hustota</span></a></li><li><a href="#e-o"><span>odvození</span></a></li><li><a href="#e-v"><span>vlastnosti</span></a></li></ul></li><li><a href="#gama">Gama rozdělení</a><ul><li><a href="#g-h"><span>hustota</span></a></li><li><a href="#g-o"><span>odvození</span></a></li><li><a href="#g-v"><span>vlastnosti</span></a></li></ul></li></ol></nav>
+    <div class="text">
+      <section id="normalni">
+        <h2 data-words>Normální rozdělení</h2>
+        <article class="thm" id="n-h">
+          <h3>Hustota</h3>
+          <p>Náhodná veličina $X$ má normální rozdělení s parametry $\mu\in\mathbb R$ a $\sigma^2\gt0$, značíme $X\sim N(\mu,\sigma^2)$, jestliže má hustotu</p>
+          <p class="eqn">$f(x)=\dfrac1{\sqrt{2\pi\sigma^2}}\,e^{-(x-\mu)^2/(2\sigma^2)},\quad x\in\mathbb R$.</p>
+          <p>Parametr $\mu$ je střední hodnota a $\sigma^2$ rozptyl: $\mathsf EX=\mu$, $\operatorname{var}X=\sigma^2$. Číslo $\sigma\gt0$ je směrodatná odchylka. Pro $\mu=0$ a $\sigma^2=1$ jde o normované normální rozdělení $N(0,1)$, jeho distribuční funkci značíme $\Phi$.</p>
+          <figure class="sc" id="n-hustota"></figure>
+        </article>
+        <article class="thm" id="n-v">
+          <h3>Vlastnosti</h3>
+          <p class="it od"><i>•</i>Hustota je souměrná podle přímky $x=\mu$, v bodě $\mu$ má maximum a v bodech $\mu-\sigma$ a $\mu+\sigma$ inflexní body.</p>
+          <p class="it od"><i>•</i>Pro $c\neq0$ a $d\in\mathbb R$ je $cX+d\sim N(c\mu+d,\,c^2\sigma^2)$. Speciálně $\frac{X-\mu}\sigma\sim N(0,1)$.</p>
+          <p class="it od"><i>•</i>Jsou-li $X\sim N(\mu_1,\sigma_1^2)$ a $Y\sim N(\mu_2,\sigma_2^2)$ nezávislé, pak $X+Y\sim N(\mu_1+\mu_2,\,\sigma_1^2+\sigma_2^2)$.</p>
+          <p class="it od"><i>•</i>Pravděpodobnost $P(|X-\mu|\lt k\sigma)=2\Phi(k)-1$ nezávisí na $\mu$ ani na $\sigma$. Pro $k=1,2,3$ je to přibližně $0{,}683$, $0{,}954$ a $0{,}997$.</p>
+          <figure class="sc" id="n-sigma"></figure>
+        </article>
+      </section>
+      <section id="studentovo">
+        <h2 data-words>Studentovo rozdělení</h2>
+        <article class="thm" id="t-h">
+          <h3>Hustota</h3>
+          <p>Nechť $X\sim N(0,1)$ a $Y\sim\chi^2_n$ jsou nezávislé, kde $\chi^2_n$ je rozdělení součtu čtverců $n$ nezávislých veličin s rozdělením $N(0,1)$. Rozdělení veličiny</p>
+          <p class="eqn">$T=\dfrac X{\sqrt{Y/n}}$</p>
+          <p>se nazývá Studentovo $t$-rozdělení o $n$ stupních volnosti, značíme $T\sim t_n$. Má hustotu</p>
+          <p class="eqn"><span>$h_n(t)=\dfrac{\Gamma\left(\frac{n+1}2\right)}{\sqrt{\pi n}\;\Gamma\left(\frac n2\right)}\left(1+\dfrac{t^2}n\right)^{-(n+1)/2}$,</span> &ensp; <span>$t\in\mathbb R$,</span></p>
+          <p>kde $\Gamma(p)=\int_0^\infty x^{p-1}e^{-x}\,dx$, $p\gt0$, je gama funkce.</p>
+          <p>Setkáme se s ním při odhadu střední hodnoty. Jsou-li $X_1,\dots,X_n$, $n\ge2$, nezávislé s rozdělením $N(\mu,\sigma^2)$, $\bar X_n$ jejich výběrový průměr a $S_n^2$ výběrový rozptyl, pak $\sqrt n\,\frac{\bar X_n-\mu}{S_n}\sim t_{n-1}$.</p>
+          <figure class="sc" id="t-hustota"></figure>
+        </article>
+        <article class="thm" id="t-o">
+          <h3>Odvození</h3>
+          <p class="cor"><b>Hustoty $X$ a $Y$.</b> Veličina $X$ má hustotu $\varphi(x)=\frac1{\sqrt{2\pi}}e^{-x^2/2}$ a veličina $Y$ hustotu</p>
+          <p class="eqn">$g_n(y)=\dfrac{y^{n/2-1}\,e^{-y/2}}{2^{n/2}\,\Gamma\left(\frac n2\right)},\quad y\gt0$.</p>
+          <p>Protože jsou nezávislé, má vektor $(X,Y)$ hustotu $\varphi(x)\,g_n(y)$.</p>
+          <p class="cor"><b>Transformace.</b> Od $(X,Y)$ přejdeme k $(T,Y)$. Z $t=x/\sqrt{y/n}$ dostaneme $x=t\sqrt{y/n}$, druhá složka se nemění. Jacobián tohoto zobrazení je $\sqrt{y/n}$, a proto</p>
+          <p class="eqn"><span>$f_{(T,Y)}(t,y)=\underbrace{\sqrt{\tfrac yn}\;\varphi\!\left(t\sqrt{\tfrac yn}\right)}_{\text{hustota }N(0,\,n/y)}\cdot\;g_n(y)$,</span> &ensp; <span>$t\in\mathbb R,\ y\gt0$.</span></p>
+          <p>Pro pevné $Y=y$ má tedy $T$ normální rozdělení s rozptylem $\frac ny$.</p>
+          <figure class="sc" id="t-pevne"></figure>
+          <p class="cor"><b>Marginální hustota.</b> Hustotu samotného $T$ dostaneme integrací přes $y$:</p>
+          <p class="eqn">$h_n(t)=\displaystyle\int_0^\infty\sqrt{\tfrac yn}\;\varphi\!\left(t\sqrt{\tfrac yn}\right)g_n(y)\,dy$.</p>
+          <p>Je to průměr hustot $N(0,\frac ny)$ přes všechna $y$, vážený hustotou $g_n(y)$.</p>
+          <figure class="sc" id="t-prumer"></figure>
+          <p class="cor"><b>Výpočet integrálu.</b> Dosadíme za $\varphi$ a $g_n$ a mocniny $y$ spojíme:</p>
+          <p class="eqn"><span>$h_n(t)=$</span> <span>$\dfrac1{\sqrt{2\pi n}\;2^{n/2}\,\Gamma\left(\frac n2\right)}\displaystyle\int_0^\infty y^{(n+1)/2-1}\,e^{-\frac y2\left(1+\frac{t^2}n\right)}\,dy$.</span></p>
+          <p>Pro $a,p\gt0$ dává substituce $x=ay$ vzorec $\int_0^\infty y^{p-1}e^{-ay}\,dy=\frac{\Gamma(p)}{a^p}$. Použijeme ho pro $p=\frac{n+1}2$ a $a=\frac12\left(1+\frac{t^2}n\right)$:</p>
+          <p class="eqn"><span>$h_n(t)=\dfrac{\Gamma\left(\frac{n+1}2\right)}{\sqrt{2\pi n}\;2^{n/2}\,\Gamma\left(\frac n2\right)}$</span> <span>$\cdot\;2^{(n+1)/2}\left(1+\dfrac{t^2}n\right)^{-(n+1)/2}$.</span></p>
+          <p>Protože $2^{(n+1)/2}=\sqrt2\cdot2^{n/2}$, mocniny dvojky se zkrátí a zbude hustota $t_n$.</p>
+        </article>
+        <article class="thm" id="t-v">
+          <h3>Vlastnosti a těžké chvosty</h3>
+          <p class="it od"><i>•</i>Hustota je sudá, medián je $0$. Střední hodnota existuje jen pro $n\ge2$ a je $\mathsf ET=0$.</p>
+          <p class="it od"><i>•</i>Pro $n\ge3$ je $\operatorname{var}T=\frac n{n-2}$, pro $n=2$ je $\operatorname{var}T=+\infty$. Obecně $\mathsf E|T|^k\lt\infty$, právě když $k\lt n$.</p>
+          <p class="it od"><i>•</i>Pro $n\to\infty$ je $\left(1+\frac{t^2}n\right)^{-(n+1)/2}\to e^{-t^2/2}$ a $h_n(t)\to\varphi(t)$: pro velká $n$ je $t_n$ blízko $N(0,1)$.</p>
+          <p class="it od"><i>•</i>Těžké chvosty: pro $|t|\to\infty$ klesá $h_n(t)$ jen jako mocnina $|t|^{-(n+1)}$, kdežto $\varphi(t)$ jako $e^{-t^2/2}$. Hodnoty daleko od nuly jsou proto mnohem pravděpodobnější než u normálního rozdělení, a to tím víc, čím menší je $n$.</p>
+          <figure class="sc" id="t-chvosty"></figure>
+          <p>Stejný rozdíl je vidět na nasimulovaných hodnotách.</p>
+          <figure class="sc" id="t-vyber"></figure>
+        </article>
+      </section>
+      <section id="cauchyho">
+        <h2 data-words>Cauchyho rozdělení</h2>
+        <article class="thm" id="c-h">
+          <h3>Hustota</h3>
+          <p>Náhodná veličina $X$ má Cauchyho rozdělení s parametry $a\in\mathbb R$ a $b\gt0$, značíme $X\sim C(a,b)$, jestliže má hustotu</p>
+          <p class="eqn">$f(x)=\dfrac1\pi\cdot\dfrac b{b^2+(x-a)^2},\quad x\in\mathbb R$.</p>
+          <p>Číslo $a$ určuje polohu a $b$ měřítko. Distribuční funkce je $F(x)=\frac12+\frac1\pi\operatorname{arctg}\frac{x-a}b$.</p>
+          <figure class="sc" id="c-hustota"></figure>
+        </article>
+        <article class="thm" id="c-o">
+          <h3>Odvození</h3>
+          <p>Z bodu $[a,b]$ ve výšce $b$ nad osou $x$ vyšleme k ose paprsek. Úhel $U$, který svírá se svislicí, má rovnoměrné rozdělení na $(-\frac\pi2,\frac\pi2)$. Hledáme rozdělení bodu $X$, ve kterém paprsek osu protne. Z pravoúhlého trojúhelníku je</p>
+          <p class="eqn">$X=a+b\operatorname{tg}U$.</p>
+          <figure class="sc" id="c-uhel"></figure>
+          <p class="cor"><b>Distribuční funkce.</b> Funkce $\operatorname{tg}$ je na $(-\frac\pi2,\frac\pi2)$ rostoucí, a proto</p>
+          <p class="eqn"><span>$F(x)=P(a+b\operatorname{tg}U\le x)$</span> <span>$=P\left(U\le\operatorname{arctg}\dfrac{x-a}b\right)$</span> <span>$=\dfrac1\pi\left(\operatorname{arctg}\dfrac{x-a}b+\dfrac\pi2\right)$.</span></p>
+          <p class="cor"><b>Hustota.</b> Derivací podle $x$ dostaneme</p>
+          <p class="eqn"><span>$f(x)=F'(x)=\dfrac1\pi\cdot\dfrac1{1+\left(\frac{x-a}b\right)^2}\cdot\dfrac1b$</span> <span>$=\dfrac1\pi\cdot\dfrac b{b^2+(x-a)^2}$.</span></p>
+          <figure class="sc" id="c-paprsky"></figure>
+        </article>
+        <article class="thm" id="c-v">
+          <h3>Vlastnosti a těžké chvosty</h3>
+          <p class="it od"><i>•</i>Hustota je souměrná podle přímky $x=a$. Medián je $a$, dolní kvartil $a-b$ a horní kvartil $a+b$.</p>
+          <p class="it od"><i>•</i>$C(0,1)=t_1$. Je to také rozdělení podílu dvou nezávislých veličin s rozdělením $N(0,1)$.</p>
+          <p class="it od"><i>•</i>Těžké chvosty: pro velká $c$ je $P(|X-a|\gt c)\doteq\frac{2b}{\pi c}$. Pravděpodobnost klesá jen jako $\frac1c$.</p>
+          <figure class="sc" id="c-chvosty"></figure>
+          <p class="it od"><i>•</i>Střední hodnota neexistuje. Pro $C(0,1)$ je $\int_0^K x f(x)\,dx=\frac1{2\pi}\log(1+K^2)\to+\infty$ pro $K\to+\infty$, a stejně tak na záporné poloose. Neexistuje tedy ani rozptyl.</p>
+          <p class="it od"><i>•</i>Jsou-li $X_1,\dots,X_n$ nezávislé s rozdělením $C(a,b)$, má jejich průměr $\bar X_n$ opět rozdělení $C(a,b)$. Průměr se s rostoucím $n$ neustálí, předpoklad zákona velkých čísel (existence střední hodnoty) není splněn.</p>
+          <figure class="sc" id="c-prumer"></figure>
+        </article>
+      </section>
+      <section id="laplaceovo">
+        <h2 data-words>Laplaceovo rozdělení</h2>
+        <article class="thm" id="l-h">
+          <h3>Hustota</h3>
+          <p>Náhodná veličina $X$ má Laplaceovo rozdělení s parametry $a\in\mathbb R$ a $b\gt0$, značíme $X\sim La(a,b)$, jestliže má hustotu</p>
+          <p class="eqn">$f(x)=\dfrac1{2b}\,e^{-|x-a|/b},\quad x\in\mathbb R$.</p>
+          <p>Číslo $a$ je střední hodnota a $b$ určuje měřítko.</p>
+          <figure class="sc" id="l-hustota"></figure>
+        </article>
+        <article class="thm" id="l-o">
+          <h3>Odvození</h3>
+          <p>Laplaceovo rozdělení má rozdíl dvou nezávislých veličin se stejným exponenciálním rozdělením. Nechť $U$ a $V$ jsou nezávislé a obě mají hustotu $\frac1be^{-u/b}$ pro $u\gt0$. Hledáme hustotu veličiny $X=U-V$.</p>
+          <p class="cor"><b>Pro $x\ge0$</b> nastane $U-V=x$, právě když $U=x+v$ a $V=v$ pro nějaké $v\gt0$. Hustota $X$ je proto</p>
+          <p class="eqn"><span>$f(x)=\displaystyle\int_0^\infty\dfrac1b\,e^{-(x+v)/b}\cdot\dfrac1b\,e^{-v/b}\,dv$</span> <span>$=\dfrac1{b^2}\,e^{-x/b}\displaystyle\int_0^\infty e^{-2v/b}\,dv$</span> <span>$=\dfrac1{b^2}\,e^{-x/b}\cdot\dfrac b2=\dfrac1{2b}\,e^{-x/b}$.</span></p>
+          <p class="cor"><b>Pro $x\lt0$</b> využijeme, že $U-V$ a $V-U$ mají stejné rozdělení. Hustota je tedy sudá a dohromady</p>
+          <p class="eqn">$f(x)=\dfrac1{2b}\,e^{-|x|/b},\quad x\in\mathbb R$.</p>
+          <p>To je $La(0,b)$. Veličina $a+U-V$ má rozdělení $La(a,b)$.</p>
+          <figure class="sc" id="l-rozdil"></figure>
+        </article>
+        <article class="thm" id="l-v">
+          <h3>Vlastnosti a chvosty</h3>
+          <p class="it od"><i>•</i>Střední hodnota i medián jsou $a$, rozptyl je $\operatorname{var}X=2b^2$.</p>
+          <p class="it od"><i>•</i>Veličina $|X-a|$ má exponenciální rozdělení $\mathrm{Exp}(\frac1b)$, a proto $P(|X-a|\gt c)=e^{-c/b}$ pro $c\ge0$.</p>
+          <p class="it od"><i>•</i>Hustota má v bodě $a$ hrot, derivace v něm neexistuje: jednostranné derivace jsou $\pm\frac1{2b^2}$.</p>
+          <p class="it od"><i>•</i>Chvosty klesají jako $e^{-|x|/b}$. Jsou těžší než u normálního rozdělení, ale lehčí než u Studentova: $\mathsf E|X|^k$ je konečné pro každé $k\in\mathbb N$.</p>
+          <figure class="sc" id="l-chvosty"></figure>
+        </article>
+      </section>
+      <section id="exponencialni">
+        <h2 data-words>Exponenciální rozdělení</h2>
+        <article class="thm" id="e-h">
+          <h3>Hustota</h3>
+          <p>Náhodná veličina $X$ má exponenciální rozdělení s parametrem $\lambda\gt0$, značíme $X\sim\mathrm{Exp}(\lambda)$, jestliže má hustotu</p>
+          <p class="eqn"><span>$f(x)=\lambda e^{-\lambda x}$ pro $x\gt0$,</span> &ensp; <span>$f(x)=0$ pro $x\le0$.</span></p>
+          <p>Distribuční funkce je $F(x)=1-e^{-\lambda x}$ pro $x\ge0$. Rozdělení popisuje dobu čekání na událost, $\lambda$ udává, kolik událostí nastane průměrně za jednotku času.</p>
+          <figure class="sc" id="e-hustota"></figure>
+        </article>
+        <article class="thm" id="e-o">
+          <h3>Odvození</h3>
+          <p>Čekáme na událost, která může nastat kdykoli. V krátkém úseku délky $h$ nastane s pravděpodobností přibližně $\lambda h$, nezávisle na tom, co se stalo v ostatních úsecích. Označme $X$ dobu čekání.</p>
+          <p class="cor"><b>Rozdělení na dílky.</b> Interval $(0,x)$ rozdělíme na $n$ dílků délky $\frac xn$. Jev $X\gt x$ znamená, že událost nenastala v žádném z nich. Z nezávislosti</p>
+          <p class="eqn"><span>$P(X\gt x)\doteq\left(1-\dfrac{\lambda x}n\right)^n\ \longrightarrow\ e^{-\lambda x}$</span> &ensp; <span>pro $n\to\infty$.</span></p>
+          <figure class="sc" id="e-dilky"></figure>
+          <p class="cor"><b>Hustota.</b> Pro $x\gt0$ je $F(x)=1-P(X\gt x)=1-e^{-\lambda x}$, a tedy</p>
+          <p class="eqn">$f(x)=F'(x)=\lambda e^{-\lambda x}$.</p>
+        </article>
+        <article class="thm" id="e-v">
+          <h3>Vlastnosti</h3>
+          <p class="it od"><i>•</i>$\mathsf EX=\frac1\lambda$, $\operatorname{var}X=\frac1{\lambda^2}$, medián je $\frac{\log2}\lambda$.</p>
+          <p class="it od"><i>•</i>Pro $c\gt0$ je $cX\sim\mathrm{Exp}(\frac\lambda c)$.</p>
+          <p class="it od"><i>•</i>Jsou-li $X\sim\mathrm{Exp}(\lambda_1)$ a $Y\sim\mathrm{Exp}(\lambda_2)$ nezávislé, pak $\min\{X,Y\}\sim\mathrm{Exp}(\lambda_1+\lambda_2)$, protože $P(\min\{X,Y\}\gt x)=e^{-\lambda_1x}\,e^{-\lambda_2x}$.</p>
+          <p class="it od"><i>•</i>Rozdělení je bez paměti. Pro $s,t\ge0$ platí</p>
+          <p class="eqn"><span>$P(X\gt s+t\mid X\gt s)=\dfrac{e^{-\lambda(s+t)}}{e^{-\lambda s}}$</span> <span>$=e^{-\lambda t}=P(X\gt t)$.</span></p>
+          <p>Když už čekáme dobu $s$, má zbývající čekání stejné rozdělení, jako kdybychom teprve začali.</p>
+          <figure class="sc" id="e-pamet"></figure>
+        </article>
+      </section>
+      <section id="gama">
+        <h2 data-words>Gama rozdělení</h2>
+        <article class="thm" id="g-h">
+          <h3>Hustota</h3>
+          <p>Náhodná veličina $X$ má gama rozdělení s parametry $a\gt0$ a $p\gt0$, značíme $X\sim\Gamma(a,p)$, jestliže má hustotu</p>
+          <p class="eqn"><span>$f(x)=\dfrac{a^p}{\Gamma(p)}\,x^{p-1}e^{-ax}$ pro $x\gt0$,</span> &ensp; <span>$f(x)=0$ pro $x\le0$,</span></p>
+          <p>kde $\Gamma(p)=\int_0^\infty x^{p-1}e^{-x}\,dx$ je gama funkce. Platí pro ni $\Gamma(p+1)=p\,\Gamma(p)$ a $\Gamma(n)=(n-1)!$ pro $n\in\mathbb N$. Parametr $p$ určuje tvar hustoty a $a$ měřítko.</p>
+          <figure class="sc" id="g-hustota"></figure>
+        </article>
+        <article class="thm" id="g-o">
+          <h3>Odvození</h3>
+          <p>Čekáme na $p$-tou událost, $p\in\mathbb N$. Jednotlivé doby čekání $X_1,\dots,X_p$ jsou nezávislé s rozdělením $\mathrm{Exp}(a)$. Označme $f_p$ hustotu součtu $X_1+\dots+X_p$. Indukcí ukážeme, že</p>
+          <p class="eqn">$f_p(x)=\dfrac{a^p}{(p-1)!}\,x^{p-1}e^{-ax},\quad x\gt0$.</p>
+          <p class="cor"><b>Pro $p=1$</b> je to hustota $ae^{-ax}$ rozdělení $\mathrm{Exp}(a)$.</p>
+          <p class="cor"><b>Od $p$ k $p+1$.</b> Hustota součtu dvou nezávislých veličin je konvoluce jejich hustot, tedy</p>
+          <p class="eqn"><span>$f_{p+1}(x)=\displaystyle\int_0^x\dfrac{a^p}{(p-1)!}\,y^{p-1}e^{-ay}\cdot ae^{-a(x-y)}\,dy$</span> <span>$=\dfrac{a^{p+1}}{(p-1)!}\,e^{-ax}\displaystyle\int_0^x y^{p-1}\,dy$</span> <span>$=\dfrac{a^{p+1}}{p!}\,x^pe^{-ax}$.</span></p>
+          <figure class="sc" id="g-cekani"></figure>
+          <p class="cor"><b>Pro obecné $p\gt0$</b> nahradíme $(p-1)!$ hodnotou $\Gamma(p)$. Je to opět hustota, protože substituce $u=ax$ dává $\int_0^\infty x^{p-1}e^{-ax}\,dx=\frac{\Gamma(p)}{a^p}$.</p>
+        </article>
+        <article class="thm" id="g-v">
+          <h3>Vlastnosti</h3>
+          <p class="it od"><i>•</i>$\mathsf EX=\frac pa$, $\operatorname{var}X=\frac p{a^2}$.</p>
+          <p class="it od"><i>•</i>Pro $c\gt0$ je $cX\sim\Gamma(\frac ac,p)$.</p>
+          <p class="it od"><i>•</i>Jsou-li $X\sim\Gamma(a,p)$ a $Y\sim\Gamma(a,q)$ nezávislé, pak $X+Y\sim\Gamma(a,p+q)$.</p>
+          <p class="it od"><i>•</i>Zvláštní případy: $\Gamma(a,1)=\mathrm{Exp}(a)$ a $\Gamma(\frac12,\frac n2)=\chi^2_n$.</p>
+          <p class="it od"><i>•</i>Pro velké $p$ je rozdělení veličiny $\frac{X-\mathsf EX}{\sqrt{\operatorname{var}X}}$ blízko $N(0,1)$. Pro $p\in\mathbb N$ to plyne z centrální limitní věty, protože $X$ je součet $p$ nezávislých veličin.</p>
+          <figure class="sc" id="g-normal"></figure>
+        </article>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="in">
+    <span>© <span id="y"></span> Josef Hlahulek</span>
+    <a class="txtlink" href="pravdepodobnost.html">Pravděpodobnost</a>
+  </div>
+</footer>
+
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/vety.js?v=988f98c2"></script>
+<script src="assets/rozdeleni.js?v=85fa2486"></script>
+<script src="assets/motion.js?v=52493693"></script>
+</body>
+</html>

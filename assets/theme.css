@@ -161,7 +161,7 @@ section { position: relative; padding: clamp(120px, 15vw, 220px) 0 0; }
 
 .nb { white-space: nowrap; }
 .thm .more { margin-top: 14px; font-size: 14.5px; }
-.sc { margin: 30px 0 0; }
+.sc { margin: 30px 0 0; } .thm .sc + p:not(.more) { margin-top: 44px; }
 .sc svg { display: block; width: 100%; overflow: visible; }
 .sc .gxy { cursor: grab; touch-action: pan-y; } .sc .gx { cursor: ew-resize; touch-action: pan-y; } .sc .gy { cursor: ns-resize; touch-action: pan-x; }
 .sc .fn { fill: none; stroke: #fff; stroke-width: 1.9; stroke-linejoin: round; } .sc .faint { opacity: .3; stroke-width: 1.3; }
@@ -180,7 +180,8 @@ section { position: relative; padding: clamp(120px, 15vw, 220px) 0 0; }
 .pick { display: flex; flex-wrap: wrap; gap: 4px 26px; flex: 1 1 100%; }
 .ctl button { padding: 5px 0; border: 0; border-bottom: 1px solid transparent; background: none; color: var(--quiet); font: 300 14.5px/1.6 "Lexend", system-ui, sans-serif; cursor: pointer; transition: color .3s, border-color .3s; }
 .ctl button:hover { color: var(--white); } .ctl button.on { color: var(--white); border-color: var(--now); }
-.ctl .again { margin-left: auto; color: var(--now); }
+.ctl .again { margin-left: auto; color: var(--now); } .ctl .dalsi { color: var(--soft); border-color: #465069; }
+.sc .hist { fill: rgba(170, 182, 210, .2); } .sc .ray { fill: none; stroke: #9aa3b8; stroke-width: .7; opacity: .4; }
 
 footer { margin-top: clamp(110px, 13vw, 190px); border-top: 1px solid var(--hair); font-size: 14px; }
 footer .in { display: flex; justify-content: space-between; gap: 18px; padding-top: 32px; padding-bottom: 40px; }
@@ -223,13 +224,15 @@ footer .in { display: flex; justify-content: space-between; gap: 18px; padding-t
   .sheet { margin-top: 20px; }
   .eq { flex-direction: column; gap: 34px; }
   .teach .head { padding-top: 140px; }
-  .teach .top .in { grid-template-columns: 1fr; height: 92px; align-content: center; row-gap: 0; }
+  .teach .top .in { grid-template-columns: 1fr; height: auto; min-height: 92px; padding-top: 14px; padding-bottom: 10px; align-content: center; row-gap: 0; }
+  .teach .menu { flex-wrap: wrap; gap: 0 14px; } .thm p.eqn > span:not(.katex) { padding: 3px 0; }
   .teach .menu a { padding: 4px 0; }
   .note { grid-template-columns: minmax(0, 1fr); }
   .thm p { line-height: 1.9; }
   .ctl label { flex-basis: 100%; max-width: none; }
   .big a { flex-direction: column; gap: 2px; padding: 18px 0 20px; }
 }
+@media (max-width: 380px) { .teach .head h1 { font-size: 29px; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .w, .js .ln { opacity: 1; transform: none; transition: none; }
